@@ -8,11 +8,59 @@
     ]
   },
   {
-    "page": "about.html",
-    "fontBytes": 138192,
+    "page": "about/customs-and-taboos.html",
+    "fontBytes": 89572,
     "fontFiles": [
       "huninn-abf64641f5f6167c.woff2",
-      "huninn-55f661832cd49475.woff2"
+      "huninn-4914ac27860a93db.woff2"
+    ]
+  },
+  {
+    "page": "about/donglong-temple.html",
+    "fontBytes": 115040,
+    "fontFiles": [
+      "huninn-abf64641f5f6167c.woff2",
+      "huninn-4242eae8205f8e2d.woff2"
+    ]
+  },
+  {
+    "page": "about/festival-meanings.html",
+    "fontBytes": 117816,
+    "fontFiles": [
+      "huninn-abf64641f5f6167c.woff2",
+      "huninn-0734d98b76dffa45.woff2"
+    ]
+  },
+  {
+    "page": "about/port-and-fishery.html",
+    "fontBytes": 88436,
+    "fontFiles": [
+      "huninn-abf64641f5f6167c.woff2",
+      "huninn-71d2a7afcef5d597.woff2"
+    ]
+  },
+  {
+    "page": "about/wangship-regions.html",
+    "fontBytes": 87836,
+    "fontFiles": [
+      "huninn-abf64641f5f6167c.woff2",
+      "huninn-1df49ce51e7b738d.woff2"
+    ]
+  },
+  {
+    "page": "about/wangye-belief.html",
+    "fontBytes": 126180,
+    "fontFiles": [
+      "huninn-abf64641f5f6167c.woff2",
+      "huninn-2781001a8db0ab89.woff2"
+    ]
+  },
+  {
+    "page": "about.html",
+    "fontBytes": 149076,
+    "fontFiles": [
+      "huninn-abf64641f5f6167c.woff2",
+      "huninn-aafb91bb074a9b48.woff2"
     ]
   },
   {
@@ -225,10 +273,10 @@
   },
   {
     "page": "index.html",
-    "fontBytes": 79748,
+    "fontBytes": 98364,
     "fontFiles": [
       "huninn-abf64641f5f6167c.woff2",
-      "huninn-9a986757b18136f1.woff2"
+      "huninn-ebf16c93e9541904.woff2"
     ]
   },
   {
@@ -241,10 +289,10 @@
   },
   {
     "page": "map.html",
-    "fontBytes": 183568,
+    "fontBytes": 186460,
     "fontFiles": [
       "huninn-abf64641f5f6167c.woff2",
-      "huninn-c993979ddd06cf14.woff2"
+      "huninn-53982c20bdb4ca22.woff2"
     ]
   },
   {

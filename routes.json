@@ -54,6 +54,36 @@
     "active": "neighborhoods"
   },
   {
+    "file": "about/wangye-belief.html",
+    "title": "王爺信仰與王船：從送瘟到代天巡狩",
+    "active": "about"
+  },
+  {
+    "file": "about/donglong-temple.html",
+    "title": "東隆宮：從溪畔草堂到黃金牌樓",
+    "active": "about"
+  },
+  {
+    "file": "about/wangship-regions.html",
+    "title": "南東港、北西港：台灣王船祭的六個流域",
+    "active": "about"
+  },
+  {
+    "file": "about/port-and-fishery.html",
+    "title": "港口、漁業與王爺廟：東港為什麼拜王爺",
+    "active": "about"
+  },
+  {
+    "file": "about/customs-and-taboos.html",
+    "title": "迎王的規矩與禁忌：轎班、遶境與送王",
+    "active": "about"
+  },
+  {
+    "file": "about/festival-meanings.html",
+    "title": "除瘟、教化與返鄉：迎王對東港的意義",
+    "active": "about"
+  },
+  {
     "file": "guide/invitation-palace.html",
     "title": "進表與代天府上樑",
     "active": "guide"

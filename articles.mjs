@@ -5,6 +5,7 @@ import troupeCatalogue from './troupe-catalog.mjs';
 import carrierRecords from './carriers.mjs';
 export {assignments2009} from './carriers.mjs';
 import ritualRecords from './ritual-details.mjs';
+import aboutRecords from './about-topics.mjs';
 import {assignments2027} from './assignments.mjs';
 export {assignments2027};
 import {placeStories, roleStories, troupeStories, dayStories, background, ritualStages} from './stories.mjs';
@@ -41,7 +42,8 @@ for(const article of [...places,...carriers]){
 }
 export const guideTopics=guideRecords.map(t=>({...t,category:"guide",thematic:true}));
 export const guideSequence=['marshal-opening','boat-preparations','invitation-palace','jialian-sails','1','daily-offerings','night-patrol','2','jialian-visit','3','4','5','6','night-petitions','7','8'].map(slug=>[...guideTopics,...itinerary].find(a=>a.slug===slug));
-export const articles=[...guideTopics,...places,...people,...ensembles,...itinerary,...catalogue,...carriers,...ritualDetails];
+export const aboutTopics=aboutRecords.map(t=>({...t,category:'about'}));
+export const articles=[...aboutTopics,...guideTopics,...places,...people,...ensembles,...itinerary,...catalogue,...carriers,...ritualDetails];
 export {background,ritualStages};
 export const articlePath=a=>`${a.category}/${a.slug}.html`;
 

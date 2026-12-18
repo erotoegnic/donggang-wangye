@@ -16,6 +16,7 @@ node server.mjs
 - `content.mjs`：原有中繼資料；`stories.mjs`：深化文章；`articles.mjs`：分類與路由。
 - `overview.mjs`：迎王全覽與 `/guide/pre-festival.html` 共用迎王前內容，分為迎王前、八天祭典與送王後；`flow.mjs`：十三程序對照、職務時序與相關閱讀，共用於全覽及各細讀頁。
 - `troupe-catalog.mjs`：20筆陣團名錄；`carrier-history.mjs`：1952–2027歷科職務；`assignments.mjs`：2027職務表；`carriers.mjs`：7班轎班與2009職務表；`ritual-details.mjs`：4篇科儀細讀。
+- `about-topics.mjs`：「認識迎王」延伸專文（`/about/*.html`）6篇：王爺信仰與王船、東隆宮沿革、台灣王船祭六流域、港口漁業、規矩禁忌、祭典意涵；整理自使用者提供的學位論文與期刊，前台不列引用。
 - `art.mjs`：自繪 SVG 圖示及相對位置示意圖。
 - `build.mjs` / `render.mjs`：產生 86 個獨立 HTML 頁面，其中 72 篇專文。
 - `site.css`（建置複製到 dist）：配色、字型、版面及手機樣式。

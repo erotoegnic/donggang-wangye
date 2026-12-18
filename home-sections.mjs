@@ -1,6 +1,6 @@
 // 首頁（2026-12 改版）：繪本插畫首屏，取代原本手機不易操作的 3D 街區首屏。
 // 3D 街區保留在 /city-lab.html，平面地圖在 /map.html，首頁只放入口。
-import {chapters,places,people,ensembles,catalogue,itinerary,guideSequence,guideTopics,ritualDetails,ritualStages,articlePath,assignments2027} from './articles.mjs';
+import {aboutTopics,chapters,places,people,ensembles,catalogue,itinerary,guideSequence,guideTopics,ritualDetails,ritualStages,articlePath,assignments2027} from './articles.mjs';
 import {preFestivalLink} from './flow.mjs';
 import {icon} from './art.mjs';
 
@@ -22,6 +22,11 @@ function facts(){
 
 function entries(){
  return `<section class="home-block section-shell" aria-labelledby="home-entries-title"><div class="home-heading"><span class="eyebrow">從這裡翻開</span><h2 id="home-entries-title">六個入口，認識迎王</h2></div><div class="home-entry-grid">${chapters.map((c,i)=>`<a class="home-entry home-entry-${c.color}" href="/${c.path}"><span class="home-entry-num">0${i+1}</span>${icon(c.icon,'home-entry-art')}<strong>${c.title}</strong><small>${c.subtitle}</small></a>`).join('')}</div></section>`;
+}
+
+function topics(){
+ const [main,...rest]=aboutTopics;
+ return `<section class="home-block section-shell home-topics" aria-labelledby="home-topics-title"><div class="home-heading home-heading-row"><div><span class="eyebrow">認識迎王</span><h2 id="home-topics-title">先讀懂王爺、王船與東港</h2><p>為什麼要迎王、為什麼燒王船、為什麼東港人特別拜王爺。</p></div>${button('/about.html','認識迎王全文')}</div><div class="home-topic-grid"><a class="home-topic home-topic-main" href="${url(main)}">${icon(main.icon,'home-topic-art')}<span class="home-topic-kicker">${esc(main.kicker.replace("認識迎王・",""))}</span><strong>${esc(main.title)}</strong><small>${esc(main.lead)}</small><span class="read-link" aria-hidden="true">閱讀 ${arrow()}</span></a>${rest.map(a=>`<a class="home-topic" href="${url(a)}"><span class="home-topic-kicker">${esc(a.kicker.replace("認識迎王・",""))}</span><strong>${esc(a.title)}</strong><small>${esc(a.lead)}</small></a>`).join('')}</div></section>`;
 }
 
 function timeline(){
@@ -48,4 +53,4 @@ function index(){
 // 舊版首頁地點卡分享連結為 /?item=…，轉到平面地圖。用相對路徑以支援子路徑部署。
 const legacyItem=`<script>if(/[?&]item=/.test(location.search))location.replace('map.html'+location.search+location.hash)</script>`;
 
-export const homeBody=ad=>legacyItem+hero()+facts()+entries()+timeline()+neighborhoods()+ritual()+index()+`<div class="section-shell ad-shell">${ad}</div>`;
+export const homeBody=ad=>legacyItem+hero()+facts()+entries()+topics()+timeline()+neighborhoods()+ritual()+index()+`<div class="section-shell ad-shell">${ad}</div>`;

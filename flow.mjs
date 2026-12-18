@@ -78,5 +78,9 @@ export function relatedFor(a){
   const relatives=a.relatedType?[articleLink('troupes',a.relatedType)]:catalogue.filter(t=>t.relatedType===a.slug).slice(0,2).map(t=>articleLink('troupes',t.slug));
   return [...relatives,...(place?[articleLink('neighborhoods',place.slug)]:[]),link('/troupes.html#directory','陣團名錄'),link('/guide.html#festival-days','八天流程中的遶境')].slice(0,4);
  }
+ if(a.category==='about'){
+  const related={'wangye-belief':[['about','wangship-regions'],['guide','8'],['rituals','welcoming']],'wangship-regions':[['about','wangye-belief'],['guide','7'],['guide','8']],'port-and-fishery':[['neighborhoods','lunding'],['about','festival-meanings'],['people','boat-team']],'customs-and-taboos':[['people','carriers'],['people','bantou'],['guide','8'],['about','festival-meanings']],'festival-meanings':[['people','neisi'],['people','boat-team'],['about','customs-and-taboos']],'donglong-temple':[['about','wangye-belief'],['people','bantou'],['people','music']]};
+  return [...(related[a.slug]||[]).map(([c,s])=>articleLink(c,s)),link('/about.html','認識迎王')].slice(0,4);
+ }
  throw Error(`Missing related readings: ${a.category}/${a.slug}`);
 }
