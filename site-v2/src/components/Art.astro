@@ -1,0 +1,5 @@
+---
+import {BASE} from '../lib/data.mjs';
+const {name='boat',size=96,class:cls=''}=Astro.props;
+---
+<img class={'art '+cls} src={`${BASE}/art/${name}.webp`} width={size} height={size} alt="" loading="lazy" decoding="async">

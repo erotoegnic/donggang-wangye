@@ -1,0 +1,1 @@
+{"name":"donggang-wangye-v2","private":true,"type":"module","scripts":{"prepare-assets":"node scripts/prepare-assets.mjs","build":"node scripts/prepare-assets.mjs && astro build && node scripts/subset-font.mjs","dev":"astro dev"},"dependencies":{"astro":"^7.5.2"}}

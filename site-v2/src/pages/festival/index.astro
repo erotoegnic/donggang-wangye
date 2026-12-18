@@ -1,0 +1,119 @@
+---
+// 「一科迎王」主線：整併舊站的迎王全覽、祭典流程、十三程序與迎王前的科儀。
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import {BASE,days,stages,beforeTopics,nightTopics,afterTopic,v1,html} from '../../lib/data.mjs';
+const before=stages.filter(s=>s.phase==='before');
+const during=stages.filter(s=>s.phase==='festival');
+const dayOf=n=>days.filter(d=>d.stages.some(s=>s.number===n)).map(d=>d.number);
+const jump=[['before','迎王前'],['days','八天祭典'],['night','每晚'],['after','送王後'],['stages','祭期程序']];
+---
+<Base title="一科迎王：從抽籤、造船到請水與送王" description="東港迎王不只八天。從上一科送王後抽職務、中軍府安座、造王船、進表，到請水、遶境、遷船、宴王與送王，十三道程序一次看懂。" nav="festival" crumbs={[{name:'一科迎王'}]}>
+
+<header class="wrap page-head">
+  <div>
+    <span class="eyebrow">一科迎王・三年一個循環</span>
+    <h1>從抽籤到送王，<br>一科迎王怎麼走</h1>
+    <p>八天祭典只是最後一段。上一科送王後隔兩天，七角頭就抽定下一科職務；接著中軍府安座、師傅造船、地方進表與布置代天府，才迎來請水。</p>
+  </div>
+  <Art name="flag" size={200} class="head-art"/>
+</header>
+
+<nav class="wrap jump" aria-label="本頁段落">{jump.map(([id,t],i)=><a href={'#'+id}><span>{i+1}</span>{t}</a>)}</nav>
+
+<section class="wrap block" id="before" aria-labelledby="before-title">
+  <div class="block-head"><span class="eyebrow">第一段・約一至三年</span><h2 id="before-title">迎王前：五道程序先完成</h2></div>
+  <ol class="steps">
+    {before.map(s=>(
+      <li id={'stage-'+s.number}>
+        <span class="step-n">{String(s.number).padStart(2,'0')}</span>
+        <div><h3>{s.title}</h3>{s.paragraphs.map(p=><p set:html={html(p)}/>)}</div>
+      </li>
+    ))}
+  </ol>
+  <div class="related"><span class="eyebrow">迎王前的細讀</span><ul>{beforeTopics.map(a=><li><a href={v1(a)}><strong>{a.title}</strong><small>{a.lead}</small></a></li>)}</ul></div>
+</section>
+
+<section class="block block-days" id="days" aria-labelledby="days-title">
+  <div class="wrap">
+    <div class="block-head"><span class="eyebrow">第二段・農曆八、九月</span><h2 id="days-title">八天祭典</h2><p>四天遶境通常先走南、北兩區，再走中區與農區；南北先後隨科年輪替。</p></div>
+    <ol class="days">
+      {days.map(d=>(
+        <li>
+          <a href={d.url}>
+            <span class="day-n">第 <b>{d.number}</b> 天</span>
+            <span class="day-body"><strong>{d.title}</strong><small>{d.lead}</small><span class="day-meta"><span class="chip">{d.area}</span>{d.stages.map(s=><span class="chip">{s.title}</span>)}</span></span>
+            <span class="day-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="wrap block" id="night" aria-labelledby="night-title">
+  <div class="block-head"><span class="eyebrow">祭期中・每天</span><h2 id="night-title">晨昏與夜間的王府</h2><p>白天遶境之外，代天府每天早晚作紙祀王，入夜後還有查夜與放告。</p></div>
+  <ul class="cards">{nightTopics.map(a=><li><a href={v1(a)}><strong>{a.title}</strong><small>{a.lead}</small></a></li>)}</ul>
+</section>
+
+<section class="wrap block" id="after" aria-labelledby="after-title">
+  <div class="block-head"><span class="eyebrow">第三段</span><h2 id="after-title">送王之後</h2></div>
+  <div class="after">
+    <p>送王後，漁船暫不出海；嘉蓮宮擇時降下茅王船的帆；隔兩天，七角頭回到東隆宮抽下一科的職務，新的三年從這裡開始。</p>
+    <a class="btn" href={v1(afterTopic)+'#section-2'}>{afterTopic.title} <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section class="wrap block" id="stages" aria-labelledby="stages-title">
+  <div class="block-head"><span class="eyebrow">十三道程序・第六到十三</span><h2 id="stages-title">祭期中的八道程序</h2></div>
+  <ol class="steps">
+    {during.map(s=>(
+      <li id={'stage-'+s.number}>
+        <span class="step-n">{String(s.number).padStart(2,'0')}</span>
+        <div><h3>{s.title}<span class="in-days">{dayOf(s.number).map(n=><a class="chip" href={`${BASE}/festival/day-${n}/`}>第 {n} 天</a>)}</span></h3>{s.paragraphs.map(p=><p set:html={html(p)}/>)}</div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+</Base>
+
+<style>
+.page-head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding-block:32px 24px}
+.page-head h1{font-size:var(--step-4);line-height:1.2;margin:14px 0 18px}
+.page-head p{font-size:var(--step-1);color:var(--ink-2);max-width:32em;line-height:1.8}
+.head-art{width:clamp(120px,18vw,200px);height:auto}
+.jump{position:sticky;top:68px;z-index:5;display:flex;gap:6px;overflow-x:auto;padding-block:10px;background:var(--paper);border-bottom:1px solid var(--hair);scrollbar-width:none}
+.jump a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px 6px 6px;border-radius:999px;background:var(--paper-2);text-decoration:none;font-size:.95rem}
+.jump a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:.75rem}
+.block{padding-block:clamp(48px,7vw,88px) 0}
+.block-head{margin-bottom:28px}.block-head h2{font-size:var(--step-3);margin-top:6px}.block-head p{color:var(--ink-2);margin-top:8px;max-width:36em}
+.steps{list-style:none;padding:0;display:grid;gap:0;max-width:52rem}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--hair);scroll-margin-top:140px}
+.steps li:last-child{border-bottom:1px solid var(--hair)}
+.step-n{font-size:var(--step-3);line-height:1;color:var(--vermilion)}
+.steps h3{font-size:var(--step-2);margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.steps p{color:var(--ink)}.steps p+p{margin-top:.8em}
+.in-days{display:flex;gap:6px;flex-wrap:wrap}.in-days a{text-decoration:none}.in-days a:hover{background:var(--gold)}
+.related{margin-top:32px;padding:24px;border-radius:var(--r-lg);background:var(--gold-bg)}
+.related ul,.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.related a,.cards a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border-radius:16px;background:var(--paper);text-decoration:none;border:1px solid var(--hair)}
+.related a:hover,.cards a:hover{border-color:var(--line)}
+.related strong,.cards strong{font-weight:400;font-size:1.08rem}.related small,.cards small{color:var(--ink-2);font-size:var(--step--1);line-height:1.7}
+.block-days{background:var(--sea-bg);margin-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
+.days{list-style:none;padding:0;display:grid;gap:10px}
+.days a{display:grid;grid-template-columns:110px 1fr 32px;gap:20px;align-items:center;padding:20px 24px;border-radius:var(--r);background:var(--paper);text-decoration:none;border:1.5px solid transparent}
+.days a:hover{border-color:var(--line)}
+.day-n{font-size:var(--step--1);color:var(--ink-2)}.day-n b{font-weight:400;font-size:var(--step-3);color:var(--ink);margin-inline:2px}
+.day-body{display:flex;flex-direction:column;gap:4px}.day-body strong{font-weight:400;font-size:var(--step-2)}.day-body small{color:var(--ink-2);font-size:var(--step-0)}
+.day-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.day-go{font-size:1.4rem}
+.after{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px;border-radius:var(--r-lg);background:var(--paper-2)}
+.after p{max-width:36em}
+@media (max-width:700px){
+  .page-head{grid-template-columns:1fr}.head-art{display:none}
+  .days a{grid-template-columns:1fr;gap:6px;padding:18px}.day-go{display:none}
+  .steps li{grid-template-columns:44px 1fr;gap:12px}
+  .jump{top:68px}
+}
+</style>

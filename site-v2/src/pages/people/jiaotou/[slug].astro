@@ -1,0 +1,92 @@
+---
+// 七角頭合併頁：舊站把「角頭（地方）」與「轎班（組織）」拆成兩頁，新版合為一頁。
+import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
+import {BASE,SITE,jiaotou,swatch,html,plain,readMinutes} from '../../../lib/data.mjs';
+export function getStaticPaths(){return jiaotou.map(j=>({params:{slug:j.slug},props:{j}}));}
+const {j}=Astro.props;
+const carrierArt={'黃色':'carrier-yellow','粉紅色':'carrier-pink','黑色':'carrier-black','綠色':'carrier-green','紫灰色（淡紫）':'carrier-purple','白色':'carrier-white','藍色':'carrier-blue'}[j.color2027];
+const toc=[...j.placeSections.map((s,i)=>({id:'p'+(i+1),title:s.title,part:'角頭'})),...j.carrierSections.map((s,i)=>({id:'c'+(i+1),title:s.title,part:'轎班'})),{id:'history',title:'歷科職務',part:'資料'}];
+const roleCount=Object.entries(j.history.reduce((m,r)=>(m[r.role]=(m[r.role]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]);
+const desc=`東港七角頭之一「${j.name}」：角頭廟${j.temple}主祀${j.deity}。2027 丁未正科擔任${j.role2027}轎班，穿${j.color2027.replace(/（.*）/,'')}轎衫。從聚落、廟宇到百年轎班與歷科職務。`;
+const graph=[{'@type':'Article',headline:`${j.name}：${j.temple}與${j.carrierTitle}`,description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'}}];
+---
+<Base title={`${j.name}｜${j.temple}與轎班`} description={desc} nav="jiaotou" graph={graph} crumbs={[{name:'七角頭',url:BASE+'/#jiaotou'},{name:j.name}]}>
+
+<nav class="wrap jt-switch" aria-label="七角頭">
+  {jiaotou.map(x=><a href={`${BASE}/people/jiaotou/${x.slug}/`} aria-current={x.slug===j.slug?'page':undefined} style={`--c:${x.swatch}`}><span class="dot"/>{x.name}</a>)}
+</nav>
+
+<header class="jt-head" style={`--c:${j.swatch}`}>
+  <div class="wrap jt-head-in">
+    <div>
+      <span class="eyebrow">七角頭・{j.temple}</span>
+      <h1>{j.name}</h1>
+      <p class="lead">{j.placeText}</p>
+      <div class="role"><span class="dot"/>2027 丁未正科：<strong>{j.role2027}</strong>轎班・{j.color2027.replace(/（.*）/,'')}轎衫</div>
+    </div>
+    <div class="jt-arts"><Art name={'temple-'+j.slug} size={200}/><Art name={carrierArt} size={150}/></div>
+  </div>
+</header>
+
+<div class="wrap art-layout">
+  <aside class="toc" aria-label="本篇目錄">
+    <span class="eyebrow">本篇目錄・約 {readMinutes([...j.placeSections,...j.carrierSections])} 分鐘</span>
+    {['角頭','轎班','資料'].map(part=>(<><p class="toc-part">{part==='角頭'?'角頭與廟':part==='轎班'?j.carrierTitle:'資料'}</p><ol>{toc.filter(t=>t.part===part).map(t=><li><a href={'#'+t.id}>{t.title}</a></li>)}</ol></>))}
+  </aside>
+  <article class="prose">
+    <section aria-labelledby="part-place">
+      <p class="part" id="part-place"><span>第一部</span>角頭與廟：{j.temple}・{j.deity}</p>
+      {j.placeSections.map((s,i)=>(<><h2 id={'p'+(i+1)} set:html={html(s.title)}/>{(s.paragraphs||[]).map(p=><p set:html={html(p)}/>)}</>))}
+    </section>
+    <section aria-labelledby="part-carrier">
+      <p class="part" id="part-carrier"><span>第二部</span>{j.carrierTitle}：{j.carrierKicker}</p>
+      <p class="part-lead">{j.carrierLead}</p>
+      {j.carrierSections.map((s,i)=>(<><h2 id={'c'+(i+1)} set:html={html(s.title)}/>{(s.paragraphs||[]).map(p=><p set:html={html(p)}/>)}</>))}
+    </section>
+    <section aria-labelledby="history" class="history">
+      <h2 id="history">歷科職務（{j.history[0].year}–{j.history.at(-1).year}）</h2>
+      <p class="hist-sum">{j.history.length} 科之中：{roleCount.map(([r,n])=>`${r} ${n} 次`).join('、')}。</p>
+      <ol class="hist">
+        {j.history.slice().reverse().map(r=><li style={`--c:${swatch[r.color]||'#ddd'}`}><span class="dot"/><span class="y">{r.year}<small>{r.cycle}</small></span><span class="r">{r.role}</span></li>)}
+      </ol>
+    </section>
+  </article>
+</div>
+
+</Base>
+
+<style>
+.jt-switch{display:flex;gap:6px;overflow-x:auto;padding-top:20px;scrollbar-width:none}
+.jt-switch a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px;border-radius:999px;border:1px solid var(--hair);text-decoration:none;font-size:.95rem}
+.jt-switch a[aria-current]{border-color:var(--line);background:var(--paper-2)}
+.jt-head{margin-top:20px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,var(--paper)) 0 10px,var(--paper-2) 10px)}
+.jt-head-in{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-block:40px}
+.jt-head h1{font-size:var(--step-4);line-height:1.15;margin:10px 0 16px}
+.lead{font-size:var(--step-1);line-height:1.8;color:var(--ink-2);max-width:30em}
+.role{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;padding:8px 18px 8px 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line)}
+.role strong{font-weight:400;font-size:1.15rem}
+.jt-arts{display:flex;align-items:end}.jt-arts img:last-child{margin-left:-40px}
+.art-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-top:40px}
+.toc{position:sticky;top:96px;align-self:start;font-size:.92rem;max-height:calc(100vh - 120px);overflow:auto}
+.toc-part{margin-top:16px;font-size:.85rem;color:var(--vermilion)}
+.toc ol{padding-left:1.2em;margin-top:6px;display:grid;gap:8px;line-height:1.55}
+.toc a{text-decoration:none;color:var(--ink-2)}.toc a:hover{color:var(--ink);text-decoration:underline}
+.part{display:flex;align-items:center;gap:12px;font-size:var(--step-1);margin:2.6em 0 .4em;padding-top:1.4em;border-top:1.5px solid var(--line)}
+section:first-child .part{margin-top:0;border-top:0;padding-top:0}
+.part span{font-size:var(--step--1);background:var(--ink);color:var(--paper);border-radius:999px;padding:2px 12px}
+.part-lead{color:var(--ink-2)}
+.history{margin-top:3em;padding:28px;border-radius:var(--r-lg);background:var(--paper-2)}
+.history h2{margin-top:0}
+.hist-sum{color:var(--ink-2)}
+.hist{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.hist li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--paper);line-height:1.5}
+.hist .dot{grid-row:span 2}
+.y{font-size:.95rem}.y small{margin-left:6px;color:var(--ink-2)}
+.r{font-size:var(--step--1);color:var(--ink-2)}
+@media (max-width:900px){
+  .jt-head-in{grid-template-columns:1fr}.jt-arts{display:none}
+  .art-layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;padding:18px 20px;border-radius:var(--r);background:var(--paper-2)}
+}
+</style>
