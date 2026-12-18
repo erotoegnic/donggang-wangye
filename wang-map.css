@@ -18,3 +18,4 @@
 [data-target="donglong"]{left:875px!important;top:790px!important}
 .original-map-window{overflow:hidden;pointer-events:none}.original-map-window>img{position:absolute;left:-211px;top:-212px;width:1694px;height:1504px;max-width:none;border:0;border-radius:0}
 .map-character{margin-top:-24px}
+@media(max-width:760px){.temple-pieces{display:flex;overflow-x:auto;gap:.4rem;padding-bottom:4px;scroll-snap-type:x proximity}.temple-piece{flex:0 0 74px;scroll-snap-align:start}.temple-piece span{font-size:.75rem}.temple-tray h3{display:inline-block;margin-right:.5rem}.temple-tray #game-help{display:none}.temple-tray #game-feedback{display:inline}}
