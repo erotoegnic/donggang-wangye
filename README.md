@@ -54,7 +54,11 @@ OSM 重新取得：手動執行 `node tools/fetch-osm.mjs`，以既有 raw cache
 
 全站流程驗收：啟動本機預覽後執行 `node tools/flow-check.mjs`。驗收紀錄及部署報告位於 `work/flow-review/3d/`，包含迎王前分組、流程選單鍵盤操作、卡片文字對比與 3D 場景。Chrome 使用 SwiftShader 驗證 WebGL；`tools/home3d-check.mjs` 另測熱點、相機、清單、首次導覽、手機操作、背景暫停與三種靜態 fallback。
 
-## 立體繪本首頁
+## 首頁（2026-12 改版）
+
+首頁改為繪本插畫首屏（`home-sections.mjs`）：插畫與 2027 狀態、數字速覽、六個入口、迎王前到送王後的橫向時間軸、七角頭卡片（2027 職務色）、十三程序與延伸閱讀索引。3D 街區不再放首頁（手機操作不佳），保留在 `/city-lab.html`，平面地圖在 `/map.html`。舊的 `/?item=` 分享連結會轉到 `/map.html?item=`。倒數在 `confirmedStart` 設定後才顯示數字。`tools/` 內針對舊首頁 3D／目錄的檢查腳本尚未改寫。
+
+## 立體繪本首頁（已移出首頁，以下為 /city-lab.html 等頁面的紀錄）
 
 `home3d/scene.js`、`terrain.js`、`landmarks.js` 分別負責相機與標籤、地形、共用宮廟與王船模型；`ui.js` 負責面板與導覽。`build.mjs` 以 esbuild 將 npm 安裝的 three.js 打包成自託管模組，整組 JavaScript gzip 超過 300 KB 時建置失敗。先載入 `poster.webp` 靜態場景，WebGL 就緒再淡入；減少動態、節省流量或無 WebGL 使用靜態圖與清單。
 

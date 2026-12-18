@@ -71,6 +71,7 @@ window.activateIllustrations=root=>{root.querySelectorAll('template[data-art-ani
     const date = window.WANGYE_CONFIG?.confirmedStart;
     const target = date ? Date.parse(date) : NaN;
     if (Number.isFinite(target)) {
+      document.querySelector('.count-numbers')?.removeAttribute('hidden');
       const tick = () => {
         const remaining = Math.max(0, target - Date.now());
         $('#count-days').textContent = String(Math.floor(remaining / 86400000));

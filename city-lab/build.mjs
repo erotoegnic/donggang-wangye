@@ -32,7 +32,7 @@ export async function buildCity(){
  await fs.writeFile(directory+'/size.json',JSON.stringify({newJS,files:sizes},null,2));
  const routes=JSON.parse(await fs.readFile('routes.json','utf8'));const allowed=new Set(routes.map(r=>'/'+r.file));for(const p of [...places,...outsidePlaces,...separateStories]){const [file,anchor]=p.url.split('#');if(!allowed.has(file))throw Error('City link missing from routes.json: '+p.url);const html=await fs.readFile('dist'+file,'utf8');if(anchor&&!html.includes(`id="${anchor}"`))throw Error('City anchor missing: '+p.url);}
  let homeHTML=(await fs.readFile('dist/index.html','utf8')).replace(/src="\/assets\/home3d\/ui-[^"]+\.js"/,`src="${home.replace(/^dist/,'')}"`);
- for(const [key,value] of Object.entries({__HOME_CITY_JS__:path.basename(entry('city-lab/home.js')),__HOME_CITY_CSS__:homeCSSName,__HOME_CITY_WORLD__:worldName,__HOME_CITY_POSTER__:posterName})){if(!homeHTML.includes(key))throw Error('Homepage city placeholder missing: '+key);homeHTML=homeHTML.replaceAll(key,value);}
+ for(const [key,value] of Object.entries({__HOME_CITY_JS__:path.basename(entry('city-lab/home.js')),__HOME_CITY_CSS__:homeCSSName,__HOME_CITY_WORLD__:worldName,__HOME_CITY_POSTER__:posterName})){if(!homeHTML.includes(key))continue;/* 首頁已改為繪本首屏，不再嵌入街區模型 */homeHTML=homeHTML.replaceAll(key,value);}
  await fs.writeFile('dist/index.html',homeHTML);
  const fontCSS=`@font-face{font-family:Huninn;font-style:normal;font-weight:400;font-display:swap;src:url('/assets/city-lab/${fontName}') format('woff2')}`;
  await fs.writeFile('dist/city-lab.html',page({js:city.replace(/^dist/,''),css:'/assets/city-lab/'+cssName,fontCSS}));
