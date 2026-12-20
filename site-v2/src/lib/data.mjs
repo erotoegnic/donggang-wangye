@@ -19,6 +19,7 @@ export function route(url){
   if(p==='/'||p==='/index.html')return BASE+'/'+h;
   if((m=p.match(/^\/guide\/([1-8])\.html$/)))return `${BASE}/festival/day-${m[1]}/${h}`;
   if((m=p.match(/^\/(?:neighborhoods|carriers)\/([a-z]+)\.html$/))&&jiaotouSlugs.includes(m[1]))return `${BASE}/people/jiaotou/${m[1]}/`;
+  if(['/neighborhoods.html','/carriers.html'].includes(p))return `${BASE}/people/jiaotou/${h}`;
   if(['/guide.html','/overview.html','/rituals.html','/guide/pre-festival.html'].includes(p))return `${BASE}/festival/${h}`;
   return V1+p+h;
 }

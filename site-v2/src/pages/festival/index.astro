@@ -79,13 +79,6 @@ const jump=[['before','迎王前'],['days','八天祭典'],['night','每晚'],['
 </Base>
 
 <style>
-.page-head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding-block:32px 24px}
-.page-head h1{font-size:var(--step-4);line-height:1.2;margin:14px 0 18px}
-.page-head p{font-size:var(--step-1);color:var(--ink-2);max-width:32em;line-height:1.8}
-.head-art{width:clamp(120px,18vw,200px);height:auto}
-.jump{position:sticky;top:68px;z-index:5;display:flex;gap:6px;overflow-x:auto;padding-block:10px;background:var(--paper);border-bottom:1px solid var(--hair);scrollbar-width:none}
-.jump a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px 6px 6px;border-radius:999px;background:var(--paper-2);text-decoration:none;font-size:.95rem}
-.jump a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:.75rem}
 .block{padding-block:clamp(48px,7vw,88px) 0}
 .block-head{margin-bottom:28px}.block-head h2{font-size:var(--step-3);margin-top:6px}.block-head p{color:var(--ink-2);margin-top:8px;max-width:36em}
 .steps{list-style:none;padding:0;display:grid;gap:0;max-width:52rem}
@@ -111,7 +104,6 @@ const jump=[['before','迎王前'],['days','八天祭典'],['night','每晚'],['
 .after{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px;border-radius:var(--r-lg);background:var(--paper-2)}
 .after p{max-width:36em}
 @media (max-width:700px){
-  .page-head{grid-template-columns:1fr}.head-art{display:none}
   .days a{grid-template-columns:1fr;gap:6px;padding:18px}.day-go{display:none}
   .steps li{grid-template-columns:44px 1fr;gap:12px}
   .jump{top:68px}

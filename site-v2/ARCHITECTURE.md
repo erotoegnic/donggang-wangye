@@ -11,6 +11,7 @@
 |---|---|---|
 | 時間：一科迎王 | `/v2/festival/` | guide.html、overview.html、rituals.html、guide/pre-festival.html |
 | 時間：八天祭典 | `/v2/festival/day-1/` … `day-8/` | guide/1–8.html |
+| 人：七角頭總覽 | `/v2/people/jiaotou/` | neighborhoods.html ＋ carriers.html（七角頭卡片、2027 職務、1952 年起歷科職務對照表） |
 | 人：七角頭 | `/v2/people/jiaotou/<slug>/` | neighborhoods/<slug>.html ＋ carriers/<slug>.html（同一角頭的地方史與轎班史合為一頁） |
 | 人：職務與陣頭 | `/v2/people/…`（第二階段） | roles、troupes 相關頁 |
 | 地方 | `/v2/places/`（第二階段） | map.html、各地點頁 |
@@ -26,6 +27,7 @@
 - `/`、`/index.html` → `/v2/`
 - `/guide/N.html` → `/v2/festival/day-N/`
 - `/guide.html`、`/overview.html`、`/rituals.html`、`/guide/pre-festival.html` → `/v2/festival/`（保留 #錨點）
+- `/neighborhoods.html`、`/carriers.html` → `/v2/people/jiaotou/`
 - `/neighborhoods/<slug>.html`、`/carriers/<slug>.html` → `/v2/people/jiaotou/<slug>/`
 - 其餘 → 舊站原網址
 

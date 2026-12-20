@@ -11,7 +11,7 @@ const roleCount=Object.entries(j.history.reduce((m,r)=>(m[r.role]=(m[r.role]||0)
 const desc=`東港七角頭之一「${j.name}」：角頭廟${j.temple}主祀${j.deity}。2027 丁未正科擔任${j.role2027}轎班，穿${j.color2027.replace(/（.*）/,'')}轎衫。從聚落、廟宇到百年轎班與歷科職務。`;
 const graph=[{'@type':'Article',headline:`${j.name}：${j.temple}與${j.carrierTitle}`,description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'}}];
 ---
-<Base title={`${j.name}｜${j.temple}與轎班`} description={desc} nav="jiaotou" graph={graph} crumbs={[{name:'七角頭',url:BASE+'/#jiaotou'},{name:j.name}]}>
+<Base title={`${j.name}｜${j.temple}與轎班`} description={desc} nav="jiaotou" graph={graph} crumbs={[{name:'七角頭',url:BASE+'/people/jiaotou/'},{name:j.name}]}>
 
 <nav class="wrap jt-switch" aria-label="七角頭">
   {jiaotou.map(x=><a href={`${BASE}/people/jiaotou/${x.slug}/`} aria-current={x.slug===j.slug?'page':undefined} style={`--c:${x.swatch}`}><span class="dot"/>{x.name}</a>)}

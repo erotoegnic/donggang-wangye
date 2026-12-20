@@ -4,7 +4,7 @@ import Art from '../components/Art.astro';
 import {BASE,V1,SITE,days,stages,jiaotou,aboutTopics,aboutUrl,beforeTopics} from '../lib/data.mjs';
 const paths=[
   {key:'time',eyebrow:'時間',title:'一科迎王怎麼走',lead:'從上一科送王後抽職務，到請水、遶境、遷船與送王。',art:'flag',tone:'sea',href:BASE+'/festival/',links:[[BASE+'/festival/#before','迎王前的籌備'],[BASE+'/festival/#days','八天祭典'],[BASE+'/festival/#stages','十三道程序']]},
-  {key:'people',eyebrow:'人',title:'誰在完成迎王',lead:'七角頭轎班、王府內外的職務，以及跟著王駕出巡的陣頭。',art:'carrier-blue',tone:'pine',href:BASE+'/#jiaotou',links:[[BASE+'/#jiaotou','七角頭與轎班'],[V1+'/people.html','十二種職務'],[V1+'/troupes.html','陣頭與藝陣']]},
+  {key:'people',eyebrow:'人',title:'誰在完成迎王',lead:'七角頭轎班、王府內外的職務，以及跟著王駕出巡的陣頭。',art:'carrier-blue',tone:'pine',href:BASE+'/people/jiaotou/',links:[[BASE+'/people/jiaotou/','七角頭與轎班'],[V1+'/people.html','十二種職務'],[V1+'/troupes.html','陣頭與藝陣']]},
   {key:'place',eyebrow:'地方',title:'走進東港街區',lead:'東隆宮、七座角頭廟、請水與送王的海岸，和港邊的漁村。',art:'temple-donglong',tone:'vermilion',href:V1+'/map.html',links:[[V1+'/about/donglong-temple.html','東隆宮'],[V1+'/map.html','迎王地圖'],[V1+'/about/port-and-fishery.html','港口與漁業']]},
 ];
 const phases=[
@@ -74,7 +74,7 @@ const graph=[{'@type':'Event',name:'2027 丁未正科東港迎王平安祭典',d
 
 <section class="section jiaotou-sec" id="jiaotou" aria-labelledby="jt-title">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">七角頭</span><h2 id="jt-title">2027 丁未正科，誰扛哪一頂轎</h2><p>上一科送王後隔兩天，七角頭在東隆宮抽定下一科職務，轎衫顏色跟著職務換。</p></div></div>
+    <div class="section-head"><div><span class="eyebrow">七角頭</span><h2 id="jt-title">2027 丁未正科，誰扛哪一頂轎</h2><p>上一科送王後隔兩天，七角頭在東隆宮抽定下一科職務，轎衫顏色跟著職務換。</p></div><a class="btn" href={`${BASE}/people/jiaotou/`}>七角頭總覽與歷科職務 →</a></div>
     <ol class="jt-grid">
       {jiaotou.map(j=>(
         <li><a href={`${BASE}/people/jiaotou/${j.slug}/`} style={`--c:${j.swatch}`}>
