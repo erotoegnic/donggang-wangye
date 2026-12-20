@@ -347,3 +347,32 @@ img,svg{display:block;max-width:100%}[hidden]{display:none!important}
 .home-topic .read-link{display:flex;align-items:center;gap:6px;font-size:14px}.home-topic .read-link svg{width:20px;height:20px}
 @media (max-width:1024px){.home-topic-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.home-topic-grid{grid-template-columns:1fr;gap:12px}.home-topic{padding:16px 20px}.home-topic-main strong{font-size:24px}.home-topic-art{width:72px;height:72px}}
+/* 迎王地圖・七角頭（2026-12 改版） */
+.jump-chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 40px}
+.jump-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);text-decoration:none;font-size:15px}
+.jump-chips a:hover{background:var(--yellow)}
+.jt-directory{margin-bottom:64px}
+.jt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.jt-card{display:flex;flex-direction:column;border:var(--border);border-radius:var(--radius);background:var(--paper);overflow:hidden;box-shadow:inset 0 10px 0 var(--swatch)}
+.jt-card-top{display:flex;align-items:center;gap:14px;padding:26px 22px 0}
+.jt-card-art{width:64px;height:64px;flex:none}
+.jt-card-role{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:15px}
+.jt-card-role small{width:100%;color:var(--muted);font-size:13px}
+.jt-dot{width:14px;height:14px;border-radius:50%;background:var(--swatch);border:2px solid var(--ink)}
+.jt-card h3{margin:16px 22px 2px;font-size:28px;font-weight:400}
+.jt-card h3 a{text-decoration:none}
+.jt-card h3 a:hover{text-decoration:underline}
+.jt-card-temple{margin:0 22px;font-size:15px;color:var(--muted)}
+.jt-card-text{margin:14px 22px 0;font-size:15px;line-height:1.75}
+.jt-card-history{margin:14px 22px 0;padding-top:12px;border-top:1px dashed var(--muted);font-size:14px;color:var(--muted)}
+.jt-card-links{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;border-top:2px solid var(--ink)}
+.jt-card-links a{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:0;padding:0 10px;font-size:15px;text-decoration:none;background:var(--pale)}
+.jt-card-links a+a{border-left:2px solid var(--ink)}
+.jt-card-links a:hover{background:var(--yellow)}
+.jt-card-history{margin-bottom:22px}
+.jt-card{min-height:100%}
+.carrier-cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:center;border:var(--border);border-radius:var(--radius);background:var(--pine-bg);padding:32px}
+.carrier-cta h2{font-size:30px;margin:10px 0}
+.carrier-cta p{margin:0;line-height:1.75}
+.carrier-cta-links{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+@media(max-width:760px){.jump-chips{margin-bottom:28px}.jump-chips a{font-size:14px;padding:0 14px}.jt-cards{grid-template-columns:1fr;gap:16px}.jt-card h3{font-size:24px}.carrier-cta{grid-template-columns:1fr;padding:22px}.carrier-cta h2{font-size:24px}}
