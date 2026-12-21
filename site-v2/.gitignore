@@ -2,3 +2,6 @@ node_modules/
 dist/
 .astro/
 public/art/
+public/assets/jinjia/
+public/assets/24si/
+src/lib/places.json

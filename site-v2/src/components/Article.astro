@@ -1,0 +1,102 @@
+---
+// 共用文章樣板：祭典專題、十三程序、職務、陣頭、認識迎王都用這一個。
+// 舊站段落錨點 #section-N 保留，舊連結帶錨點也能跳到同一段。
+import Base from '../layouts/Base.astro';
+import Art from './Art.astro';
+import {BASE,SITE,html,plain,readMinutes,familyOf,articleSummary} from '../lib/data.mjs';
+const {a,crumbs,meta=[]}=Astro.props;
+const family=familyOf(a);const i=family.findIndex(x=>x.slug===a.slug);
+const prev=family[i-1],next=family[i+1];
+const desc=articleSummary(a);
+const graph=[{'@type':'Article',headline:plain(a.title),description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,image:`${SITE}${BASE}/art/${a.art}.webp`,isPartOf:{'@id':SITE+BASE+'/#website'}}];
+const groups=figs=>{const m=new Map();for(const f of figs){const k=f.group||'';(m.get(k)||m.set(k,[]).get(k)).push(f);}return [...m];};
+const facts=a.facts||[];
+---
+<Base title={plain(a.title)} description={desc} nav={a.nav} graph={graph} crumbs={crumbs}>
+
+<header class="wrap art-head">
+  <div class="art-head-copy">
+    <span class="eyebrow">{a.section}・{plain(a.kicker||'')}</span>
+    <h1 set:html={html(a.title)}/>
+    {a.lead&&<p class="lead" set:html={html(a.lead)}/>}
+    <dl class="meta">
+      {meta.map(([k,v])=><div><dt>{k}</dt><dd set:html={v}/></div>)}
+      <div><dt>閱讀時間</dt><dd>約 {readMinutes(a.sections)} 分鐘</dd></div>
+    </dl>
+  </div>
+  <Art name={a.art} size={220} class="art-head-img"/>
+</header>
+
+<div class="wrap art-layout">
+  <aside class="toc" aria-label="本篇目錄">
+    <span class="eyebrow">本篇目錄</span>
+    <ol>{a.sections.map((s,n)=><li><a href={'#section-'+(n+1)} set:html={html(s.title)}/></li>)}<slot name="toc"/></ol>
+  </aside>
+  <article class="prose">
+    {facts.length>0&&<dl class="facts">{facts.map(([k,v])=><div><dt>{k}</dt><dd set:html={html(v)}/></div>)}</dl>}
+    {a.sections.map((s,n)=>(<section id={'section-'+(n+1)}>
+      <h2 set:html={html(s.title)}/>
+      {(s.paragraphs||[]).map(p=><p set:html={html(p)}/>)}
+      {s.items&&<ul>{s.items.map(p=><li set:html={html(p)}/>)}</ul>}
+      {s.figures?.length>0&&groups(s.figures).map(([g,figs])=>(<div class="fig-group">
+        {g&&<h3>{g.replace(/\u3000/g,' ')}</h3>}
+        <ul class="figs">{figs.map(f=><li><figure>
+          <img src={f.src} alt={f.alt} width={f.width||480} height={f.height||720} loading="lazy" decoding="async"/>
+          <figcaption>{f.slot&&<small>{f.slot}</small>}<strong>{f.title}</strong>{(f.details||[]).map(d=><span><b>{d.label}</b>{d.value}</span>)}</figcaption>
+        </figure></li>)}</ul>
+      </div>))}
+    </section>))}
+    <slot/>
+    {a.related?.length>0&&<section class="more" aria-labelledby="more"><h2 id="more">延伸閱讀</h2><ul>{a.related.map(l=><li><a href={l.url}>{l.title} <span aria-hidden="true">→</span></a></li>)}</ul></section>}
+  </article>
+</div>
+
+<nav class="wrap pager" aria-label="上一篇與下一篇">
+  {prev?<a href={prev.url}><small>← 上一篇</small><strong set:html={html(prev.title)}/></a>:<a href={a.hub}><small>← 回到目錄</small><strong>{a.section}</strong></a>}
+  {next?<a class="next" href={next.url}><small>下一篇 →</small><strong set:html={html(next.title)}/></a>:<a class="next" href={a.hub}><small>回到目錄 →</small><strong>{a.section}</strong></a>}
+</nav>
+
+</Base>
+
+<style>
+.art-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-block:28px 40px;border-bottom:1.5px solid var(--line)}
+.art-head h1{font-size:var(--step-4);line-height:1.2;margin:10px 0 16px}
+.lead{font-size:var(--step-1);line-height:1.8;color:var(--ink-2);max-width:30em}
+.meta{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:24px}
+.meta dt{font-size:var(--step--1);color:var(--ink-2)}.meta dd{font-size:1.02rem}
+.meta dd :global(a){color:var(--sea)}
+.art-head-img{width:clamp(140px,20vw,220px);height:auto;background:var(--sea-bg);border-radius:50%;padding:12px}
+.art-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-top:40px}
+.toc{position:sticky;top:96px;align-self:start;font-size:.95rem;max-height:calc(100vh - 120px);overflow:auto}
+.toc ol{padding-left:1.2em;margin-top:10px;display:grid;gap:10px;line-height:1.6}
+.toc a,.toc :global(a){text-decoration:none;color:var(--ink-2)}.toc a:hover{color:var(--ink);text-decoration:underline}
+section{scroll-margin-top:96px}
+.prose>section+section,.prose>:global(section){margin-top:2.6em}
+.prose ul{padding-left:1.3em;margin-top:1em;display:grid;gap:.5em}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:2.4em}
+.facts div{padding:14px 16px;border-radius:14px;background:var(--paper-2)}
+.facts dt{font-size:var(--step--1);color:var(--ink-2)}
+.fig-group{margin-top:1.6em}
+.fig-group h3{font-size:var(--step-0);margin-bottom:.6em;color:var(--vermilion)}
+.prose ul.figs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.figs figure{height:100%;display:flex;flex-direction:column;border-radius:var(--r);background:var(--paper-2);overflow:hidden}
+.figs img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:var(--gold-bg)}
+.figs figcaption{display:grid;gap:4px;padding:12px 14px 14px;font-size:var(--step--1);line-height:1.6}
+.figs figcaption small{color:var(--ink-2)}
+.figs figcaption strong{font-weight:400;font-size:1.05rem}
+.figs figcaption b{font-weight:400;color:var(--ink-2);margin-right:.4em}
+.more{margin-top:3em;padding:24px;border-radius:var(--r-lg);background:var(--gold-bg)}
+.more h2{font-size:var(--step-1);margin:0 0 14px}
+.prose .more ul{list-style:none;padding:0;display:grid;gap:8px;margin:0}
+.more a{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px dashed #D8C690;text-decoration:none;color:var(--ink)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:64px}
+.pager a{display:flex;flex-direction:column;padding:20px 24px;border-radius:var(--r);border:1.5px solid var(--line);text-decoration:none}
+.pager a:hover{background:var(--paper-2)}.pager .next{text-align:right}
+.pager small{color:var(--ink-2)}.pager strong{font-weight:400;font-size:var(--step-1)}
+@media (max-width:900px){
+  .art-head{grid-template-columns:1fr}.art-head-img{display:none}
+  .art-layout{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;max-height:none;padding:18px 20px;border-radius:var(--r);background:var(--paper-2)}
+}
+@media (max-width:600px){.pager{grid-template-columns:1fr}.pager .next{text-align:left}.prose ul.figs{grid-template-columns:1fr 1fr}}
+</style>

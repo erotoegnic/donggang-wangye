@@ -13,12 +13,15 @@
 | 時間：八天祭典 | `/v2/festival/day-1/` … `day-8/` | guide/1–8.html |
 | 人：七角頭總覽 | `/v2/people/jiaotou/` | neighborhoods.html ＋ carriers.html（七角頭卡片、2027 職務、1952 年起歷科職務對照表） |
 | 人：七角頭 | `/v2/people/jiaotou/<slug>/` | neighborhoods/<slug>.html ＋ carriers/<slug>.html（同一角頭的地方史與轎班史合為一頁） |
-| 人：職務與陣頭 | `/v2/people/…`（第二階段） | roles、troupes 相關頁 |
-| 地方 | `/v2/places/`（第二階段） | map.html、各地點頁 |
-| 認識迎王 | `/v2/about/`（第二階段） | about.html、about/*.html |
+| 時間：專題與十三程序細節 | `/v2/festival/<slug>/` | guide/<專題>.html（8 篇）、rituals/*.html（4 篇） |
+| 人 | `/v2/people/` | （新）七角頭、職務、陣頭三個入口 |
+| 人：職務 | `/v2/people/roles/`、`/v2/people/roles/<slug>/` | people.html、people/*.html（含大總理、副總理名單）、troupes/group-dahan-music.html |
+| 人：陣頭與藝陣 | `/v2/people/troupes/`、`/v2/people/troupes/<slug>/` | troupes.html、troupes/*.html（6 篇陣式專文＋20 支陣團，名錄可篩選） |
+| 地方 | `/v2/places/` | 25 個已核對座標的地點，附導航；互動地圖 map.html、city-lab.html 仍用舊頁 |
+| 認識迎王 | `/v2/about/`、`/v2/about/<slug>/`、`/v2/about/kings/` | about.html（十三則典故）、about/*.html、kings.html |
 | 觀禮指南 | `/v2/visit/`（第三階段） | 觀禮須知 |
 
-第一階段還沒做的入口，導覽列先連回舊站對應頁。
+第二階段起舊站所有內容頁都已搬入 v2；只有三張互動地圖（map.html、neighborhoods.html#map-reading 的繪本地圖、city-lab.html）仍連回舊站。
 
 ## 舊 → 新網址
 
@@ -28,10 +31,21 @@
 - `/guide/N.html` → `/v2/festival/day-N/`
 - `/guide.html`、`/overview.html`、`/rituals.html`、`/guide/pre-festival.html` → `/v2/festival/`（保留 #錨點）
 - `/neighborhoods.html`、`/carriers.html` → `/v2/people/jiaotou/`
-- `/neighborhoods/<slug>.html`、`/carriers/<slug>.html` → `/v2/people/jiaotou/<slug>/`
-- 其餘 → 舊站原網址
+- `/neighborhoods/<slug>.html`、`/carriers/<slug>.html` → `/v2/people/jiaotou/<slug>/`（#section-N → #pN／#cN，#career-history → #history）
+- `/guide/<專題>.html`、`/rituals/<slug>.html` → `/v2/festival/<slug>/`
+- `/people.html`、`/people/<slug>.html` → `/v2/people/roles/…`
+- `/troupes.html`、`/troupes/<slug>.html` → `/v2/people/troupes/…`
+- `/about.html`、`/about/<slug>.html`、`/kings.html` → `/v2/about/…`
+- 其餘（互動地圖）→ 舊站原網址
 
-第二階段正式切換時，舊網址要各輸出一個 meta refresh ＋ canonical 的轉址頁，對照表沿用 `route()`。
+文章頁保留舊站的 `#section-N` 段落錨點。
+
+轉址頁由 `scripts/redirects.mjs` 產生（正式切換時用）：
+
+```bash
+node scripts/redirects.mjs --check          # 檢查 90 個舊網址都對應到 dist/ 內存在的頁面與錨點
+node scripts/redirects.mjs <輸出資料夾>      # 產生 noindex＋canonical＋meta refresh 轉址頁，並換算舊錨點
+```
 
 ## 檔案
 
@@ -39,7 +53,10 @@
 - `src/layouts/Base.astro`：head（noindex、canonical、OG、JSON-LD）、導覽、麵包屑、頁尾。
 - `src/styles/global.css`：設計 token 與共用元件。
 - `scripts/prepare-assets.mjs`：把 `raster-art-data.mjs` 的插圖轉成 `public/art/*.webp`（建置產物，不進版控）。
-- `scripts/subset-font.mjs`：建置後依實際用字產生 `dist/fonts/huninn.woff2`。
+- `scripts/subset-font.mjs`：粉圓只用於標題、導覽、按鈕；內文用系統字。產生兩層子集：共用 `fonts/huninn.woff2`（約 46KB）＋每頁補字 `fonts/p/<hash>.woff2`（中位數約 6KB），寫進各頁 `<head>`。
+- `src/components/Article.astro`：所有專文共用的樣板（段落、清單、人物圖卡、事實表、延伸閱讀、上下篇）。
+- `src/components/Cards.astro`：目錄頁的文章卡片。
+- `src/lib/places.json`：由 prepare-assets 從舊站 `home-map.mjs` 輸出（該模組會讀檔，不能被打包）。
 
 ## 建置與預覽
 
@@ -49,8 +66,8 @@ cd site-v2 && npm install && PYTHON=python3 npm run build
 
 `dist/` 的內容放進 gh-pages 的 `v2/` 資料夾，不動舊站檔案。
 
-## 已知待辦（第二階段）
+## 已知待辦
 
-- 字型子集 286KB：改為依頁面或依區塊分割（舊站作法），或只對標題用 Huninn、內文用系統字。
-- 其餘樣板：職務、陣頭、地點、專文、觀禮指南。
-- 舊網址轉址頁、sitemap；開放索引前維持全站 noindex 與 robots Disallow。
+- 第三階段：觀禮指南 `/v2/visit/`、sitemap、結構化資料補強；開放索引前維持全站 noindex 與 robots Disallow。
+- 互動地圖整合進 v2。
+- 正式切換：v2 改到 `/donggang-wangye/`，舊網址放轉址頁（見上）。

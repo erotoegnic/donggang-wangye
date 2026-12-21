@@ -1,0 +1,11 @@
+---
+import Article from '../../../components/Article.astro';
+import {BASE,troupeTraditions,troupeGroups} from '../../../lib/data.mjs';
+const all=[...troupeTraditions,...troupeGroups];
+export function getStaticPaths(){return [...troupeTraditions,...troupeGroups].map(a=>({params:{slug:a.slug},props:{a}}));}
+const {a}=Astro.props;
+const tradition=a.relatedType?troupeTraditions.find(t=>t.slug===a.relatedType):null;
+const crumbs=[{name:'職務與陣頭',url:BASE+'/people/'},{name:'陣頭與藝陣',url:BASE+'/people/troupes/'},{name:a.title}];
+const meta=a.directory?[['類型',a.type],...(tradition?[['陣式專文',`<a href="${tradition.url}">${tradition.title}</a>`]]:[])]:[['代表陣團',a.group]];
+---
+<Article a={a} crumbs={crumbs} meta={meta}/>

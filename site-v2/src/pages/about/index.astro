@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import Cards from '../../components/Cards.astro';
+import {BASE,SITE,background,aboutArticles,html,readMinutes} from '../../lib/data.mjs';
+const desc='從王爺信仰與王船源流、溫王傳說、東港溫記、大清府迎王到七角頭的世代承襲，認識東港迎王的地方典故。';
+const graph=[{'@type':'Article',headline:'認識迎王，從東港的典故說起',description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'}}];
+---
+<Base title="認識迎王" description={desc} nav="about" graph={graph} crumbs={[{name:'認識迎王'}]}>
+<header class="wrap page-head">
+  <div><span class="eyebrow">溫王信仰・海港往事・七角頭傳承</span><h1>認識迎王，<br>從東港的典故說起</h1><p>溫王傳說、漂木建廟、大清府迎王，以及七角頭轎班的職務與傳承。先讀十三則典故，再挑一篇專文深入。</p></div>
+  <Art name="temple-donglong" size={200} class="head-art"/>
+</header>
+<nav class="wrap jump" aria-label="本頁段落"><a href="#topics"><span>1</span>六篇專文</a><a href="#stories"><span>2</span>十三則典故</a><a href="#kings"><span>3</span>歷科大千歲</a></nav>
+
+<section class="section" id="topics" aria-labelledby="topics-title">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">延伸專文</span><h2 id="topics-title">六篇專文，從源流讀到意義</h2><p>王爺信仰的源流、台灣各地的王船祭、東港的港口與漁業，以及迎王的規矩與意義。</p></div></div>
+    <Cards items={aboutArticles}/>
+  </div>
+</section>
+
+<section class="section stories" id="stories" aria-labelledby="stories-title">
+  <div class="wrap layout">
+    <aside class="toc" aria-label="十三則典故">
+      <span class="eyebrow">十三則典故・約 {readMinutes(background)} 分鐘</span>
+      <ol>{background.map((s,i)=><li><a href={'#section-'+(i+1)} set:html={html(s.title)}/></li>)}</ol>
+    </aside>
+    <div class="prose">
+      <h2 id="stories-title" class="sr">十三則典故</h2>
+      {background.map((s,i)=>(<section id={'section-'+(i+1)}><h3 set:html={html(s.title)}/>{(s.paragraphs||[]).map(p=><p set:html={html(p)}/>)}</section>))}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kings" aria-labelledby="kings-title">
+  <div class="wrap kings">
+    <div><span class="eyebrow">資料</span><h2 id="kings-title">歷科大千歲尊姓</h2><p>1952 年以來每一科的大千歲尊姓與負責轎班。姓氏要在當科請王時確認，轎班職務則先行抽定。</p></div>
+    <a class="btn btn-gold" href={BASE+'/about/kings/'}>看歷科尊姓 →</a>
+  </div>
+</section>
+</Base>
+<style>
+.stories{background:var(--paper-2)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.toc{position:sticky;top:96px;align-self:start;font-size:.95rem;max-height:calc(100vh - 120px);overflow:auto}
+.toc ol{padding-left:1.2em;margin-top:10px;display:grid;gap:10px;line-height:1.6}
+.toc a{text-decoration:none;color:var(--ink-2)}.toc a:hover{color:var(--ink);text-decoration:underline}
+.prose section{scroll-margin-top:96px}
+.prose section+section{margin-top:2.6em}
+.prose h3{font-size:var(--step-2);margin-bottom:.7em}
+.kings{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:32px;border:1.5px solid var(--line);border-radius:var(--r-lg);background:var(--gold-bg)}
+.kings h2{font-size:var(--step-3);margin:6px 0 8px}.kings p{color:var(--ink-2);max-width:34em}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none;padding:18px 20px;border-radius:var(--r);background:var(--paper)}}
+</style>

@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Art from '../components/Art.astro';
-import {BASE,V1,SITE,days,stages,jiaotou,aboutTopics,aboutUrl,beforeTopics} from '../lib/data.mjs';
+import {BASE,V1,SITE,route,days,stages,jiaotou,aboutTopics,aboutUrl,beforeTopics} from '../lib/data.mjs';
 const paths=[
   {key:'time',eyebrow:'時間',title:'一科迎王怎麼走',lead:'從上一科送王後抽職務，到請水、遶境、遷船與送王。',art:'flag',tone:'sea',href:BASE+'/festival/',links:[[BASE+'/festival/#before','迎王前的籌備'],[BASE+'/festival/#days','八天祭典'],[BASE+'/festival/#stages','十三道程序']]},
-  {key:'people',eyebrow:'人',title:'誰在完成迎王',lead:'七角頭轎班、王府內外的職務，以及跟著王駕出巡的陣頭。',art:'carrier-blue',tone:'pine',href:BASE+'/people/jiaotou/',links:[[BASE+'/people/jiaotou/','七角頭與轎班'],[V1+'/people.html','十二種職務'],[V1+'/troupes.html','陣頭與藝陣']]},
-  {key:'place',eyebrow:'地方',title:'走進東港街區',lead:'東隆宮、七座角頭廟、請水與送王的海岸，和港邊的漁村。',art:'temple-donglong',tone:'vermilion',href:V1+'/map.html',links:[[V1+'/about/donglong-temple.html','東隆宮'],[V1+'/map.html','迎王地圖'],[V1+'/about/port-and-fishery.html','港口與漁業']]},
+  {key:'people',eyebrow:'人',title:'誰在完成迎王',lead:'七角頭轎班、王府內外的職務，以及跟著王駕出巡的陣頭。',art:'carrier-blue',tone:'pine',href:BASE+'/people/jiaotou/',links:[[BASE+'/people/jiaotou/','七角頭與轎班'],[route('/people.html'),'十二種職務'],[route('/troupes.html'),'陣頭與藝陣']]},
+  {key:'place',eyebrow:'地方',title:'走進東港街區',lead:'東隆宮、七座角頭廟、請水與送王的海岸，和港邊的漁村。',art:'temple-donglong',tone:'vermilion',href:BASE+'/places/',links:[[route('/about/donglong-temple.html'),'東隆宮'],[BASE+'/places/','迎王地圖'],[route('/about/port-and-fishery.html'),'港口與漁業']]},
 ];
 const phases=[
   {id:'before',label:'迎王前',sub:'約一至三年',items:stages.filter(s=>s.phase==='before')},
@@ -22,7 +22,7 @@ const graph=[{'@type':'Event',name:'2027 丁未正科東港迎王平安祭典',d
       <p class="status"><b>2027</b>丁未正科・祭典日期待東隆宮公告</p>
       <h1>東港迎王<span>平安祭典</span></h1>
       <p class="hero-lead">每逢丑、辰、未、戌年，東港人從海邊迎來代天巡狩的千歲爺，八天後再以王船恭送出海。這是一本讀懂迎王的文化繪本。</p>
-      <div class="hero-cta"><a class="btn btn-gold" href={BASE+'/festival/'}>一科迎王怎麼走 <span class="arr">→</span></a><a class="btn" href={V1+'/about/customs-and-taboos.html'}>觀禮須知</a></div>
+      <div class="hero-cta"><a class="btn btn-gold" href={BASE+'/festival/'}>一科迎王怎麼走 <span class="arr">→</span></a><a class="btn" href={route('/about/customs-and-taboos.html')}>觀禮須知</a></div>
     </div>
     <figure class="hero-art">
       <img src={BASE+'/art/wangchuan.webp'} srcset={`${BASE}/art/wangchuan-480.webp 480w, ${BASE}/art/wangchuan-800.webp 800w, ${BASE}/art/wangchuan.webp 1536w`} sizes="(max-width:900px) 100vw, 640px" width="1536" height="1024" alt="王船經過東隆宮黃金牌樓，轎班與民眾簇擁的繪本插畫" fetchpriority="high">
@@ -89,7 +89,7 @@ const graph=[{'@type':'Event',name:'2027 丁未正科東港迎王平安祭典',d
 
 <section class="section essays" aria-labelledby="es-title">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">認識迎王</span><h2 id="es-title">為什麼迎王，為什麼燒王船</h2></div><a class="btn" href={V1+'/about.html'}>典故與傳說 <span class="arr">→</span></a></div>
+    <div class="section-head"><div><span class="eyebrow">認識迎王</span><h2 id="es-title">為什麼迎王，為什麼燒王船</h2></div><a class="btn" href={route('/about.html')}>典故與傳說 <span class="arr">→</span></a></div>
     <div class="essay-grid">
       {essays.map((a,i)=>(
         <a class={'essay'+(i===0?' essay-lead':'')} href={aboutUrl(a)}>

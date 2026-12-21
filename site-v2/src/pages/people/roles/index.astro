@@ -1,0 +1,35 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
+import Cards from '../../../components/Cards.astro';
+import {BASE,SITE,roles} from '../../../lib/data.mjs';
+const types=[...new Set(roles.map(r=>r.type))];
+const intro={'祭祀人員':'代表地方主祭、行禮與籌備的人。大總理、副總理由角頭遴選，參事與委員會讓三年一科的工作接得起來。','神職':'由神明擔任的職務。中軍府是千歲爺的先鋒，比王駕更早到任。','禮樂與執事':'在王府內外執行儀式、維持秩序、扛轎與奏樂的團體與人員。'};
+const desc='東港迎王的十二種職務：大總理、副總理、內外總理、參事、委員會、中軍府、班頭、內司、轎班、神樂團、先鋒官與砲首、王船工作團隊。';
+const graph=[{'@type':'CollectionPage',name:'迎王的職務',description:desc,inLanguage:'zh-Hant',url:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'}}];
+---
+<Base title="迎王的職務" description={desc} nav="people" graph={graph} crumbs={[{name:'職務與陣頭',url:BASE+'/people/'},{name:'職務'}]}>
+<header class="wrap page-head">
+  <div><span class="eyebrow">人・職務</span><h1>誰在完成<br>一科迎王</h1><p>從主祭的大總理、千歲爺的先鋒中軍府，到扛轎的轎班、奏樂的神樂團。十二種職務，分成三類。</p></div>
+  <Art name="grand-chief" size={200} class="head-art"/>
+</header>
+<nav class="wrap jump" aria-label="本頁段落">{types.map((t,i)=><a href={'#type-'+(i+1)}><span>{i+1}</span>{t}</a>)}</nav>
+{types.map((t,i)=>(
+  <section class="section" id={'type-'+(i+1)} aria-labelledby={'type-title-'+(i+1)}>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">{roles.filter(r=>r.type===t).length} 種職務</span><h2 id={'type-title-'+(i+1)}>{t}</h2><p>{intro[t]}</p></div></div>
+      <Cards items={roles.filter(r=>r.type===t)}/>
+    </div>
+  </section>
+))}
+<section class="section" aria-labelledby="more-people">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">也是迎王的人</span><h2 id="more-people">七角頭與陣頭</h2></div></div>
+    <div class="pair">
+      <a class="btn btn-gold" href={BASE+'/people/jiaotou/'}>七角頭與歷科轎班 →</a>
+      <a class="btn" href={BASE+'/people/troupes/'}>陣頭與藝陣 →</a>
+    </div>
+  </div>
+</section>
+</Base>
+<style>.pair{display:flex;flex-wrap:wrap;gap:12px}.section+.section{padding-top:0}</style>

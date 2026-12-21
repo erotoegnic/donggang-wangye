@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import {BASE,SITE,kingHistory,jiaotouName} from '../../lib/data.mjs';
+const rows=[...kingHistory].reverse();
+const desc='1952–2024 東港迎王歷科大千歲尊姓與負責轎班，2027 丁未正科尊姓待請水時確認。';
+const graph=[{'@type':'Dataset',name:'東港迎王歷科大千歲尊姓',description:desc,inLanguage:'zh-Hant',url:SITE+Astro.url.pathname,temporalCoverage:'1952/2027',isPartOf:{'@id':SITE+BASE+'/#website'}}];
+---
+<Base title="歷科大千歲尊姓" description={desc} nav="about" graph={graph} crumbs={[{name:'認識迎王',url:BASE+'/about/'},{name:'歷科大千歲尊姓'}]}>
+<header class="wrap page-head">
+  <div><span class="eyebrow">從報銜頭，到一科的記憶</span><h1>歷科大千歲尊姓</h1><p>姓氏要在當科請王時確認；轎班職務先行抽定，兩件事的時間不同。</p></div>
+  <Art name="grand-chief" size={200} class="head-art"/>
+</header>
+<div class="wrap body">
+  <div class="callout"><strong>2024 甲辰科：鄭府大千歲</strong><p>鄭姓於 2024 年 9 月 28 日請水時確認，是下表戰後紀錄中第一次出現。2027 丁未科雖已由下中街擔任大千歲轎班，尊姓仍待當科請王確認。</p></div>
+  <div class="data-table-wrap"><table class="data-table"><caption>1952–2024 戰後歷科尊姓，附 2027 待確認欄</caption>
+    <thead><tr><th scope="col">年份／科年</th><th scope="col">大千歲尊姓</th><th scope="col">負責轎班</th></tr></thead>
+    <tbody>{rows.map(r=><tr><th scope="row">{r.year}<small>{r.cycle}科</small></th><td>{r.surname?r.surname+'府':'待請王確認'}{r.year===1961&&<small class="alt">另有余姓異記</small>}</td><td><a href={`${BASE}/people/jiaotou/${r.carrier}/`}>{jiaotouName(r.carrier)}</a></td></tr>)}</tbody>
+  </table></div>
+  <p class="note">1961 辛丑科記為徐姓，另有傳抄紀錄作余姓。本表範圍為 1952 年起的東港迎王。</p>
+  <section class="story"><h2>從請水讀報銜頭</h2><p>大千歲尊姓在第 1 天請水時，由頭籤與報銜頭確認。</p><a class="btn" href={BASE+'/festival/welcoming/'}>讀請水與報銜頭的故事 →</a></section>
+</div>
+</Base>
+<style>
+.body{max-width:var(--w-text);padding-bottom:24px}
+.callout{padding:20px 24px;border-radius:var(--r);background:var(--gold-bg)}
+.callout p{margin-top:6px;color:var(--ink-2)}
+.alt{margin-left:8px;color:var(--ink-2);font-size:.82em}
+.story{margin-top:48px}.story h2{font-size:var(--step-2)}.story p{margin:8px 0 16px;color:var(--ink-2)}
+</style>

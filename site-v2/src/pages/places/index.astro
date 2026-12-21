@@ -1,0 +1,61 @@
+---
+// 地方入口：已核對座標的宮廟、科儀地點與陣團堂口，可直接開 Google 地圖導航。
+// 互動繪本地圖與立體街區仍沿用舊站頁面（JavaScript 較重，下一階段再整合）。
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import {BASE,V1,SITE,mapPlaces,placeCategories,jiaotou,swatch} from '../../lib/data.mjs';
+const order=['ritual-site','temple','troupe-base'];
+const lead={'ritual-site':'請水與送王的海岸、東隆宮，以及升帆與降帆的嘉蓮宮。','temple':'七角頭各自的角頭廟。迎王期間，轎班多半從自己的廟埕出發。','troupe-base':'陣團的堂口。出陣前後會在這裡開館、練陣與謝館。'};
+const color=id=>{const j=jiaotou.find(x=>'place-'+x.slug===id);return j?j.swatch:null;};
+const gmap=p=>`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+const nav=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+const desc=`東港迎王的 ${mapPlaces.length} 個地點：東隆宮、鎮海公園海岸、七角頭角頭廟與陣團堂口，每一處都附 Google 地圖導航與相關故事。`;
+const graph=[{'@type':'ItemList',name:'東港迎王地點',description:desc,url:SITE+Astro.url.pathname,itemListElement:mapPlaces.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Place',name:p.title,geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lng},url:SITE+p.url}}))}];
+---
+<Base title="迎王地點與地圖" description={desc} nav="map" graph={graph} crumbs={[{name:'地方'}]}>
+<header class="wrap page-head">
+  <div><span class="eyebrow">地方</span><h1>走進東港街區</h1><p>宮廟、海岸與堂口，是迎王真正發生的地方。每一處都可以直接開 Google 地圖導航，也連到在那裡發生的故事。</p></div>
+  <Art name="palace" size={200} class="head-art"/>
+</header>
+<nav class="wrap jump" aria-label="本頁段落">{order.map((c,i)=><a href={'#'+c}><span>{i+1}</span>{placeCategories[c]}</a>)}<a href="#maps"><span>{order.length+1}</span>互動地圖</a></nav>
+
+{order.map(c=>(
+  <section class="section" id={c} aria-labelledby={c+'-title'}>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">{mapPlaces.filter(p=>p.category===c).length} 處</span><h2 id={c+'-title'}>{placeCategories[c]}</h2><p>{lead[c]}</p></div></div>
+      <ul class="places">
+        {mapPlaces.filter(p=>p.category===c).map(p=>(
+          <li style={color(p.id)?`--c:${color(p.id)}`:''} class={color(p.id)?'has-c':''}>
+            <h3>{p.title}</h3>
+            <a class="main" href={p.url}>{p.urlTitle} →</a>
+            {p.related.length>0&&<ul class="rel">{p.related.slice(0,4).map(r=><li><a href={r.url}>{r.title}</a></li>)}</ul>}
+            <p class="go"><a href={nav(p)} target="_blank" rel="noopener">導航<span class="sr">（另開視窗）</span></a><a href={gmap(p)} target="_blank" rel="noopener">在 Google 地圖看<span class="sr">（另開視窗）</span></a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+))}
+
+<section class="section" id="maps" aria-labelledby="maps-title">
+  <div class="wrap maps">
+    <div><span class="eyebrow">互動地圖</span><h2 id="maps-title">換個方式看東港</h2><p>平面地圖可以搜尋與篩選地點；繪本地圖把八座宮廟配回街庄；立體街區用 3D 模型看整個港區。這三張地圖暫時沿用舊版頁面。</p></div>
+    <div class="links"><a class="btn btn-gold" href={V1+'/map.html'}>平面地圖 →</a><a class="btn" href={V1+'/neighborhoods.html#map-reading'}>繪本地圖 →</a><a class="btn" href={V1+'/city-lab.html'}>立體街區 →</a></div>
+  </div>
+</section>
+</Base>
+<style>
+.section+.section{padding-top:0}
+.places{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.places>li{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.places>li.has-c{box-shadow:inset 8px 0 0 var(--c);padding-left:30px}
+.places h3{font-size:var(--step-1);font-weight:400}
+.main{color:var(--sea)}
+.rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rel a{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--paper-2);font-size:var(--step--1);text-decoration:none}
+.go{display:flex;gap:16px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--hair);font-size:.95rem}
+.maps{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding:32px;border-radius:var(--r-lg);background:var(--sea-bg)}
+.maps h2{font-size:var(--step-3);margin:6px 0 8px}.maps p{color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:760px){.maps{grid-template-columns:1fr;padding:22px}}
+</style>

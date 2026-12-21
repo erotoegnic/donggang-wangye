@@ -1,0 +1,28 @@
+---
+// 文章卡片格：目錄頁共用。
+import Art from './Art.astro';
+import {html,plain} from '../lib/data.mjs';
+const {items,cols=3,show='lead'}=Astro.props;
+---
+<ul class="cards" style={`--cols:${cols}`}>
+  {items.map(a=>(
+    <li data-type={a.type||a.kicker} data-search={plain([a.title,a.kicker,a.lead].join(' '))}><a href={a.url}>
+      <Art name={a.art} size={72}/>
+      <span class="t"><span class="k">{plain(a.kicker||'')}</span>
+      <strong set:html={html(a.title)}/>
+      {show==='lead'&&a.lead&&<span class="l">{plain(a.lead)}</span>}</span>
+    </a></li>
+  ))}
+</ul>
+<style>
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px}
+.cards a{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:start;height:100%;padding:18px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);text-decoration:none;transition:transform .15s,background .15s}
+.cards a:hover{background:var(--paper-2);transform:translateY(-2px)}
+.cards img{width:72px;height:auto;max-height:110px;object-fit:contain}
+.t{display:flex;flex-direction:column}
+.k{font-size:var(--step--1);color:var(--ink-2)}
+strong{font-weight:400;font-size:var(--step-1);line-height:1.4;margin-top:2px}
+.l{font-size:.95rem;color:var(--ink-2);line-height:1.7;margin-top:6px}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+</style>

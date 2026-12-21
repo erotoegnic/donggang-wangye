@@ -10,17 +10,25 @@ export const BASE='/donggang-wangye/v2';
 export const V1='/donggang-wangye';
 export const SITE='https://erotoegnic.github.io';
 
-// 舊站網址 → 新版網址（第一階段只有部分頁面，其餘導回舊站）。
+// 舊站網址 → 新版網址。舊站每一個頁面都在這裡有對應；只有互動地圖（map.html、city-lab.html）仍留在舊站。
+const festivalSlugs=new Set([...guideTopics.map(a=>a.slug),...ritualDetails.map(a=>a.slug)]);
+export const hubs={'/about.html':'/about/','/kings.html':'/about/kings/','/people.html':'/people/roles/','/troupes.html':'/people/troupes/','/neighborhoods.html':'/people/jiaotou/','/carriers.html':'/people/jiaotou/','/guide.html':'/festival/','/overview.html':'/festival/','/rituals.html':'/festival/#stages','/guide/pre-festival.html':'/festival/','/troupes/group-dahan-music.html':'/people/roles/music/'};
 export function route(url){
   if(!url)return url;
   if(/^(https?:|mailto:|#)/.test(url))return url;
-  const [p,hash]=url.split('#');const h=hash?'#'+hash:'';
+  const [p,hash]=url.split('#');let h=hash?'#'+hash:'';
   let m;
   if(p==='/'||p==='/index.html')return BASE+'/'+h;
-  if((m=p.match(/^\/guide\/([1-8])\.html$/)))return `${BASE}/festival/day-${m[1]}/${h}`;
-  if((m=p.match(/^\/(?:neighborhoods|carriers)\/([a-z]+)\.html$/))&&jiaotouSlugs.includes(m[1]))return `${BASE}/people/jiaotou/${m[1]}/`;
-  if(['/neighborhoods.html','/carriers.html'].includes(p))return `${BASE}/people/jiaotou/${h}`;
-  if(['/guide.html','/overview.html','/rituals.html','/guide/pre-festival.html'].includes(p))return `${BASE}/festival/${h}`;
+  if(hubs[p]){if(hubs[p].startsWith('/festival/'))h=({'#festival-days':'#days','#pre-festival':'#before','#pre-procedures':'#before','#festival-procedures':'#stages','#second-night':'#night'})[h]||h;const u=BASE+hubs[p];return u.includes('#')?(h?u.split('#')[0]+h:u):u+(p==='/guide/pre-festival.html'&&!h?'#before':h);}
+  if((m=p.match(/^\/guide\/([1-8])\.html$/)))return `${BASE}/festival/day-${m[1]}/${h.replace(/^#section-(\d+)$/,'#s$1')}`;
+  if((m=p.match(/^\/(neighborhoods|carriers)\/([a-z]+)\.html$/))&&jiaotouSlugs.includes(m[2])){
+    h=h==='#career-history'?'#history':h.replace(/^#section-(\d+)$/,(_,n)=>'#'+(m[1]==='neighborhoods'?'p':'c')+n);
+    return `${BASE}/people/jiaotou/${m[2]}/${h}`;
+  }
+  if((m=p.match(/^\/(guide|rituals)\/([a-z0-9-]+)\.html$/))&&festivalSlugs.has(m[2]))return `${BASE}/festival/${m[2]}/${h}`;
+  if((m=p.match(/^\/people\/([a-z0-9-]+)\.html$/)))return `${BASE}/people/roles/${m[1]}/${h}`;
+  if((m=p.match(/^\/troupes\/([a-z0-9-]+)\.html$/)))return `${BASE}/people/troupes/${m[1]}/${h}`;
+  if((m=p.match(/^\/about\/([a-z0-9-]+)\.html$/)))return `${BASE}/about/${m[1]}/${h}`;
   return V1+p+h;
 }
 // 內文 HTML 裡的站內連結一併轉換。
@@ -47,5 +55,39 @@ export const days=itinerary.map(d=>({...d,stages:(dayStages[d.number]||[]).map(n
 
 export {aboutTopics,ritualDetails,people,ensembles,catalogue,chapters,articlePath,assignments2027};
 export const v1=a=>route('/'+articlePath(a));
-export const aboutUrl=a=>`${V1}/about/${a.slug}.html`;
+export const aboutUrl=a=>`${BASE}/about/${a.slug}/`;
 export const readMinutes=sections=>Math.max(1,Math.round(sections.flatMap(s=>s.paragraphs||[]).map(plain).join('').length/450));
+
+// 第二階段：所有文章統一成一種格式，給 Article 樣板與目錄頁使用。
+import {relatedFor} from '../../../flow.mjs';
+import {background} from '../../../articles.mjs';
+export {background};
+const fallbackArt={temple:'temple-donglong',map:'palace',person:'carrier-yellow',book:'blessing',drum:'lantern',mask:'wudu',wave:'boat',leaf:'offerings',flag:'flag',boat:'boat'};
+const artFor=a=>a.slug==='chief'?'grand-chief':['inner-outer','deputy','advisers'].includes(a.slug)?'official-black':a.slug==='marshal'?'carrier-white':a.slug==='night-patrol'?'carrier-blue':/eight-generals|shijia/.test(a.slug)?'eighth':fallbackArt[a.icon]||a.icon||'boat';
+const sectionLabel={guide:'一科迎王',rituals:'一科迎王',people:'職務',troupes:'陣頭與藝陣',about:'認識迎王'};
+const hubUrl={guide:'/festival/',rituals:'/festival/#stages',people:'/people/roles/',troupes:'/people/troupes/',about:'/about/'};
+const navKey={guide:'festival',rituals:'festival',people:'people',troupes:'people',about:'about'};
+const fig=f=>({...f,src:BASE+f.src});
+const norm=(a,family)=>({...a,family,url:route('/'+articlePath(a)),art:artFor(a),section:sectionLabel[a.category],hub:BASE+hubUrl[a.category],nav:navKey[a.category],
+  sections:a.sections.map(s=>({...s,figures:s.figures?.map(fig)})),
+  related:(()=>{try{return relatedFor(a).map(l=>({...l,url:route(l.url)}));}catch{return [];}})()});
+export const festivalTopics=[...guideTopics,...ritualDetails].map(a=>norm(a,'festival'));
+export const roles=people.map(a=>norm(a,'roles'));
+export const troupeTraditions=ensembles.map(a=>norm(a,'troupes'));
+export const troupeGroups=catalogue.map(a=>norm(a,'troupes'));
+export const aboutArticles=aboutTopics.map(a=>norm({...a,category:'about'},'about'));
+export const allArticles=[...festivalTopics,...roles,...troupeTraditions,...troupeGroups,...aboutArticles];
+export const familyOf=a=>a.category==='troupes'?[...troupeTraditions,...troupeGroups]:allArticles.filter(x=>x.family===a.family&&x.category===a.category);
+export const pathOf=url=>url.slice(BASE.length);
+import {articleSummary} from '../../../seo.mjs';
+export {articleSummary};
+export {chiefHistory} from '../../../chief-history.mjs';
+export {deputyHistory} from '../../../deputy-history.mjs';
+export {kingHistory} from '../../../king-history.mjs';
+export const jiaotouName=slug=>jiaotou.find(j=>j.slug===slug)?.name;
+// 地方：沿用舊站地圖已核對座標（OpenStreetMap 等來源）的地點。
+import placeData from './places.json' with {type:'json'};
+const {pins,categories:placeCategories}=placeData;
+const titleOf=url=>{const a=allArticles.find(x=>x.url===route(url));if(a)return plain(a.title);const j=url.match(/^\/(?:neighborhoods|carriers)\/([a-z]+)\.html$/);if(j)return (url.startsWith('/carriers')?'轎班：':'')+jiaotou.find(x=>x.slug===j[1]).name;const d=url.match(/^\/guide\/(\d)\.html$/);if(d){const x=days.find(y=>y.number===+d[1]);return `第 ${x.number} 天・${x.title}`;}return {'/about.html':'認識迎王','/rituals.html':'十三道程序','/kings.html':'歷科大千歲尊姓'}[url.split('#')[0]]||url;};
+export const mapPlaces=pins.map(p=>({id:p.id,title:p.title,category:p.category,lat:p.lat,lng:p.lng,art:p.art?.[0],url:route(p.url),urlTitle:titleOf(p.url),related:(p.related||[]).map(u=>({url:route(u),title:titleOf(u)}))}));
+export {placeCategories};

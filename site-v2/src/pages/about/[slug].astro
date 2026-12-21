@@ -1,0 +1,7 @@
+---
+import Article from '../../components/Article.astro';
+import {BASE,aboutArticles} from '../../lib/data.mjs';
+export function getStaticPaths(){return aboutArticles.map(a=>({params:{slug:a.slug},props:{a}}));}
+const {a}=Astro.props;
+---
+<Article a={a} crumbs={[{name:'認識迎王',url:BASE+'/about/'},{name:a.title.split('：')[0]}]}/>

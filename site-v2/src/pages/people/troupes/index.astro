@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
+import Cards from '../../../components/Cards.astro';
+import {BASE,SITE,troupeTraditions,troupeGroups} from '../../../lib/data.mjs';
+const types=[...new Set(troupeGroups.map(t=>t.type))];
+const desc=`東港迎王的陣頭與藝陣：六篇陣式專文，以及 ${troupeGroups.length} 支陣團的堂口、角色與傳承，可依武陣、神將／家將、文陣、音樂陣團篩選。`;
+const graph=[{'@type':'CollectionPage',name:'陣頭與藝陣',description:desc,inLanguage:'zh-Hant',url:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'},
+  mainEntity:{'@type':'ItemList',itemListElement:troupeGroups.map((t,i)=>({'@type':'ListItem',position:i+1,name:t.title,url:SITE+t.url}))}}];
+---
+<Base title="陣頭與藝陣" description={desc} nav="people" graph={graph} crumbs={[{name:'職務與陣頭',url:BASE+'/people/'},{name:'陣頭與藝陣'}]}>
+<header class="wrap page-head">
+  <div><span class="eyebrow">人・陣頭</span><h1>跟著王駕<br>出巡的陣頭</h1><p>文陣、武陣、家將與神將，各有信仰脈絡和表現方式。先讀六篇陣式專文，再從堂口找到一支隊伍。</p></div>
+  <Art name="wudu" size={200} class="head-art"/>
+</header>
+<nav class="wrap jump" aria-label="本頁段落"><a href="#traditions"><span>1</span>陣式專文</a><a href="#directory"><span>2</span>陣團名錄</a></nav>
+
+<section class="section" id="traditions" aria-labelledby="tr-title">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">六篇陣式專文</span><h2 id="tr-title">先認識陣式</h2><p>從代表陣團讀神職、儀式規矩與身體技藝；每篇都連到同類型的陣團。</p></div></div>
+    <Cards items={troupeTraditions}/>
+  </div>
+</section>
+
+<section class="section dir" id="directory" aria-labelledby="dir-title">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">{troupeGroups.length} 支陣團</span><h2 id="dir-title">陣團名錄</h2><p>依堂口介紹傳承、角色與陣式。各科出陣名單依祭典公告。</p></div></div>
+    <div class="filters">
+      <label class="search"><span class="sr">找廟宇、堂口或陣團</span><input id="q" type="search" placeholder="找廟宇、堂口或陣團，例如「共心堂」「宋江」" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="陣團分類">{['全部',...types].map((t,i)=><button type="button" data-filter={t} aria-pressed={i===0?'true':'false'}>{t}</button>)}</div>
+    </div>
+    <p id="count" class="note" role="status" aria-live="polite">共 {troupeGroups.length} 支陣團</p>
+    <Cards items={troupeGroups}/>
+    <p id="empty" class="note" hidden>沒有符合的陣團，換個關鍵字或分類試試。</p>
+  </div>
+</section>
+</Base>
+<style>
+.dir{background:var(--pine-bg)}
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:12px}
+.search input{min-width:min(100%,340px);min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#count{margin-bottom:16px}
+@media (max-width:640px){.search,.search input{width:100%}}
+</style>
+<script>
+const root=document.getElementById('directory');
+const q=root.querySelector('#q'),btns=[...root.querySelectorAll('[data-filter]')],items=[...root.querySelectorAll('.cards li')];
+let type='全部';
+function apply(){const k=q.value.trim();let n=0;for(const li of items){const ok=(type==='全部'||li.dataset.type===type)&&(!k||li.dataset.search.includes(k));li.hidden=!ok;if(ok)n++;}
+  root.querySelector('#count').textContent=(type==='全部'&&!k)?`共 ${items.length} 支陣團`:`找到 ${n} 支陣團`;root.querySelector('#empty').hidden=n>0;}
+q.addEventListener('input',apply);
+for(const b of btns)b.addEventListener('click',()=>{type=b.dataset.filter;for(const x of btns)x.setAttribute('aria-pressed',String(x===b));apply();});
+</script>

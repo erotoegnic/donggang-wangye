@@ -1,0 +1,34 @@
+---
+import Article from '../../../components/Article.astro';
+import {BASE,roles,chiefHistory,deputyHistory} from '../../../lib/data.mjs';
+export function getStaticPaths(){return roles.map(a=>({params:{slug:a.slug},props:{a}}));}
+const {a}=Astro.props;
+const crumbs=[{name:'職務與陣頭',url:BASE+'/people/'},{name:'職務',url:BASE+'/people/roles/'},{name:a.title}];
+const meta=[['分類',a.type]];
+const chief=[...chiefHistory].reverse(),deputy=[...deputyHistory].reverse();
+---
+<Article a={a} crumbs={crumbs} meta={meta}>
+  {a.slug==='chief'&&<section id="chief-history">
+    <h2>歷年大總理名單</h2>
+    <p>下表整理戰後可核對的歷科大總理。大總理由負責大千歲的角頭遴選。</p>
+    <div class="data-table-wrap"><table class="data-table"><caption>1952–2027 歷科大總理</caption>
+      <thead><tr><th scope="col">年份／科年</th><th scope="col">大總理</th><th scope="col">負責大千歲角頭</th></tr></thead>
+      <tbody>{chief.map(r=><tr><th scope="row">{r.year}<small>{r.cycle}科</small></th><td>{r.name}</td><td>{r.neighborhood}</td></tr>)}</tbody>
+    </table></div>
+    <p class="note">1961 辛丑科姓名在不同傳抄表有異記；本表採歷科名單所列「洪啞久」。1952 年以前未列入本表。</p>
+  </section>}
+  {a.slug==='deputy'&&<section id="deputy-history">
+    <h2>歷年各角頭副總理名單</h2>
+    <p>副總理由六個非大千歲角頭各遴選一人，代表所屬角頭參與籌備、議事與祭典行禮。下表列目前可核對姓名的近三科名單。</p>
+    <div class="data-table-wrap"><table class="data-table"><caption>2021 辛丑科、2024 甲辰科、2027 丁未科副總理</caption>
+      <thead><tr><th scope="col">年份／科年</th><th scope="col">負責角頭</th><th scope="col">當科職務</th><th scope="col">副總理</th></tr></thead>
+      <tbody>{deputy.map(r=><tr><th scope="row">{r.year}<small>{r.cycle}科</small></th><td>{r.neighborhood}</td><td>{r.role}</td><td>{r.name}</td></tr>)}</tbody>
+    </table></div>
+    <p class="note">大千歲所屬角頭由大總理團負責，因此不列入副總理六席；未有公開可核對姓名的科年不以職務表推算。</p>
+  </section>}
+  {a.slug==='carriers'&&<section id="carrier-duties">
+    <h2>七角頭的轎班職務</h2>
+    <p>2027 丁未正科七角頭的職務與轎衫色，以及 1952 年以來每一科的分工，整理在七角頭總覽的對照表。</p>
+    <p><a class="btn" href={BASE+'/people/jiaotou/#history'}>看歷科職務對照表 →</a></p>
+  </section>}
+</Article>

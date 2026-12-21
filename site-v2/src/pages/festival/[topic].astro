@@ -1,0 +1,13 @@
+---
+// 一科迎王的專題文章：迎王前的科儀、每晚的王府工作、送王後，以及十三程序的細節。
+import Article from '../../components/Article.astro';
+import {BASE,festivalTopics,stages} from '../../lib/data.mjs';
+export function getStaticPaths(){return festivalTopics.map(a=>({params:{topic:a.slug},props:{a}}));}
+const {a}=Astro.props;
+const phase={before:['迎王前','#before'],night:['每晚的王府','#night']}[a.phase]||(a.slug==='jialian-sails'?['送王之後','#after']:null);
+const stage=a.stageNumber?stages.find(s=>s.number===a.stageNumber):null;
+const dayLinks=(a.days||[]).map(n=>`<a href="${BASE}/festival/day-${n}/">第 ${n} 天</a>`).join('、');
+const crumbs=[{name:'一科迎王',url:BASE+'/festival/'},...(a.category==='rituals'?[{name:'十三道程序',url:BASE+'/festival/#stages'}]:phase?[{name:phase[0],url:BASE+'/festival/'+phase[1]}]:[]),{name:a.title}];
+const meta=[...(stage?[['程序',`${String(stage.number).padStart(2,'0')}・${stage.title}`]]:[]),...(dayLinks?[['出現在',dayLinks]]:[]),...(phase&&!stage?[['時間',phase[0]]]:[])];
+---
+<Article a={a} crumbs={crumbs} meta={meta}/>

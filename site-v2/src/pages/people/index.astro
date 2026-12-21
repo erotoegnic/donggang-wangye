@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import {BASE,SITE,jiaotou,roles,troupeTraditions,troupeGroups} from '../../lib/data.mjs';
+const desc='東港迎王的人：七角頭轎班、十二種職務，以及跟著王駕出巡的陣頭與藝陣。';
+const entries=[
+  {url:BASE+'/people/jiaotou/',art:'carrier-yellow',k:`${jiaotou.length} 個角頭`,t:'七角頭與轎班',l:'七個角頭輪流扛起千歲爺的神轎，每科抽定職務、換轎衫顏色。'},
+  {url:BASE+'/people/roles/',art:'grand-chief',k:`${roles.length} 種職務`,t:'迎王的職務',l:'大總理、副總理、中軍府、班頭、內司、神樂團與王船團隊。'},
+  {url:BASE+'/people/troupes/',art:'wudu',k:`${troupeTraditions.length} 篇專文・${troupeGroups.length} 支陣團`,t:'陣頭與藝陣',l:'文陣、武陣、家將與神將，從堂口認識每一支隊伍。'},
+];
+---
+<Base title="職務與陣頭" description={desc} nav="people" graph={[{'@type':'CollectionPage',name:'職務與陣頭',description:desc,url:SITE+Astro.url.pathname,inLanguage:'zh-Hant'}]} crumbs={[{name:'職務與陣頭'}]}>
+<header class="wrap page-head">
+  <div><span class="eyebrow">人</span><h1>誰在完成迎王</h1><p>一科迎王靠的是三種人：輪值扛轎的七角頭、王府內外的職務，以及跟著王駕出巡的陣頭。</p></div>
+  <Art name="carrier-blue" size={200} class="head-art"/>
+</header>
+<ul class="wrap entries">
+  {entries.map(e=><li><a href={e.url}><Art name={e.art} size={120}/><span class="eyebrow">{e.k}</span><strong>{e.t}</strong><span>{e.l}</span><span class="go" aria-hidden="true">→</span></a></li>)}
+</ul>
+</Base>
+<style>
+.entries{list-style:none;padding:0 0 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.entries a{display:flex;flex-direction:column;gap:8px;height:100%;padding:28px;border:1.5px solid var(--line);border-radius:var(--r-lg);text-decoration:none;background:var(--paper)}
+.entries a:hover{background:var(--paper-2)}
+.entries strong{font-weight:400;font-size:var(--step-2)}
+.entries span:not(.eyebrow):not(.go){color:var(--ink-2)}
+.go{margin-top:auto;font-size:1.4rem}
+@media (max-width:900px){.entries{grid-template-columns:1fr}}
+</style>
