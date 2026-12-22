@@ -12,6 +12,11 @@ export const SITE='https://erotoegnic.github.io';
 
 // 舊站網址 → 新版網址。舊站每一個頁面都在這裡有對應；只有互動地圖（map.html、city-lab.html）仍留在舊站。
 const festivalSlugs=new Set([...guideTopics.map(a=>a.slug),...ritualDetails.map(a=>a.slug)]);
+// 2027 丁未正科：東隆宮公告起訖日後填入（YYYY-MM-DD），首頁與觀禮指南才會輸出 Event 結構化資料。
+export const festival2027={name:'2027 丁未正科東港迎王平安祭典',startDate:null,endDate:null};
+export const BUILD_DATE=new Date().toISOString().slice(0,10);
+export const ORG_ID='https://erotoegnic.github.io/donggang-wangye/v2/#org';
+export const eventLd=f=>({'@type':'Event',name:f.name,description:'屏東東港東隆宮三年一科的迎王平安祭典，八天七夜從請水到送王。',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',startDate:f.startDate,...(f.endDate?{endDate:f.endDate}:{}),location:{'@type':'Place',name:'東港東隆宮',address:{'@type':'PostalAddress',addressLocality:'東港鎮',addressRegion:'屏東縣',addressCountry:'TW'}},organizer:{'@type':'Organization',name:'東港東隆宮',url:'https://www.66.org.tw/'}});
 export const hubs={'/about.html':'/about/','/kings.html':'/about/kings/','/people.html':'/people/roles/','/troupes.html':'/people/troupes/','/neighborhoods.html':'/people/jiaotou/','/carriers.html':'/people/jiaotou/','/guide.html':'/festival/','/overview.html':'/festival/','/rituals.html':'/festival/#stages','/guide/pre-festival.html':'/festival/','/troupes/group-dahan-music.html':'/people/roles/music/'};
 export function route(url){
   if(!url)return url;
@@ -19,7 +24,7 @@ export function route(url){
   const [p,hash]=url.split('#');let h=hash?'#'+hash:'';
   let m;
   if(p==='/'||p==='/index.html')return BASE+'/'+h;
-  if(hubs[p]){if(hubs[p].startsWith('/festival/'))h=({'#festival-days':'#days','#pre-festival':'#before','#pre-procedures':'#before','#festival-procedures':'#stages','#second-night':'#night'})[h]||h;const u=BASE+hubs[p];return u.includes('#')?(h?u.split('#')[0]+h:u):u+(p==='/guide/pre-festival.html'&&!h?'#before':h);}
+  if(hubs[p]){if(hubs[p].startsWith('/festival/'))h=({'#festival-days':'#days','#pre-festival':'#before','#pre-procedures':'#before','#festival-procedures':'#during','#second-night':'#night'})[h]||h;const u=BASE+hubs[p];return u.includes('#')?(h?u.split('#')[0]+h:u):u+(p==='/guide/pre-festival.html'&&!h?'#before':h);}
   if((m=p.match(/^\/guide\/([1-8])\.html$/)))return `${BASE}/festival/day-${m[1]}/${h.replace(/^#section-(\d+)$/,'#s$1')}`;
   if((m=p.match(/^\/(neighborhoods|carriers)\/([a-z]+)\.html$/))&&jiaotouSlugs.includes(m[2])){
     h=h==='#career-history'?'#history':h.replace(/^#section-(\d+)$/,(_,n)=>'#'+(m[1]==='neighborhoods'?'p':'c')+n);

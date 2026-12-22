@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import {BASE,V1,SITE} from '../lib/data.mjs';
+import {BASE,V1,SITE,ORG_ID} from '../lib/data.mjs';
 const {title,description,nav='',graph=[],image=BASE+'/art/wangchuan.webp',crumbs=[]}=Astro.props;
 const path=Astro.url.pathname;
 const canonical=SITE+path;
@@ -11,10 +11,10 @@ const items=[
   ['people',BASE+'/people/','職務與陣頭'],
   ['about',BASE+'/about/','認識迎王'],
   ['map',BASE+'/places/','地圖'],
-  ['visit',BASE+'/about/customs-and-taboos/','觀禮須知'],
+  ['visit',BASE+'/visit/','觀禮指南'],
 ];
 const crumbLd=crumbs.length?[{'@type':'BreadcrumbList',itemListElement:[{name:'首頁',url:BASE+'/'},...crumbs].map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(c.url?{item:SITE+c.url}:{})}))}]:[];
-const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SITE+BASE+'/#website',url:SITE+BASE+'/',name:'東港迎王小旅行',inLanguage:'zh-Hant'},...graph,...crumbLd]};
+const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SITE+BASE+'/#website',url:SITE+BASE+'/',name:'東港迎王小旅行',inLanguage:'zh-Hant',publisher:{'@id':ORG_ID}},{'@type':'Organization','@id':ORG_ID,name:'東港迎王小旅行',url:SITE+BASE+'/',logo:SITE+BASE+'/art/boat.webp'},...graph,...crumbLd]};
 ---
 <!doctype html>
 <html lang="zh-Hant">
@@ -51,9 +51,9 @@ const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SIT
     <div><a class="brand" href={BASE+'/'}><img src={BASE+'/art/boat.webp'} width="40" height="40" alt=""><span>東港迎王<small>小旅行</small></span></a><p style="margin-top:12px;color:var(--ink-2);font-size:.95rem">三年一科的約定，東港人的迎王故事。</p></div>
     <div><h2>一科迎王</h2><ul><li><a href={BASE+'/festival/#before'}>迎王前的籌備</a></li><li><a href={BASE+'/festival/#days'}>八天祭典</a></li><li><a href={BASE+'/festival/#stages'}>十三道程序</a></li></ul></div>
     <div><h2>人與地方</h2><ul><li><a href={BASE+'/people/jiaotou/'}>七角頭</a></li><li><a href={BASE+'/people/roles/'}>職務介紹</a></li><li><a href={BASE+'/people/troupes/'}>陣頭與藝陣</a></li></ul></div>
-    <div><h2>認識迎王</h2><ul><li><a href={BASE+'/about/'}>典故與傳說</a></li><li><a href={BASE+'/about/kings/'}>歷科大千歲</a></li><li><a href={V1+'/'}>回到舊版網站</a></li></ul></div>
+    <div><h2>認識迎王</h2><ul><li><a href={BASE+'/about/'}>典故與傳說</a></li><li><a href={BASE+'/about/kings/'}>歷科大千歲</a></li><li><a href={BASE+'/visit/'}>觀禮指南</a></li><li><a href={V1+'/'}>回到舊版網站</a></li></ul></div>
   </div>
-  <p class="wrap foot-note">新版預覽（第二階段）。插畫為原創繪本素材；字型 jf open 粉圓（SIL OFL）；地圖資料 © OpenStreetMap contributors。</p>
+  <p class="wrap foot-note">新版預覽（第三階段）。插畫為原創繪本素材；字型 jf open 粉圓（SIL OFL）；地圖資料 © OpenStreetMap contributors。</p>
 </footer>
 <script>
 const t=document.querySelector('.nav-toggle'),top=document.querySelector('.top');

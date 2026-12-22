@@ -1,0 +1,172 @@
+---
+// 第三階段：觀禮指南。只用站內已整理的資料與官方來源，不寫未公告的日期、交通管制與接駁班次。
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import {BASE,SITE,days,mapPlaces,festival2027,eventLd,ORG_ID,BUILD_DATE} from '../../lib/data.mjs';
+import {sources} from '../../../../content.mjs';
+
+// 每一天給第一次來的人的判斷依據：看點、等待強度、適合誰。
+const picks={
+  1:{see:'海邊候駕、頭籤報銜頭，確認當科大千歲尊姓',pace:'等待長',who:'想看一科起點、能在海邊久候的人',tip:'報銜頭次數不定；2015 乙未科報了十三次，約下午 4 時 30 分才確認封府大千歲。'},
+  2:{see:'神轎、陣頭沿街遶境，居民設香案迎駕',pace:'跟隊走',who:'第一次來、想看陣頭的人',tip:'南、北兩區先走哪一區，每科輪替，出發前先看當科路線。'},
+  3:{see:'第二個分區遶境，住家門外辦桌待客',pace:'跟隊走',who:'想看街庄生活與辦桌的人',tip:'辦桌是住家宴請親友，觀看時不要擋住紅棚出入。'},
+  4:{see:'中區市街遶境、四門榜文',pace:'跟隊走',who:'只有半天、想在市區走走的人',tip:'榜文貼在王府門旁與東、西、南、北四個路口，可以順路找。'},
+  5:{see:'農區庄頭遶境',pace:'跟隊走',who:'想看農村迎王的人',tip:'農區路段較長、店家較少，飲水與交通要先準備。'},
+  6:{see:'東隆宮前王船法會、各團體敬王',pace:'定點靜看',who:'想看科儀細節的人',tip:'法壇與王府內是執事空間，在外圍觀看即可。'},
+  7:{see:'遷船：王船上街，居民添載、送替身',pace:'人潮多',who:'想看王船出巡的人',tip:'王船由多個轎班扛拖船具，隊伍寬、轉彎慢，請站在路邊讓出路面。'},
+  8:{see:'王船到海邊立桅、掛帆，點火送王',pace:'凌晨・人潮最多',who:'能熬夜、接受送行規矩的人',tip:'時辰依當科公告，多在凌晨；王船點火後不逗留、不回頭。'},
+};
+
+const rules=[
+  ['不摸神轎與神器','神轎、令旗與器物由轎班和執事掌管，靠近時轎班會出面阻擋。'],
+  ['不穿越隊伍','看陣頭時不從隊伍中間穿過；陣頭拜廟時，不站在廟門正中央。'],
+  ['不從高處俯看王駕','千歲爺以代天巡狩的身分出巡，舊時居民跪迎，不在樓上窗口往下看。'],
+  ['不拿、不揮舞神器','陣頭的兵器、法器都有專人執掌，拍照時保持距離。'],
+  ['送王時不逗留、不回頭','王船點火後，送行的人離開海邊，不回頭張望。'],
+  ['送王後幾天，留意地方的安靜','送王後漁船暫不出海，地方也避免婚慶鑼鼓，現在約三天。'],
+];
+
+const sites=mapPlaces.filter(p=>p.category==='ritual-site');
+const nav=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+
+const prep=[
+  ['先確認當科日期與時辰','起訖日、請水與送王的時辰都以東隆宮公告為準；本頁的八天安排沿用 2024 甲辰科儀程。'],
+  ['遶境日看當科路線','遶境分南、北、中與農區，路線每科公告，跟隊前先確認當天走哪一區。'],
+  ['祭典期間的交通','東港市區在遶境、遷船與送王時常有交通管制，接駁與停車依屏東縣政府與東隆宮當科公告。'],
+  ['穿著與裝備','白天多在戶外曬太陽，準備帽子、飲水與好走的鞋；送王在海邊凌晨，帶一件外套。'],
+  ['看懂誰是誰','轎班衫顏色代表當科職務，先看七角頭頁的轎衫色，在街上就分得出是哪一頂神轎。'],
+];
+
+const faq=[
+  ['2027 年東港迎王是什麼時候？','2027 丁未正科已確認舉辦，起訖日期以東隆宮公告為準。近幾科的請水日期：2015 乙未科是 10 月 4 日，2024 甲辰科是 9 月 28 日，八天祭典多落在國曆 9 至 10 月。'],
+  ['只有一天，該選哪一天？','第一次來、想看陣頭，選遶境日（第 2 到 5 天）；想看王船上街，選第 7 天遷船。第 1 天請水與第 8 天送王最具代表性，但前者要在海邊久候，後者多在凌晨。'],
+  ['可以摸神轎或跟著鑽轎腳嗎？','神轎與神器由轎班掌管，不能觸摸。躦轎腳是居民在神轎經過時的參與方式，要跟著現場人員指示，不要自行衝入隊伍。'],
+  ['送王可以看嗎？要注意什麼？','可以在海邊外圍觀看。王船點火後，送行的人不逗留、不回頭；王船經過家門時，居民焚香送行，之後關燈、關門窗。'],
+  ['女性可以參與嗎？','祭典成員長期以男性為主，早年過火也不讓女性通過；2009 己丑科已有女性在男性成員通過後過火，規矩逐漸放寬。'],
+];
+
+const official=[0,1,3].map(i=>sources[i]);
+const desc='第一次看東港迎王：八天祭典怎麼挑、科儀在哪裡看、觀禮的六條規矩、出發前要確認的公告，以及常見問題。';
+const graph=[
+  {'@type':'Article','@id':SITE+Astro.url.pathname+'#article',headline:'東港迎王觀禮指南',description:desc,inLanguage:'zh-Hant',url:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'},about:{'@type':'Thing',name:'東港迎王平安祭典'},author:{'@id':ORG_ID},publisher:{'@id':ORG_ID},dateModified:BUILD_DATE},
+  ...(festival2027.startDate?[eventLd(festival2027)]:[]),
+  {'@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},
+];
+---
+<Base title="觀禮指南：第一次看東港迎王" description={desc} nav="visit" graph={graph} crumbs={[{name:'觀禮指南'}]}>
+
+<header class="wrap page-head">
+  <div>
+    <span class="eyebrow">觀禮指南・第一次來東港</span>
+    <h1>第一次看迎王，<br>先選好一天</h1>
+    <p>八天祭典每天的看點不同：請水要在海邊久候，遶境要跟著隊伍走，送王多在凌晨。先決定想看什麼，再對照公告與規矩出門。</p>
+  </div>
+  <Art name="flag" size={200} class="head-art"/>
+</header>
+
+<nav class="wrap jump" aria-label="本頁段落">{[['date','日期'],['pick','八天怎麼挑'],['rules','觀禮規矩'],['where','在哪裡看'],['prep','出發前'],['faq','常見問題']].map(([id,t],i)=><a href={'#'+id}><span>{i+1}</span>{t}</a>)}</nav>
+
+<section class="wrap block" id="date" aria-labelledby="date-title">
+  <div class="callout">
+    <h2 id="date-title">2027 丁未正科：日期待東隆宮公告</h2>
+    <p>2026 年 7 月中央社報導確認下一科於 2027 年舉辦，未載起訖日。參考近幾科，請水在 2015 年 10 月 4 日、2024 年 9 月 28 日，八天祭典多落在國曆 9 至 10 月。下方天數安排沿用 2024 甲辰科的儀程，實際以當科公告為準。</p>
+  </div>
+</section>
+
+<section class="wrap block" id="pick" aria-labelledby="pick-title">
+  <div class="block-head"><span class="eyebrow">八天七夜</span><h2 id="pick-title">八天怎麼挑</h2><p>每一天列出主要看點、觀看方式與適合誰；點進去可讀那一天的完整故事。</p></div>
+  <ol class="picks">
+    {days.map(d=>{const p=picks[d.number];return(
+      <li>
+        <div class="pick-day"><span>第</span><b>{d.number}</b><span>天</span></div>
+        <div class="pick-body">
+          <h3><a href={d.url}>{d.title}</a></h3>
+          <p class="pick-meta"><span class="chip">{d.area}</span><span class="chip">{d.time}</span><span class="chip pace">{p.pace}</span></p>
+          <dl><div><dt>看點</dt><dd>{p.see}</dd></div><div><dt>適合</dt><dd>{p.who}</dd></div><div><dt>提醒</dt><dd>{p.tip}</dd></div></dl>
+        </div>
+      </li>
+    )})}
+  </ol>
+</section>
+
+<section class="block block-tint" id="rules" aria-labelledby="rules-title">
+  <div class="wrap">
+    <div class="block-head"><span class="eyebrow">觀禮規矩</span><h2 id="rules-title">在現場的六條規矩</h2><p>千歲爺以欽差身分巡狩，祭典人員自己也守著這些規矩。</p></div>
+    <ol class="rules">{rules.map(([t,d],i)=><li><span class="n">{i+1}</span><div><strong>{t}</strong><p>{d}</p></div></li>)}</ol>
+    <a class="btn" href={BASE+'/about/customs-and-taboos/'}>讀規矩背後的故事 <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section class="wrap block" id="where" aria-labelledby="where-title">
+  <div class="block-head"><span class="eyebrow">科儀地點</span><h2 id="where-title">在哪裡看</h2><p>請水與送王在海岸，王府與法會在東隆宮；角頭廟與陣團堂口在地方頁。</p></div>
+  <ul class="sites">
+    {sites.map(p=>(
+      <li>
+        <strong>{p.title}</strong>
+        <a class="site-story" href={p.url}>{p.urlTitle}</a>
+        <a class="btn btn-sm" href={nav(p)} target="_blank" rel="noopener">導航 <span class="arr">↗</span></a>
+      </li>
+    ))}
+  </ul>
+  <p class="more"><a href={BASE+'/places/'}>看全部 {mapPlaces.length} 個地點：角頭廟、陣團堂口 →</a></p>
+</section>
+
+<section class="wrap block" id="prep" aria-labelledby="prep-title">
+  <div class="block-head"><span class="eyebrow">出發前</span><h2 id="prep-title">出門前確認五件事</h2></div>
+  <ul class="prep">{prep.map(([t,d])=><li><strong>{t}</strong><p>{d}</p></li>)}</ul>
+  <div class="official">
+    <h3>公告與參考來源</h3>
+    <ul>{official.map(([n,u,note])=><li><a href={u} target="_blank" rel="noopener">{n}</a><small>{note}</small></li>)}</ul>
+    <p class="note">本站為文化導覽，不代表主辦單位；日期、路線與管制請以東隆宮與主管機關公告為準。</p>
+  </div>
+</section>
+
+<section class="wrap block" id="faq" aria-labelledby="faq-title">
+  <div class="block-head"><span class="eyebrow">常見問題</span><h2 id="faq-title">常見問題</h2></div>
+  <div class="faq">{faq.map(([q,a],i)=><details open={i===0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>
+
+</Base>
+
+<style>
+.block{padding-block:clamp(40px,6vw,72px) 0}
+.block-head{margin-bottom:24px}.block-head h2{font-size:var(--step-3);margin-top:6px}.block-head p{color:var(--ink-2);margin-top:8px;max-width:36em}
+.callout{padding:24px 28px;border-radius:var(--r-lg);background:var(--gold-bg);max-width:52rem}
+.callout h2{font-size:var(--step-2)}.callout p{margin-top:8px;color:var(--ink)}
+.picks{list-style:none;padding:0;display:grid;gap:12px}
+.picks li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:22px 24px;border-radius:var(--r);background:var(--paper-2);scroll-margin-top:140px}
+.pick-day{display:flex;align-items:baseline;gap:2px;color:var(--ink-2);font-size:var(--step--1)}
+.pick-day b{font-weight:400;font-size:var(--step-4);line-height:1;color:var(--vermilion);margin-inline:2px}
+.pick-body h3{font-size:var(--step-2)}.pick-body h3 a{text-decoration:none;color:var(--ink)}.pick-body h3 a:hover{text-decoration:underline}
+.pick-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.pace{background:var(--sea-bg)}
+.pick-body dl{display:grid;gap:6px}
+.pick-body dl div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px}
+.pick-body dt{color:var(--ink-2)}
+.block-tint{background:var(--sea-bg);margin-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:24px}
+.rules li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:18px 20px;border-radius:var(--r);background:var(--paper)}
+.rules .n{font-size:var(--step-2);line-height:1;color:var(--vermilion)}
+.rules strong{font-weight:400;font-size:1.1rem}.rules p{margin-top:4px;color:var(--ink-2);font-size:var(--step--1);line-height:1.8}
+.sites{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sites li{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:18px 20px;border-radius:var(--r);border:1px solid var(--hair)}
+.sites strong{font-weight:400;font-size:1.1rem}.site-story{font-size:var(--step--1)}
+.sites .btn{margin-top:auto}
+.btn-sm{padding:8px 14px;font-size:.92rem}
+.more{margin-top:16px}
+.prep{list-style:none;padding:0;display:grid;gap:0;max-width:52rem}
+.prep li{padding:16px 0;border-top:1px solid var(--hair)}.prep li:last-child{border-bottom:1px solid var(--hair)}
+.prep strong{font-weight:400;font-size:1.1rem}.prep p{margin-top:4px;color:var(--ink-2)}
+.official{margin-top:28px;padding:20px 24px;border-radius:var(--r);background:var(--paper-2);max-width:52rem}
+.official h3{font-size:var(--step-0)}.official ul{list-style:none;padding:0;display:grid;gap:8px;margin-top:10px}
+.official small{display:block;color:var(--ink-2);font-size:var(--step--1)}
+.official .note{margin-top:12px}
+.faq{display:grid;gap:10px;max-width:52rem;padding-bottom:24px}
+.faq details{padding:16px 20px;border-radius:var(--r);background:var(--paper-2)}
+.faq summary{cursor:pointer;font-family:var(--display);font-size:1.08rem}
+.faq p{margin-top:10px;color:var(--ink)}
+@media (max-width:700px){
+  .picks li{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px}
+  .jump{top:68px}
+}
+</style>

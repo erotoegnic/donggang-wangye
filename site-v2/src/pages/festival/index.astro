@@ -2,13 +2,14 @@
 // 「一科迎王」主線：整併舊站的迎王全覽、祭典流程、十三程序與迎王前的科儀。
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
-import {BASE,days,stages,beforeTopics,nightTopics,afterTopic,v1,html} from '../../lib/data.mjs';
+import {BASE,SITE,days,stages,beforeTopics,nightTopics,afterTopic,v1,html} from '../../lib/data.mjs';
 const before=stages.filter(s=>s.phase==='before');
 const during=stages.filter(s=>s.phase==='festival');
 const dayOf=n=>days.filter(d=>d.stages.some(s=>s.number===n)).map(d=>d.number);
-const jump=[['before','迎王前'],['days','八天祭典'],['night','每晚'],['after','送王後'],['stages','祭期程序']];
+const graph=[{'@type':'CollectionPage',name:'一科迎王',url:SITE+Astro.url.pathname,inLanguage:'zh-Hant',isPartOf:{'@id':SITE+BASE+'/#website'},hasPart:[{'@type':'ItemList',name:'十三道程序',itemListOrder:'https://schema.org/ItemListOrderAscending',itemListElement:stages.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.title,url:SITE+BASE+'/festival/#stage-'+s.number}))},{'@type':'ItemList',name:'八天祭典',itemListOrder:'https://schema.org/ItemListOrderAscending',itemListElement:days.map((d,i)=>({'@type':'ListItem',position:i+1,name:`第 ${d.number} 天・${d.title}`,url:SITE+d.url}))}]}];
+const jump=[['stages','十三道程序'],['before','迎王前'],['days','八天祭典'],['night','每晚'],['after','送王後'],['during','祭期程序']];
 ---
-<Base title="一科迎王：從抽籤、造船到請水與送王" description="東港迎王不只八天。從上一科送王後抽職務、中軍府安座、造王船、進表，到請水、遶境、遷船、宴王與送王，十三道程序一次看懂。" nav="festival" crumbs={[{name:'一科迎王'}]}>
+<Base title="一科迎王：從抽籤、造船到請水與送王" description="東港迎王不只八天。從上一科送王後抽職務、中軍府安座、造王船、進表，到請水、遶境、遷船、宴王與送王，十三道程序一次看懂。" nav="festival" graph={graph} crumbs={[{name:'一科迎王'}]}>
 
 <header class="wrap page-head">
   <div>
@@ -20,6 +21,15 @@ const jump=[['before','迎王前'],['days','八天祭典'],['night','每晚'],['
 </header>
 
 <nav class="wrap jump" aria-label="本頁段落">{jump.map(([id,t],i)=><a href={'#'+id}><span>{i+1}</span>{t}</a>)}</nav>
+
+<section class="wrap block" id="stages" aria-labelledby="overview-title">
+  <div class="block-head"><span class="eyebrow">十三道程序・一覽</span><h2 id="overview-title">一科迎王的十三道程序</h2><p>01–05 在迎王前完成，06–13 在八天祭典中進行。點選任一道可直接跳到說明。</p></div>
+  <div class="overview">
+    {[['迎王前',before],['祭期中',during]].map(([t,list])=>(
+      <div><h3>{t}</h3><ol>{list.map(s=><li><a href={'#stage-'+s.number}><span>{String(s.number).padStart(2,'0')}</span>{s.title}</a></li>)}</ol></div>
+    ))}
+  </div>
+</section>
 
 <section class="wrap block" id="before" aria-labelledby="before-title">
   <div class="block-head"><span class="eyebrow">第一段・約一至三年</span><h2 id="before-title">迎王前：五道程序先完成</h2></div>
@@ -64,7 +74,7 @@ const jump=[['before','迎王前'],['days','八天祭典'],['night','每晚'],['
   </div>
 </section>
 
-<section class="wrap block" id="stages" aria-labelledby="stages-title">
+<section class="wrap block" id="during" aria-labelledby="stages-title">
   <div class="block-head"><span class="eyebrow">十三道程序・第六到十三</span><h2 id="stages-title">祭期中的八道程序</h2></div>
   <ol class="steps">
     {during.map(s=>(
@@ -103,9 +113,16 @@ const jump=[['before','迎王前'],['days','八天祭典'],['night','每晚'],['
 .day-go{font-size:1.4rem}
 .after{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px;border-radius:var(--r-lg);background:var(--paper-2)}
 .after p{max-width:36em}
+.overview{display:grid;grid-template-columns:5fr 8fr;gap:16px}
+.overview>div{padding:20px 22px;border-radius:var(--r-lg);background:var(--paper-2)}
+.overview h3{font-size:var(--step-0);color:var(--ink-2);margin-bottom:10px}
+.overview ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.overview a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink);border:1px solid var(--hair)}
+.overview a:hover{border-color:var(--line)}.overview a span{color:var(--vermilion)}
 @media (max-width:700px){
   .days a{grid-template-columns:1fr;gap:6px;padding:18px}.day-go{display:none}
   .steps li{grid-template-columns:44px 1fr;gap:12px}
   .jump{top:68px}
+  .overview{grid-template-columns:minmax(0,1fr)}
 }
 </style>

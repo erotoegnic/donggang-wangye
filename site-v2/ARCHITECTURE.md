@@ -19,7 +19,7 @@
 | 人：陣頭與藝陣 | `/v2/people/troupes/`、`/v2/people/troupes/<slug>/` | troupes.html、troupes/*.html（6 篇陣式專文＋20 支陣團，名錄可篩選） |
 | 地方 | `/v2/places/` | 25 個已核對座標的地點，附導航；互動地圖 map.html、city-lab.html 仍用舊頁 |
 | 認識迎王 | `/v2/about/`、`/v2/about/<slug>/`、`/v2/about/kings/` | about.html（十三則典故）、about/*.html、kings.html |
-| 觀禮指南 | `/v2/visit/`（第三階段） | 觀禮須知 |
+| 觀禮指南 | `/v2/visit/` | 觀禮須知 |
 
 第二階段起舊站所有內容頁都已搬入 v2；只有三張互動地圖（map.html、neighborhoods.html#map-reading 的繪本地圖、city-lab.html）仍連回舊站。
 
@@ -66,8 +66,17 @@ cd site-v2 && npm install && PYTHON=python3 npm run build
 
 `dist/` 的內容放進 gh-pages 的 `v2/` 資料夾，不動舊站檔案。
 
+## SEO 與結構化資料
+
+- 每頁：`WebSite` + `Organization`（`#org`，作為 Article 的 author/publisher）+ `BreadcrumbList`（首頁除外）。
+- 專文與日別頁：`Article`（含 `dateModified` = 建置日）；目錄頁：`CollectionPage`／`ItemList`；一科迎王總覽列出十三道程序與八天；歷科大千歲：`Dataset`；地方：地點 `ItemList`；觀禮指南：`Article` + `FAQPage`。
+- `Event`：只在 `src/lib/data.mjs` 的 `festival2027.startDate` 填入正式日期後，於首頁與觀禮指南輸出；日期未公告前不輸出，避免結構化資料警告。
+- `scripts/sitemap.mjs` 在建置最後產生 `dist/sitemap.xml`（排除轉址頁）。切換到根目錄時以 `SITEMAP_BASE=/donggang-wangye` 執行。
+- 預覽期間全站 noindex，robots.txt 不引用 sitemap；開放收錄時三件事一起改：移除 Base.astro 的 robots meta、robots.txt 改 Allow 並加 `Sitemap:`、到 Search Console 提交。
+
 ## 已知待辦
 
-- 第三階段：觀禮指南 `/v2/visit/`、sitemap、結構化資料補強；開放索引前維持全站 noindex 與 robots Disallow。
+- 2027 日期公告後填入 `festival2027`，並更新觀禮指南的日期說明。
+- 開放收錄（見上）：使用者確認前維持 noindex 與 robots Disallow。
 - 互動地圖整合進 v2。
 - 正式切換：v2 改到 `/donggang-wangye/`，舊網址放轉址頁（見上）。

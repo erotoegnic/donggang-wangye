@@ -2,13 +2,13 @@
 // 八天祭典的單日頁模板（第 1–8 天）。
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
-import {BASE,SITE,days,html,plain,readMinutes} from '../../lib/data.mjs';
+import {BASE,SITE,days,html,plain,readMinutes,ORG_ID,BUILD_DATE} from '../../lib/data.mjs';
 export function getStaticPaths(){return days.map(d=>({params:{day:'day-'+d.number},props:{d}}));}
 const {d}=Astro.props;
 const prev=days.find(x=>x.number===d.number-1),next=days.find(x=>x.number===d.number+1);
 const art={1:'boat',2:'horse',3:'arch',4:'lantern',5:'offerings',6:'palace',7:'boat-vessel',8:'night'}[d.number];
-const desc=`東港迎王第 ${d.number} 天・${d.title}：${plain(d.lead)}`;
-const graph=[{'@type':'Article',headline:`第 ${d.number} 天・${d.title}`,description:plain(d.lead),inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,image:SITE+BASE+'/art/wangchuan.webp',isPartOf:{'@id':SITE+BASE+'/#website'}}];
+const desc=`東港迎王第 ${d.number} 天・${d.title}（${d.area}）：${plain(d.lead)}本日程序：${d.stages.map(s=>s.title).join('、')}。`;
+const graph=[{'@type':'Article',headline:`第 ${d.number} 天・${d.title}`,description:plain(d.lead),inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,image:SITE+BASE+'/art/wangchuan.webp',isPartOf:{'@id':SITE+BASE+'/#website'},author:{'@id':ORG_ID},publisher:{'@id':ORG_ID},dateModified:BUILD_DATE}];
 ---
 <Base title={`第 ${d.number} 天・${d.title}`} description={desc} nav="festival" graph={graph} crumbs={[{name:'一科迎王',url:BASE+'/festival/'},{name:'八天祭典',url:BASE+'/festival/#days'},{name:`第 ${d.number} 天`}]}>
 

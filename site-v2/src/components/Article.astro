@@ -3,12 +3,12 @@
 // 舊站段落錨點 #section-N 保留，舊連結帶錨點也能跳到同一段。
 import Base from '../layouts/Base.astro';
 import Art from './Art.astro';
-import {BASE,SITE,html,plain,readMinutes,familyOf,articleSummary} from '../lib/data.mjs';
+import {BASE,SITE,html,plain,readMinutes,familyOf,articleSummary,ORG_ID,BUILD_DATE} from '../lib/data.mjs';
 const {a,crumbs,meta=[]}=Astro.props;
 const family=familyOf(a);const i=family.findIndex(x=>x.slug===a.slug);
 const prev=family[i-1],next=family[i+1];
 const desc=articleSummary(a);
-const graph=[{'@type':'Article',headline:plain(a.title),description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,image:`${SITE}${BASE}/art/${a.art}.webp`,isPartOf:{'@id':SITE+BASE+'/#website'}}];
+const graph=[{'@type':'Article',headline:plain(a.title),description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,image:`${SITE}${BASE}/art/${a.art}.webp`,isPartOf:{'@id':SITE+BASE+'/#website'},author:{'@id':ORG_ID},publisher:{'@id':ORG_ID},dateModified:BUILD_DATE}];
 const groups=figs=>{const m=new Map();for(const f of figs){const k=f.group||'';(m.get(k)||m.set(k,[]).get(k)).push(f);}return [...m];};
 const facts=a.facts||[];
 ---

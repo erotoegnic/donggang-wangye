@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Art from '../components/Art.astro';
-import {BASE,V1,SITE,route,days,stages,jiaotou,aboutTopics,aboutUrl,beforeTopics} from '../lib/data.mjs';
+import {BASE,V1,SITE,route,days,stages,jiaotou,aboutTopics,aboutUrl,beforeTopics,festival2027,eventLd} from '../lib/data.mjs';
 const paths=[
   {key:'time',eyebrow:'時間',title:'一科迎王怎麼走',lead:'從上一科送王後抽職務，到請水、遶境、遷船與送王。',art:'flag',tone:'sea',href:BASE+'/festival/',links:[[BASE+'/festival/#before','迎王前的籌備'],[BASE+'/festival/#days','八天祭典'],[BASE+'/festival/#stages','十三道程序']]},
   {key:'people',eyebrow:'人',title:'誰在完成迎王',lead:'七角頭轎班、王府內外的職務，以及跟著王駕出巡的陣頭。',art:'carrier-blue',tone:'pine',href:BASE+'/people/jiaotou/',links:[[BASE+'/people/jiaotou/','七角頭與轎班'],[route('/people.html'),'十二種職務'],[route('/troupes.html'),'陣頭與藝陣']]},
@@ -12,7 +12,7 @@ const phases=[
   {id:'days',label:'八天祭典',sub:'農曆八、九月',items:stages.filter(s=>s.phase==='festival')},
 ];
 const essays=aboutTopics;
-const graph=[{'@type':'Event',name:'2027 丁未正科東港迎王平安祭典',description:'屏東東港東隆宮三年一科的迎王平安祭典，正式日期待廟方公告。',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',startDate:'2027',location:{'@type':'Place',name:'東港東隆宮',address:{'@type':'PostalAddress',addressLocality:'東港鎮',addressRegion:'屏東縣',addressCountry:'TW'}},organizer:{'@type':'Organization',name:'東港東隆宮'}}];
+const graph=festival2027.startDate?[eventLd(festival2027)]:[];
 ---
 <Base title="東港迎王平安祭典｜七角頭、王船與八天科儀的文化繪本" description="東港迎王平安祭典三年一科，2027 丁未正科將至。從七角頭轎班、王府職務、陣頭到請水、遶境、遷船與送王，一本讀懂東港迎王的文化繪本。" graph={graph}>
 
@@ -22,7 +22,7 @@ const graph=[{'@type':'Event',name:'2027 丁未正科東港迎王平安祭典',d
       <p class="status"><b>2027</b>丁未正科・祭典日期待東隆宮公告</p>
       <h1>東港迎王<span>平安祭典</span></h1>
       <p class="hero-lead">每逢丑、辰、未、戌年，東港人從海邊迎來代天巡狩的千歲爺，八天後再以王船恭送出海。這是一本讀懂迎王的文化繪本。</p>
-      <div class="hero-cta"><a class="btn btn-gold" href={BASE+'/festival/'}>一科迎王怎麼走 <span class="arr">→</span></a><a class="btn" href={route('/about/customs-and-taboos.html')}>觀禮須知</a></div>
+      <div class="hero-cta"><a class="btn btn-gold" href={BASE+'/festival/'}>一科迎王怎麼走 <span class="arr">→</span></a><a class="btn" href={BASE+'/visit/'}>第一次來？觀禮指南</a></div>
     </div>
     <figure class="hero-art">
       <img src={BASE+'/art/wangchuan.webp'} srcset={`${BASE}/art/wangchuan-480.webp 480w, ${BASE}/art/wangchuan-800.webp 800w, ${BASE}/art/wangchuan.webp 1536w`} sizes="(max-width:900px) 100vw, 640px" width="1536" height="1024" alt="王船經過東隆宮黃金牌樓，轎班與民眾簇擁的繪本插畫" fetchpriority="high">
