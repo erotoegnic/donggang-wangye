@@ -30,7 +30,7 @@ const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SIT
 <meta property="og:title" content={full}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:image" content={SITE+image}>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFCF6">
-<link rel="icon" href={V1+'/assets/favicon.png'}>
+<link rel="icon" href={BASE+'/favicon.ico'} sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href={BASE+'/favicon-32x32.png'}><link rel="icon" type="image/png" sizes="16x16" href={BASE+'/favicon-16x16.png'}><link rel="apple-touch-icon" href={BASE+'/apple-touch-icon.png'}><link rel="manifest" href={BASE+'/site.webmanifest'}>
 <link rel="preload" href={BASE+'/fonts/huninn.woff2'} as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g,'\\u003c')}></script>
 <slot name="head"/>
