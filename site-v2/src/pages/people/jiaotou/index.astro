@@ -26,7 +26,9 @@ const templeBox={ding:[729,133,820,224],xiazhong:[609,268,700,359],dingzhong:[73
 const donglong=circ([686,498,776,588]);
 const pins=jiaotou.map(j=>{const [x,top,bottom,side]=figPos[j.slug];return {...j,x,top,bottom,side,fig:roleFig[j.role2027],c:circ(templeBox[j.slug])};});
 const games=[...pins.map(p=>({slug:p.slug,temple:p.temple,c:p.c,hint:p.name+'的角頭廟'})),{slug:'donglong',temple:'東隆宮',c:donglong,hint:'迎王期間設代天府的廟'}];
-const tray=[...games].sort((a,b)=>a.temple.localeCompare(b.temple,'zh-Hant'));
+// 遊戲時宮廟貼紙排在地圖外框，位置照舊版大圖（donggang-original-map.jpg）外框上的宮廟貼紙：上、左、右、下各兩張。
+const frameAt={xia:[28,1.41],donglong:[77.3,1.41],ding:[1,13.26],pu:[1,50.46],xiazhong:[90,31.16],anhai:[90,72.26],dingzhong:[1.4,85.9],lunding:[41,85.9]};
+const tray=games.map(g=>({...g,at:frameAt[g.slug]}));
 const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
 ---
 <Base title="七角頭：宮廟、轎班與歷科職務" description={desc} nav="jiaotou" graph={graph} crumbs={[{name:'七角頭'}]}>
@@ -82,13 +84,13 @@ const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">2027 丁未正科・七角頭地圖</span><h2 id="map-title">在地圖上找七角頭</h2><p>白色圓章是角頭廟，旁邊的小人穿著 2027 這一科的轎衫。點人物或圓章，就能讀那個角頭的宮廟與轎班故事。</p></div></div>
     <figure class="jm">
-      <div class="jm-bar"><button class="btn btn-gold" id="jm-play" type="button" aria-pressed="false" hidden>玩「宮廟找家」</button><p class="jm-bar-text">八座宮廟的名字會先蓋起來，把它們送回地圖上的白色圓章。</p></div>
+      <div class="jm-bar"><button class="btn btn-gold" id="jm-play" type="button" aria-pressed="false" hidden>玩「宮廟找家」</button><p class="jm-bar-text">宮廟貼紙會排到地圖外框，把它們一張張貼回地圖上的白色圓章。</p></div>
       <div class="jm-tray" id="jm-tray" hidden>
-        <p class="jm-help" id="jm-help">先選一座宮廟，再點地圖上的白色圓章；用滑鼠也可以直接拖過去。人物旁的角頭名字可以當提示。</p>
-        <div class="jm-pieces">{tray.map(t=>(<button class="jm-piece" type="button" data-piece={t.slug} data-name={t.temple} aria-pressed="false" aria-describedby="jm-help" draggable="true"><img src={`${BASE}/art/temple-${t.slug}.webp`} width="48" height="48" alt="" loading="lazy" decoding="async" draggable="false"/><span>{t.temple}</span></button>))}</div>
+        <p class="jm-help" id="jm-help">先點外框上的一張宮廟貼紙，再點地圖上的白色圓章；用滑鼠也可以直接拖過去。人物旁的角頭名字可以當提示。</p>
         <div class="jm-tray-foot"><p><strong id="jm-score">0 / {tray.length}</strong> 座宮廟已歸位</p><p id="jm-status" role="status" aria-live="polite">選一座宮廟，開始找家。</p><div class="jm-foot-btns"><button class="jm-reset" id="jm-answer" type="button">看答案</button><button class="jm-reset" id="jm-reset" type="button">重新開始</button></div></div>
       </div>
       <div class="jm-scroll" tabindex="0" role="region" aria-labelledby="map-title">
+       <div class="jm-board" id="jm-board">
         <div class="jm-stage">
           <img class="jm-img" src={mapSrc(1200)} srcset={[800,1200,1800,2800].map(w=>`${mapSrc(w)} ${w}w`).join(', ')} sizes="(max-width: 760px) 760px, min(1180px, 100vw)" width={mapW} height={mapH} loading="lazy" decoding="async" alt="東港七角頭地圖：東隆宮與七座角頭廟的位置，以及 2027 丁未正科七角頭轎班的轎衫顏色。"/>
           {pins.map(p=>(
@@ -104,6 +106,8 @@ const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
           </a>
           {games.map((g,i)=>(<button class="jm-drop" type="button" data-target={g.slug} data-name={g.temple} style={`left:${g.c.l}%;top:${g.c.t}%;width:${g.c.w}%;height:${g.c.h}%`} aria-label={`第 ${i+1} 個圓章：${g.hint}`} hidden><span aria-hidden="true">?</span></button>))}
         </div>
+        {tray.map(t=>(<button class="jm-piece" type="button" data-piece={t.slug} data-name={t.temple} aria-pressed="false" aria-describedby="jm-help" draggable="true" style={`left:${t.at[0]}%;top:${t.at[1]}%`}><img src={`${BASE}/art/temple-${t.slug}.webp`} width="120" height="120" alt="" loading="lazy" decoding="async" draggable="false"/><span class="sr">{t.temple}</span></button>))}
+       </div>
       </div>
       <div class="jm-win" id="jm-win" role="dialog" aria-modal="true" aria-labelledby="jm-win-title" hidden>
         <canvas class="jm-confetti" id="jm-confetti" aria-hidden="true"></canvas>
@@ -119,7 +123,7 @@ const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
     </figure>
     <script is:inline>
 {
-const $=id=>document.getElementById(id),play=$('jm-play'),tray=$('jm-tray'),stage=document.querySelector('.jm-stage'),status=$('jm-status'),score=$('jm-score');
+const $=id=>document.getElementById(id),play=$('jm-play'),tray=$('jm-tray'),board=$('jm-board'),scroller=document.querySelector('.jm-scroll'),status=$('jm-status'),score=$('jm-score');
 const pieces=[...document.querySelectorAll('.jm-piece')],drops=[...document.querySelectorAll('.jm-drop')];
 let pick=null,done=0;
 const say=t=>{status.textContent=t;};
@@ -175,7 +179,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!winBox.hidden)closeWin();})
 play.hidden=false;
 play.addEventListener('click',()=>{const on=play.getAttribute('aria-pressed')!=='true';
   play.setAttribute('aria-pressed',on?'true':'false');play.textContent=on?'回到地圖':'玩「宮廟找家」';
-  stage.classList.toggle('is-game',on);tray.hidden=!on;drops.forEach(d=>d.hidden=!on);if(on)tray.scrollIntoView({block:'nearest',behavior:'smooth'});});
+  board.classList.toggle('is-game',on);tray.hidden=!on;drops.forEach(d=>d.hidden=!on);if(on){scroller.scrollLeft=0;tray.scrollIntoView({block:'start',behavior:'smooth'});}});
 }
 document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.clientWidth)e.scrollLeft=(e.scrollWidth-e.clientWidth)*.45;});</script>
     <ol class="jm-list" aria-label="七角頭、角頭廟與 2027 職務">
@@ -247,11 +251,16 @@ document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.c
 #jm-play[aria-pressed="true"]{background:var(--paper)}
 .jm-tray{margin-bottom:14px;padding:16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--gold-bg)}
 .jm-help{margin:0 0 12px;font-size:var(--step--1);color:var(--ink-2)}
-.jm-pieces{display:flex;flex-wrap:wrap;gap:8px}
-.jm-piece{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:4px 14px 4px 6px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-family:var(--display);font-size:1rem;color:var(--ink);cursor:grab}
-.jm-piece img{width:40px;height:40px;object-fit:contain}
-.jm-piece[aria-pressed="true"]{background:var(--gold);transform:translateY(-2px);box-shadow:0 3px 0 var(--line)}
-.jm-piece.done{opacity:.45;cursor:default;text-decoration:line-through}
+.jm-board{position:relative}
+.jm-board.is-game{padding:11%;background:#a58075}
+.jm-board.is-game .jm-stage{box-shadow:0 0 0 2px var(--line)}
+.jm-piece{display:none;position:absolute;width:9%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:grab;transition:transform .15s,box-shadow .15s}
+.is-game .jm-piece{display:block}
+.jm-piece img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(47,43,41,.35))}
+.jm-piece:hover{transform:translateY(-3px) rotate(-3deg)}
+.jm-piece[aria-pressed="true"]{transform:scale(1.12) rotate(-4deg);box-shadow:0 0 0 5px var(--gold),0 0 0 8px var(--line)}
+.jm-piece.done{cursor:default;transform:none;box-shadow:none;border:3px dashed rgba(255,252,246,.7)}
+.jm-piece.done img{visibility:hidden}
 .jm-piece:focus-visible,.jm-drop:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
 .jm-tray-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:12px;font-size:var(--step--1)}
 .jm-tray-foot p{margin:0}
@@ -282,8 +291,8 @@ document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.c
 @keyframes jm-pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @keyframes jm-shake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
 @media (prefers-reduced-motion:reduce){.jm-drop,.jm-drop.done,.jm-drop.miss,.jm-win-card,.jm-win-boat,.jm-stars span{animation:none;transition:none}}
-.jm-stage.is-game .jm-pin{pointer-events:none}
-.jm-stage.is-game .jm-temple{display:none}
+.is-game .jm-pin{pointer-events:none}
+.is-game .jm-temple{display:none}
 .jm figcaption{margin-top:10px;font-size:var(--step--1);color:var(--ink-2)}
 .jm figcaption a{margin-left:8px}
 .jm-hint{display:none}
@@ -294,6 +303,6 @@ document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.c
 .jm-list p{margin:2px 0 0;font-size:var(--step--1);color:var(--ink-2)}
 .jm-role{display:flex;align-items:center;gap:6px;color:var(--ink)!important}
 .jm-more{margin-top:18px;color:var(--ink-2)}
-@media (max-width:760px){.jm-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.jm-stage{width:760px}.jm-hint{display:inline;margin-right:6px}}
+@media (max-width:760px){.jm-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.jm-board{width:760px}.jm-board.is-game{width:974px;padding:107px}.jm-hint{display:inline;margin-right:6px}}
 @media (max-width:760px){.jc-grid{grid-template-columns:1fr}}
 </style>
