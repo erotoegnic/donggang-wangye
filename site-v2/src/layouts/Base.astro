@@ -14,7 +14,7 @@ const items=[
   ['visit',BASE+'/visit/','觀禮指南'],
 ];
 const crumbLd=crumbs.length?[{'@type':'BreadcrumbList',itemListElement:[{name:'首頁',url:BASE+'/'},...crumbs].map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(c.url?{item:SITE+c.url}:{})}))}]:[];
-const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SITE+BASE+'/#website',url:SITE+BASE+'/',name:'東港迎王小旅行',inLanguage:'zh-Hant',publisher:{'@id':ORG_ID}},{'@type':'Organization','@id':ORG_ID,name:'東港迎王小旅行',url:SITE+BASE+'/',logo:SITE+BASE+'/art/boat.webp'},...graph,...crumbLd]};
+const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SITE+BASE+'/#website',url:SITE+BASE+'/',name:'東港迎王小旅行',inLanguage:'zh-Hant',publisher:{'@id':ORG_ID}},{'@type':'Organization','@id':ORG_ID,name:'東港迎王小旅行',url:SITE+BASE+'/',logo:SITE+BASE+'/icon-512.png'},...graph,...crumbLd]};
 ---
 <!doctype html>
 <html lang="zh-Hant">
@@ -39,7 +39,7 @@ const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SIT
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href={BASE+'/'}><img src={BASE+'/art/boat.webp'} width="40" height="40" alt=""><span>東港迎王<small>小旅行</small></span></a>
+    <a class="brand" href={BASE+'/'}><img src={BASE+'/logo.webp'} width="40" height="40" alt=""><span>東港迎王<small>小旅行</small></span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">☰ 選單</button>
     <nav class="nav" id="nav" aria-label="主要選單">{items.map(([k,u,t])=><a href={u} aria-current={nav===k?'page':undefined}>{t}</a>)}</nav>
   </div>
@@ -48,7 +48,7 @@ const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SIT
 <main id="main"><slot/></main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="brand" href={BASE+'/'}><img src={BASE+'/art/boat.webp'} width="40" height="40" alt=""><span>東港迎王<small>小旅行</small></span></a><p style="margin-top:12px;color:var(--ink-2);font-size:.95rem">三年一科的約定，東港人的迎王故事。</p></div>
+    <div><a class="brand" href={BASE+'/'}><img src={BASE+'/logo.webp'} width="40" height="40" alt=""><span>東港迎王<small>小旅行</small></span></a><p style="margin-top:12px;color:var(--ink-2);font-size:.95rem">三年一科的約定，東港人的迎王故事。</p></div>
     <div><h2>一科迎王</h2><ul><li><a href={BASE+'/festival/#before'}>迎王前的籌備</a></li><li><a href={BASE+'/festival/#days'}>八天祭典</a></li><li><a href={BASE+'/festival/#stages'}>十三道程序</a></li></ul></div>
     <div><h2>人與地方</h2><ul><li><a href={BASE+'/people/jiaotou/'}>七角頭</a></li><li><a href={BASE+'/people/roles/'}>職務介紹</a></li><li><a href={BASE+'/people/troupes/'}>陣頭與藝陣</a></li></ul></div>
     <div><h2>認識迎王</h2><ul><li><a href={BASE+'/about/'}>典故與傳說</a></li><li><a href={BASE+'/about/kings/'}>歷科大千歲</a></li><li><a href={BASE+'/visit/'}>觀禮指南</a></li><li><a href={V1+'/'}>回到舊版網站</a></li></ul></div>
