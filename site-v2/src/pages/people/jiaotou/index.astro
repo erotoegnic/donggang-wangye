@@ -15,6 +15,17 @@ const cell=(j,year)=>j.history.find(r=>r.year===year);
 const desc='東港七角頭的角頭廟、主祀神明、2027 丁未正科職務與轎衫色，以及 1952 年以來各科由哪個角頭擔任哪一位千歲的轎班。';
 const graph=[{'@type':'CollectionPage',name:'七角頭',description:desc,inLanguage:'zh-Hant',url:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'},
   mainEntity:{'@type':'ItemList',itemListElement:jiaotou.map((j,i)=>({'@type':'ListItem',position:i+1,name:j.name,url:`${SITE}${BASE}/people/jiaotou/${j.slug}/`}))}}];
+// 七角頭地圖：東港迎王貼紙原檔（向量）重新輸出，去掉舊科年份與輪班字樣，依 2027 職務把轎衫人物貼回各角頭。
+// 人物位置（圖寬、圖高的百分比）對應 public/map/jiaotou-map-*.webp；換科時要重出底圖。
+const mapW=2800,mapH=1756;
+const roleFig={'大千歲':'role-1','二千歲':'role-2','三千歲':'role-3','四千歲':'role-4','五千歲':'role-5','中軍府':'role-zj','溫府千歲':'role-wen'};
+const figPos={ding:[60.09,2.28,15.95,'below'],xiazhong:[48.77,20.16,34.0,'left'],dingzhong:[78.52,21.41,35.02,'below'],pu:[96.41,18.11,31.83,'below-end'],anhai:[66.7,47.27,60.65,'right'],xia:[38.62,61.96,75.8,'left'],lunding:[17.55,76.99,90.83,'above']};
+const vb=[127.5,127.5,935,586.5];
+const circ=b=>({l:(b[0]-vb[0])/vb[2]*100,t:(b[1]-vb[1])/vb[3]*100,w:(b[2]-b[0])/vb[2]*100,h:(b[3]-b[1])/vb[3]*100});
+const templeBox={ding:[729,133,820,224],xiazhong:[609,268,700,359],dingzhong:[730,253,821,344],pu:[904,231,995,322],anhai:[631,413,722,504],xia:[517,508,608,598],lunding:[326,572,417,663]};
+const donglong=circ([686,498,776,588]);
+const pins=jiaotou.map(j=>{const [x,top,bottom,side]=figPos[j.slug];return {...j,x,top,bottom,side,fig:roleFig[j.role2027],c:circ(templeBox[j.slug])};});
+const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
 ---
 <Base title="七角頭：宮廟、轎班與歷科職務" description={desc} nav="jiaotou" graph={graph} crumbs={[{name:'七角頭'}]}>
 
@@ -65,9 +76,38 @@ const graph=[{'@type':'CollectionPage',name:'七角頭',description:desc,inLangu
 </section>
 
 <section class="section" id="map" aria-labelledby="map-title">
-  <div class="wrap map-cta">
-    <div><span class="eyebrow">地方</span><h2 id="map-title">在地圖上找七角頭</h2><p>繪本地圖可以把八座宮廟配回街庄；平面地圖適合到現場時查位置。新版地圖會在下一階段整合。</p></div>
-    <div class="map-cta-links"><a class="btn btn-gold" href={V1+'/neighborhoods.html#map-reading'}>繪本地圖・宮廟找家 →</a><a class="btn" href={V1+'/map.html'}>平面地圖 →</a></div>
+  <span id="map-reading" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">2027 丁未正科・七角頭地圖</span><h2 id="map-title">在地圖上找七角頭</h2><p>白色圓章是角頭廟，旁邊的小人穿著 2027 這一科的轎衫。點人物或圓章，就能讀那個角頭的宮廟與轎班故事。</p></div></div>
+    <figure class="jm">
+      <div class="jm-scroll" tabindex="0" role="region" aria-labelledby="map-title">
+        <div class="jm-stage">
+          <img class="jm-img" src={mapSrc(1200)} srcset={[800,1200,1800,2800].map(w=>`${mapSrc(w)} ${w}w`).join(', ')} sizes="(max-width: 760px) 760px, min(1180px, 100vw)" width={mapW} height={mapH} loading="lazy" decoding="async" alt="東港七角頭地圖：東隆宮與七座角頭廟的位置，以及 2027 丁未正科七角頭轎班的轎衫顏色。"/>
+          {pins.map(p=>(
+            <>
+              <a class="jm-temple" href={`${BASE}/people/jiaotou/${p.slug}/#part-place`} style={`left:${p.c.l}%;top:${p.c.t}%;width:${p.c.w}%;height:${p.c.h}%;--c:${p.swatch}`} tabindex="-1" aria-hidden="true" data-s={p.slug}></a>
+              <a class={'jm-pin jm-'+p.side} href={`${BASE}/people/jiaotou/${p.slug}/`} style={`--x:${p.x}%;--top:${p.top}%;--bottom:${p.bottom}%;--c:${p.swatch}`} data-s={p.slug}>
+                <span class="jm-hit" aria-hidden="true"></span>
+                <span class="jm-tag"><span class="dot"></span>{p.name}<small>{p.role2027}</small></span>
+              </a>
+            </>
+          ))}
+          <a class="jm-temple jm-dl" href={`${BASE}/about/`} style={`left:${donglong.l}%;top:${donglong.t}%;width:${donglong.w}%;height:${donglong.h}%`} aria-label="東隆宮・迎王期間設代天府">
+          </a>
+        </div>
+      </div>
+      <figcaption><span class="jm-hint">手機上可以左右滑動地圖。</span>圖：東港迎王貼紙原稿，依 2027 職務重新標示。<a href={mapSrc(2800)} target="_blank" rel="noopener">看大圖<span class="sr">（另開視窗）</span></a></figcaption>
+    </figure>
+    <script is:inline>document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.clientWidth)e.scrollLeft=(e.scrollWidth-e.clientWidth)*.45;});</script>
+    <ol class="jm-list" aria-label="七角頭、角頭廟與 2027 職務">
+      {pins.map(p=>(
+        <li style={`--c:${p.swatch}`}>
+          <img src={`${BASE}/map/${p.fig}.webp`} width="55" height="72" alt="" loading="lazy" decoding="async"/>
+          <div><a href={`${BASE}/people/jiaotou/${p.slug}/`}>{p.name}</a><p>{p.temple}・{p.deity}</p><p class="jm-role"><span class="dot"></span>{p.role2027}・{p.color2027.replace(/（.*）/,'')}轎衫</p></div>
+        </li>
+      ))}
+    </ol>
+    <p class="jm-more">到現場要找路，可以用<a href={V1+'/map.html'}>平面地圖</a>，每座廟都能直接開 Google 地圖導航。</p>
   </div>
 </section>
 
@@ -101,9 +141,36 @@ const graph=[{'@type':'CollectionPage',name:'七角頭',description:desc,inLangu
 .hist td .dot{display:inline-block;vertical-align:-1px;margin-right:6px}
 .hist tbody tr:first-child{background:var(--gold-bg)}
 .hist tbody tr:first-child th{background:var(--gold-bg)}
-.map-cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:center}
-.map-cta h2{font-size:var(--step-3);margin:6px 0 10px}
-.map-cta p{color:var(--ink-2)}
-.map-cta-links{display:flex;flex-wrap:wrap;gap:12px}
-@media (max-width:760px){.jc-grid{grid-template-columns:1fr}.map-cta{grid-template-columns:1fr}}
+.anchor-alias{display:block;position:relative;top:-80px;height:0}
+.jm{margin:0}
+.jm-scroll{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#5cb7af}
+.jm-stage{position:relative;aspect-ratio:2800/1756}
+.jm-img{display:block;width:100%;height:auto}
+.jm-temple{position:absolute;border-radius:50%;transition:box-shadow .15s}
+.jm-temple:hover,.jm-temple:focus-visible{box-shadow:0 0 0 4px var(--c,var(--gold)),0 0 0 7px var(--line)}
+.jm-pin{position:absolute;left:var(--x);top:var(--top);height:calc(var(--bottom) - var(--top));width:7%;transform:translateX(-50%);text-decoration:none;color:var(--ink)}
+.jm-hit{position:absolute;inset:0}
+.jm-tag{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:3px 10px 3px 7px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-family:var(--display);font-size:clamp(.72rem,.55rem + .5vw,.95rem);line-height:1.3;box-shadow:0 2px 0 rgba(47,43,41,.25);transition:transform .15s,background .15s}
+.jm-tag small{font-size:.85em;color:var(--ink-2)}
+.jm-tag .dot,.jm-role .dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--c);border:1px solid var(--line);flex:none}
+.jm-above .jm-tag{top:auto;bottom:100%;transform:translate(-50%,-2px)}
+.jm-right .jm-tag{left:85%;top:62%;transform:translateY(-50%)}
+.jm-left .jm-tag{left:auto;right:85%;top:62%;transform:translateY(-50%)}
+.jm-below-end .jm-tag{left:auto;right:0;transform:translateY(2px)}
+.jm-pin:hover .jm-tag,.jm-pin:focus-visible .jm-tag{background:var(--gold)}
+.jm-pin:focus-visible{outline:none}.jm-pin:focus-visible .jm-tag{outline:3px solid var(--sea);outline-offset:2px}
+.jm-stage:has(.jm-pin[data-s="ding"]:hover) .jm-temple[data-s="ding"],.jm-stage:has(.jm-pin[data-s="xiazhong"]:hover) .jm-temple[data-s="xiazhong"],.jm-stage:has(.jm-pin[data-s="dingzhong"]:hover) .jm-temple[data-s="dingzhong"],.jm-stage:has(.jm-pin[data-s="pu"]:hover) .jm-temple[data-s="pu"],.jm-stage:has(.jm-pin[data-s="anhai"]:hover) .jm-temple[data-s="anhai"],.jm-stage:has(.jm-pin[data-s="xia"]:hover) .jm-temple[data-s="xia"],.jm-stage:has(.jm-pin[data-s="lunding"]:hover) .jm-temple[data-s="lunding"]{box-shadow:0 0 0 4px var(--c),0 0 0 7px var(--line)}
+.jm-stage:has(.jm-temple[data-s="ding"]:hover) .jm-pin[data-s="ding"] .jm-tag,.jm-stage:has(.jm-temple[data-s="xiazhong"]:hover) .jm-pin[data-s="xiazhong"] .jm-tag,.jm-stage:has(.jm-temple[data-s="dingzhong"]:hover) .jm-pin[data-s="dingzhong"] .jm-tag,.jm-stage:has(.jm-temple[data-s="pu"]:hover) .jm-pin[data-s="pu"] .jm-tag,.jm-stage:has(.jm-temple[data-s="anhai"]:hover) .jm-pin[data-s="anhai"] .jm-tag,.jm-stage:has(.jm-temple[data-s="xia"]:hover) .jm-pin[data-s="xia"] .jm-tag,.jm-stage:has(.jm-temple[data-s="lunding"]:hover) .jm-pin[data-s="lunding"] .jm-tag{background:var(--gold)}
+.jm figcaption{margin-top:10px;font-size:var(--step--1);color:var(--ink-2)}
+.jm figcaption a{margin-left:8px}
+.jm-hint{display:none}
+.jm-list{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.jm-list li{display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);box-shadow:inset 6px 0 0 var(--c)}
+.jm-list img{flex:none;margin-left:4px}
+.jm-list a{font-family:var(--display);font-size:var(--step-1);text-decoration:none}.jm-list a:hover{text-decoration:underline}
+.jm-list p{margin:2px 0 0;font-size:var(--step--1);color:var(--ink-2)}
+.jm-role{display:flex;align-items:center;gap:6px;color:var(--ink)!important}
+.jm-more{margin-top:18px;color:var(--ink-2)}
+@media (max-width:760px){.jm-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.jm-stage{width:760px}.jm-hint{display:inline;margin-right:6px}}
+@media (max-width:760px){.jc-grid{grid-template-columns:1fr}}
 </style>
