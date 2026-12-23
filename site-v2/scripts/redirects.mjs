@@ -28,7 +28,7 @@ const hashJs=old=>/^\/guide\/[1-8]\.html$/.test(old)?`h.replace(/^#section-(\\d+
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 for(const r of rows){
   const to=live(r.to);
-  const html=`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>頁面已搬移</title><link rel="canonical" href="https://erotoegnic.github.io${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><script>var h=location.hash;location.replace(${JSON.stringify(to.split('#')[0])}+((${hashJs(r.old)})||${JSON.stringify(to.includes('#')?'#'+to.split('#')[1]:'')}))</script></head><body><p>這一頁已搬到 <a href="${esc(to)}">${esc(to)}</a>。</p></body></html>`;
+  const html=`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>頁面已搬移</title><link rel="icon" href="${esc(live(BASE+'/favicon.ico'))}" sizes="48x48"><link rel="apple-touch-icon" href="${esc(live(BASE+'/apple-touch-icon.png'))}"><link rel="canonical" href="https://erotoegnic.github.io${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><script>var h=location.hash;location.replace(${JSON.stringify(to.split('#')[0])}+((${hashJs(r.old)})||${JSON.stringify(to.includes('#')?'#'+to.split('#')[1]:'')}))</script></head><body><p>這一頁已搬到 <a href="${esc(to)}">${esc(to)}</a>。</p></body></html>`;
   const file=path.join(out,r.old);
   await fs.mkdir(path.dirname(file),{recursive:true});
   await fs.writeFile(file,html);
