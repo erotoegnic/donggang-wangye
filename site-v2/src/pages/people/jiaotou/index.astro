@@ -86,7 +86,7 @@ const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
       <div class="jm-tray" id="jm-tray" hidden>
         <p class="jm-help" id="jm-help">先選一座宮廟，再點地圖上的白色圓章；用滑鼠也可以直接拖過去。人物旁的角頭名字可以當提示。</p>
         <div class="jm-pieces">{tray.map(t=>(<button class="jm-piece" type="button" data-piece={t.slug} data-name={t.temple} aria-pressed="false" aria-describedby="jm-help" draggable="true"><img src={`${BASE}/art/temple-${t.slug}.webp`} width="48" height="48" alt="" loading="lazy" decoding="async" draggable="false"/><span>{t.temple}</span></button>))}</div>
-        <div class="jm-tray-foot"><p><strong id="jm-score">0 / {tray.length}</strong> 座宮廟已歸位</p><p id="jm-status" role="status" aria-live="polite">選一座宮廟，開始找家。</p><button class="jm-reset" id="jm-reset" type="button">重新開始</button></div>
+        <div class="jm-tray-foot"><p><strong id="jm-score">0 / {tray.length}</strong> 座宮廟已歸位</p><p id="jm-status" role="status" aria-live="polite">選一座宮廟，開始找家。</p><div class="jm-foot-btns"><button class="jm-reset" id="jm-answer" type="button">看答案</button><button class="jm-reset" id="jm-reset" type="button">重新開始</button></div></div>
       </div>
       <div class="jm-scroll" tabindex="0" role="region" aria-labelledby="map-title">
         <div class="jm-stage">
@@ -105,6 +105,16 @@ const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
           {games.map((g,i)=>(<button class="jm-drop" type="button" data-target={g.slug} data-name={g.temple} style={`left:${g.c.l}%;top:${g.c.t}%;width:${g.c.w}%;height:${g.c.h}%`} aria-label={`第 ${i+1} 個圓章：${g.hint}`} hidden><span aria-hidden="true">?</span></button>))}
         </div>
       </div>
+      <div class="jm-win" id="jm-win" role="dialog" aria-modal="true" aria-labelledby="jm-win-title" hidden>
+        <canvas class="jm-confetti" id="jm-confetti" aria-hidden="true"></canvas>
+        <div class="jm-win-card">
+          <img class="jm-win-boat" id="jm-win-boat" data-src={`${BASE}/art/wangchuan-480.webp`} width="240" height="160" alt=""/>
+          <p class="jm-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></p>
+          <h3 id="jm-win-title">太厲害了，全部答對！</h3>
+          <p>八座宮廟都回到自己的街庄，你是東港迎王通。</p>
+          <div class="jm-win-btns"><button class="btn btn-gold" id="jm-again" type="button">再玩一次</button><button class="btn" id="jm-close" type="button">看完整地圖</button></div>
+        </div>
+      </div>
       <figcaption><span class="jm-hint">手機上可以左右滑動地圖。</span>圖：東港迎王貼紙原稿，依 2027 職務重新標示。<a href={mapSrc(2800)} target="_blank" rel="noopener">看大圖<span class="sr">（另開視窗）</span></a></figcaption>
     </figure>
     <script is:inline>
@@ -113,15 +123,36 @@ const $=id=>document.getElementById(id),play=$('jm-play'),tray=$('jm-tray'),stag
 const pieces=[...document.querySelectorAll('.jm-piece')],drops=[...document.querySelectorAll('.jm-drop')];
 let pick=null,done=0;
 const say=t=>{status.textContent=t;};
+const pieceOf=slug=>pieces.find(b=>b.dataset.piece===slug);
+const place=(d,b,cls)=>{
+  const img=document.createElement('img');img.src=b.querySelector('img').src;img.alt='';
+  const name=document.createElement('b');name.textContent=b.dataset.name;
+  d.replaceChildren(img,name);d.classList.add('filled',cls);d.disabled=true;d.setAttribute('aria-label',b.dataset.name+(cls==='shown'?'（答案）':'（已歸位）'));
+  b.classList.add('done');b.disabled=true;b.setAttribute('aria-pressed','false');
+};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const winBox=$('jm-win'),cv=$('jm-confetti');let raf=0;
+const confetti=()=>{
+  const ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W=cv.width=innerWidth*dpr,H=cv.height=innerHeight*dpr;
+  const cols=['#F2C94C','#F2A6B8','#3E3A39','#7DB46C','#B7A4C4','#FFFFFF','#6FA8D6','#B5452F'];
+  const ps=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:(Math.random()-.5)*16*dpr,vy:-(8+Math.random()*14)*dpr,s:(5+Math.random()*7)*dpr,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  const step=t=>{ctx.clearRect(0,0,W,H);
+    for(const p of ps){p.vy+=.35*dpr;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.strokeStyle='#2F2B29';ctx.lineWidth=dpr;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.strokeRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();}
+    if(t-t0<4500)raf=requestAnimationFrame(step);else ctx.clearRect(0,0,W,H);};
+  raf=requestAnimationFrame(step);
+};
+const win=()=>{const boat=$('jm-win-boat');if(!boat.src)boat.src=boat.dataset.src;winBox.hidden=false;$('jm-again').focus();if(!reduce)confetti();};
+const closeWin=()=>{winBox.hidden=true;cancelAnimationFrame(raf);};
 const select=b=>{pieces.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));pick=b;if(b)say('已選「'+b.dataset.name+'」，點地圖上的白色圓章。');};
 const tryDrop=d=>{
-  if(d.classList.contains('done'))return;
+  if(d.classList.contains('filled'))return;
   if(!pick){say('先選一座宮廟。');return;}
   if(pick.dataset.piece===d.dataset.target){
-    d.classList.add('done');d.disabled=true;d.setAttribute('aria-label',d.dataset.name+'（已歸位）');
-    pick.classList.add('done');pick.disabled=true;pick.setAttribute('aria-pressed','false');
+    place(d,pick,'done');
     done++;score.textContent=done+' / '+pieces.length;
-    say(done===pieces.length?'八座宮廟都找到家了！':'對了，'+pick.dataset.name+'在這裡。');pick=null;
+    if(done===pieces.length){say('八座宮廟都找到家了！');setTimeout(win,500);}else say('對了，'+pick.dataset.name+'在這裡。');
+    pick=null;
   }else{
     d.classList.remove('miss');void d.offsetWidth;d.classList.add('miss');
     say(pick.dataset.name+'不在這裡，再試一次。');
@@ -129,12 +160,18 @@ const tryDrop=d=>{
 };
 const reset=()=>{done=0;pick=null;score.textContent='0 / '+pieces.length;say('選一座宮廟，開始找家。');
   pieces.forEach(b=>{b.disabled=false;b.classList.remove('done');b.setAttribute('aria-pressed','false');});
-  drops.forEach(d=>{d.disabled=false;d.classList.remove('done','miss');d.setAttribute('aria-label',d.dataset.label);});};
+  drops.forEach(d=>{d.disabled=false;d.classList.remove('done','miss','filled','shown');d.setAttribute('aria-label',d.dataset.label);d.innerHTML='<span aria-hidden="true">?</span>';});closeWin();};
+const answer=()=>{pick=null;drops.forEach(d=>{if(!d.classList.contains('filled'))place(d,pieceOf(d.dataset.target),'shown');});say('答案都在地圖上了，按「重新開始」可以再玩一次。');};
 drops.forEach(d=>{d.dataset.label=d.getAttribute('aria-label');d.addEventListener('click',()=>tryDrop(d));
   d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over');});d.addEventListener('dragleave',()=>d.classList.remove('over'));
   d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');tryDrop(d);});});
 pieces.forEach(b=>{b.addEventListener('click',()=>select(pick===b?null:b));b.addEventListener('dragstart',e=>{select(b);e.dataTransfer.setData('text/plain',b.dataset.piece);});});
 $('jm-reset').addEventListener('click',reset);
+$('jm-answer').addEventListener('click',answer);
+$('jm-again').addEventListener('click',()=>{reset();pieces[0].focus();});
+$('jm-close').addEventListener('click',()=>{closeWin();play.focus();});
+winBox.addEventListener('click',e=>{if(e.target===winBox)closeWin();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!winBox.hidden)closeWin();});
 play.hidden=false;
 play.addEventListener('click',()=>{const on=play.getAttribute('aria-pressed')!=='true';
   play.setAttribute('aria-pressed',on?'true':'false');play.textContent=on?'回到地圖':'玩「宮廟找家」';
@@ -221,12 +258,30 @@ document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.c
 .jm-reset{margin-left:auto;min-height:40px;padding:4px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-family:var(--display);color:var(--ink)}
 .jm-drop{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border:3px dashed var(--line);border-radius:50%;background:#fff;font-family:var(--display);font-size:clamp(1.2rem,.6rem + 2vw,2.4rem);color:var(--ink-2);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .jm-drop:hover,.jm-drop.over{background:var(--gold-bg);transform:scale(1.05)}
-.jm-drop.done{background:transparent;border:4px solid var(--pine);cursor:default;transform:none;animation:jm-pop .4s ease-out}
-.jm-drop.done span{display:none}
+.jm-drop.filled{background:#fff;border:4px solid var(--pine);cursor:default;transform:none;overflow:visible}
+.jm-drop.done{animation:jm-pop .45s cubic-bezier(.3,1.6,.5,1)}
+.jm-drop.shown{border-color:var(--sea);border-style:solid}
+.jm-drop.filled :global(img){position:absolute;left:50%;top:44%;width:78%;height:78%;object-fit:contain;transform:translate(-50%,-50%)}
+.jm-drop.filled :global(b){position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);padding:1px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--vermilion);color:#fff;font-weight:400;font-size:clamp(.66rem,.45rem + .6vw,1rem);line-height:1.4;white-space:nowrap}
+.jm-drop.shown :global(b){background:var(--sea)}
+.jm-foot-btns{display:flex;gap:8px;margin-left:auto}
+.jm-foot-btns .jm-reset{margin-left:0}
+.jm-win{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(47,43,41,.55)}
+.jm-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.jm-win-card{position:relative;max-width:420px;width:100%;padding:24px 24px 26px;border:2px solid var(--line);border-radius:var(--r-lg);background:var(--paper);text-align:center;box-shadow:0 8px 0 var(--line);animation:jm-in .5s cubic-bezier(.3,1.5,.5,1)}
+.jm-win-boat{display:block;width:72%;height:auto;margin:-70px auto 0;animation:jm-sail 2.4s ease-in-out infinite}
+.jm-stars{margin:4px 0 0;font-size:2rem;letter-spacing:.2em;color:var(--gold);-webkit-text-stroke:1.5px var(--line)}
+.jm-stars span{display:inline-block;animation:jm-star .6s backwards}.jm-stars span:nth-child(2){animation-delay:.15s}.jm-stars span:nth-child(3){animation-delay:.3s}
+.jm-win-card h3{margin:6px 0 6px;font-size:var(--step-2);font-weight:400}
+.jm-win-card p{margin:0;color:var(--ink-2)}
+.jm-win-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+@keyframes jm-in{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes jm-sail{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes jm-star{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
 .jm-drop.miss{animation:jm-shake .4s}
 @keyframes jm-pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @keyframes jm-shake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
-@media (prefers-reduced-motion:reduce){.jm-drop,.jm-drop.done,.jm-drop.miss{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.jm-drop,.jm-drop.done,.jm-drop.miss,.jm-win-card,.jm-win-boat,.jm-stars span{animation:none;transition:none}}
 .jm-stage.is-game .jm-pin{pointer-events:none}
 .jm-stage.is-game .jm-temple{display:none}
 .jm figcaption{margin-top:10px;font-size:var(--step--1);color:var(--ink-2)}
