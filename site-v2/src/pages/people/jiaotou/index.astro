@@ -25,7 +25,7 @@ const circ=b=>({l:(b[0]-vb[0])/vb[2]*100,t:(b[1]-vb[1])/vb[3]*100,w:(b[2]-b[0])/
 const templeBox={ding:[729,133,820,224],xiazhong:[609,268,700,359],dingzhong:[730,253,821,344],pu:[904,231,995,322],anhai:[631,413,722,504],xia:[517,508,608,598],lunding:[326,572,417,663]};
 const donglong=circ([686,498,776,588]);
 const pins=jiaotou.map(j=>{const [x,top,bottom,side]=figPos[j.slug];return {...j,x,top,bottom,side,fig:roleFig[j.role2027],c:circ(templeBox[j.slug])};});
-const games=[...pins.map(p=>({slug:p.slug,temple:p.temple,c:p.c,hint:p.name+'的角頭廟'})),{slug:'donglong',temple:'東隆宮',c:donglong,hint:'迎王期間設代天府的廟'}];
+const games=[...pins.map(p=>({slug:p.slug,temple:p.temple,c:p.c,hint:p.name+'的角頭廟',short:p.name})),{slug:'donglong',temple:'東隆宮',c:donglong,hint:'迎王期間設代天府的廟',short:'代天府'}];
 // 遊戲時宮廟貼紙排在地圖外框，位置照舊版大圖（donggang-original-map.jpg）外框上的宮廟貼紙：上、左、右、下各兩張。
 const frameAt={xia:[28,1.41],donglong:[77.3,1.41],ding:[1,13.26],pu:[1,50.46],xiazhong:[90,31.16],anhai:[90,72.26],dingzhong:[1.4,85.9],lunding:[41,85.9]};
 const tray=games.map(g=>({...g,at:frameAt[g.slug]}));
@@ -104,10 +104,14 @@ const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
           ))}
           <a class="jm-temple jm-dl" href={`${BASE}/about/`} style={`left:${donglong.l}%;top:${donglong.t}%;width:${donglong.w}%;height:${donglong.h}%`} aria-label="東隆宮・迎王期間設代天府">
           </a>
-          {games.map((g,i)=>(<button class="jm-drop" type="button" data-target={g.slug} data-name={g.temple} style={`left:${g.c.l}%;top:${g.c.t}%;width:${g.c.w}%;height:${g.c.h}%`} aria-label={`第 ${i+1} 個圓章：${g.hint}`} hidden><span aria-hidden="true">?</span></button>))}
+          {games.map((g,i)=>(<button class="jm-drop" type="button" data-target={g.slug} data-name={g.temple} style={`left:${g.c.l}%;top:${g.c.t}%;width:${g.c.w}%;height:${g.c.h}%`} aria-label={`第 ${i+1} 個圓章：${g.hint}`} hidden><span class="jm-q" aria-hidden="true">?</span><span class="jm-h" aria-hidden="true">{g.short}</span></button>))}
         </div>
         {tray.map(t=>(<button class="jm-piece" type="button" data-piece={t.slug} data-name={t.temple} aria-pressed="false" aria-describedby="jm-help" draggable="true" style={`left:${t.at[0]}%;top:${t.at[1]}%`}><img src={`${BASE}/art/temple-${t.slug}.webp`} width="120" height="120" alt="" loading="lazy" decoding="async" draggable="false"/><span class="sr">{t.temple}</span></button>))}
        </div>
+      </div>
+      <div class="jm-dock" id="jm-dock" hidden>
+        <div class="jm-dock-top"><p class="jm-dock-status" id="jm-dock-status" aria-hidden="true">點一張宮廟貼紙</p><p class="jm-dock-score" aria-hidden="true"><b id="jm-dock-score">0</b> / 8</p><button class="jm-dock-exit" id="jm-dock-exit" type="button">結束</button></div>
+        <div class="jm-dock-row" id="jm-dock-row"></div>
       </div>
       <div class="jm-win" id="jm-win" role="dialog" aria-modal="true" aria-labelledby="jm-win-title" hidden>
         <canvas class="jm-confetti" id="jm-confetti" aria-hidden="true"></canvas>
@@ -126,7 +130,12 @@ const mapSrc=w=>`${BASE}/map/jiaotou-map-${w}.webp`;
 const $=id=>document.getElementById(id),play=$('jm-play'),tray=$('jm-tray'),board=$('jm-board'),scroller=document.querySelector('.jm-scroll'),status=$('jm-status'),score=$('jm-score');
 const pieces=[...document.querySelectorAll('.jm-piece')],drops=[...document.querySelectorAll('.jm-drop')];
 let pick=null,done=0;
-const say=t=>{status.textContent=t;};
+const dock=$('jm-dock'),dockRow=$('jm-dock-row'),dockSay=$('jm-dock-status'),dockScore=$('jm-dock-score');
+const mq=matchMedia('(max-width: 760px)');
+const buzz=ms=>{if(mq.matches&&navigator.vibrate)try{navigator.vibrate(ms);}catch(e){}};
+const say=t=>{status.textContent=t;dockSay.textContent=t;};
+const layout=()=>{const on=board.classList.contains('is-game'),m=mq.matches;dock.hidden=!(on&&m);const host=on&&m?dockRow:board;pieces.forEach(b=>{if(b.parentNode!==host)host.appendChild(b);});};
+(mq.addEventListener?mq.addEventListener('change',layout):mq.addListener(layout));
 const pieceOf=slug=>pieces.find(b=>b.dataset.piece===slug);
 const place=(d,b,cls)=>{
   const img=document.createElement('img');img.src=b.querySelector('img').src;img.alt='';
@@ -148,29 +157,30 @@ const confetti=()=>{
 };
 const win=()=>{const boat=$('jm-win-boat');if(!boat.src)boat.src=boat.dataset.src;winBox.hidden=false;$('jm-again').focus();if(!reduce)confetti();};
 const closeWin=()=>{winBox.hidden=true;cancelAnimationFrame(raf);};
-const select=b=>{pieces.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));pick=b;if(b)say('已選「'+b.dataset.name+'」，點地圖上的白色圓章。');};
+const select=b=>{pieces.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));pick=b;if(b){say('已選「'+b.dataset.name+'」，點地圖上的白色圓章。');if(mq.matches)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}};
 const tryDrop=d=>{
   if(d.classList.contains('filled'))return;
   if(!pick){say('先選一座宮廟。');return;}
   if(pick.dataset.piece===d.dataset.target){
     place(d,pick,'done');
-    done++;score.textContent=done+' / '+pieces.length;
+    done++;score.textContent=done+' / '+pieces.length;dockScore.textContent=done;buzz(40);
     if(done===pieces.length){say('八座宮廟都找到家了！');setTimeout(win,500);}else say('對了，'+pick.dataset.name+'在這裡。');
     pick=null;
   }else{
     d.classList.remove('miss');void d.offsetWidth;d.classList.add('miss');
-    say(pick.dataset.name+'不在這裡，再試一次。');
+    say(pick.dataset.name+'不在這裡，再試一次。');buzz([30,60,30]);
   }
 };
-const reset=()=>{done=0;pick=null;score.textContent='0 / '+pieces.length;say('選一座宮廟，開始找家。');
+const reset=()=>{done=0;pick=null;score.textContent='0 / '+pieces.length;dockScore.textContent=0;say('選一座宮廟，開始找家。');
   pieces.forEach(b=>{b.disabled=false;b.classList.remove('done');b.setAttribute('aria-pressed','false');});
-  drops.forEach(d=>{d.disabled=false;d.classList.remove('done','miss','filled','shown');d.setAttribute('aria-label',d.dataset.label);d.innerHTML='<span aria-hidden="true">?</span>';});closeWin();};
+  drops.forEach(d=>{d.disabled=false;d.classList.remove('done','miss','filled','shown');d.setAttribute('aria-label',d.dataset.label);d.innerHTML=d.dataset.html;});closeWin();};
 const answer=()=>{pick=null;drops.forEach(d=>{if(!d.classList.contains('filled'))place(d,pieceOf(d.dataset.target),'shown');});say('答案都在地圖上了，按「重新開始」可以再玩一次。');};
-drops.forEach(d=>{d.dataset.label=d.getAttribute('aria-label');d.addEventListener('click',()=>tryDrop(d));
+drops.forEach(d=>{d.dataset.label=d.getAttribute('aria-label');d.dataset.html=d.innerHTML;d.addEventListener('click',()=>tryDrop(d));
   d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over');});d.addEventListener('dragleave',()=>d.classList.remove('over'));
   d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');tryDrop(d);});});
 pieces.forEach(b=>{b.addEventListener('click',()=>select(pick===b?null:b));b.addEventListener('dragstart',e=>{select(b);e.dataTransfer.setData('text/plain',b.dataset.piece);});});
 $('jm-reset').addEventListener('click',reset);
+$('jm-dock-exit').addEventListener('click',()=>play.click());
 $('jm-answer').addEventListener('click',answer);
 $('jm-again').addEventListener('click',()=>{reset();pieces[0].focus();});
 $('jm-close').addEventListener('click',()=>{closeWin();play.focus();});
@@ -179,7 +189,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!winBox.hidden)closeWin();})
 play.hidden=false;
 play.addEventListener('click',()=>{const on=play.getAttribute('aria-pressed')!=='true';
   play.setAttribute('aria-pressed',on?'true':'false');play.textContent=on?'回到地圖':'玩「宮廟找家」';
-  board.classList.toggle('is-game',on);tray.hidden=!on;drops.forEach(d=>d.hidden=!on);if(on){scroller.scrollLeft=0;tray.scrollIntoView({block:'start',behavior:'smooth'});}});
+  board.classList.toggle('is-game',on);tray.hidden=!on;drops.forEach(d=>d.hidden=!on);layout();if(on){scroller.scrollLeft=0;(mq.matches?board:tray).scrollIntoView({block:'start',behavior:'smooth'});}});
 }
 document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.clientWidth)e.scrollLeft=(e.scrollWidth-e.clientWidth)*.45;});</script>
     <ol class="jm-list" aria-label="七角頭、角頭廟與 2027 職務">
@@ -291,6 +301,8 @@ document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.c
 @keyframes jm-pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @keyframes jm-shake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
 @media (prefers-reduced-motion:reduce){.jm-drop,.jm-drop.done,.jm-drop.miss,.jm-win-card,.jm-win-boat,.jm-stars span{animation:none;transition:none}}
+.jm-h{display:none}
+.jm-dock-top{display:flex;align-items:center;gap:10px}
 .is-game .jm-pin{pointer-events:none}
 .is-game .jm-temple{display:none}
 .jm figcaption{margin-top:10px;font-size:var(--step--1);color:var(--ink-2)}
@@ -303,6 +315,32 @@ document.querySelectorAll('.jm-scroll').forEach(function(e){if(e.scrollWidth>e.c
 .jm-list p{margin:2px 0 0;font-size:var(--step--1);color:var(--ink-2)}
 .jm-role{display:flex;align-items:center;gap:6px;color:var(--ink)!important}
 .jm-more{margin-top:18px;color:var(--ink-2)}
-@media (max-width:760px){.jm-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.jm-board{width:760px}.jm-board.is-game{width:974px;padding:107px}.jm-hint{display:inline;margin-right:6px}}
+@media (max-width:760px){
+/* 手機版：地圖整張放進畫面、宮廟貼紙在畫面底部一排、圓章寫角頭名當提示 */
+.jm-board.is-game{width:auto!important;padding:0;background:none}
+.jm-board.is-game .jm-pin{display:none}
+.jm-board.is-game .jm-stage{width:128%;margin-left:-22%;box-shadow:none}
+.jm-scroll:has(.is-game){overflow:hidden;scroll-margin-top:72px}
+.jm-tray .jm-help{display:none}
+.jm-drop{scale:1.2;border-width:2px;flex-direction:column;box-shadow:0 2px 0 rgba(47,43,41,.35)}
+.jm-drop::after{content:'';position:absolute;inset:-6px;border-radius:50%}
+.jm-drop:hover{transform:none}
+.jm-drop .jm-q{display:none}
+.jm-drop .jm-h{display:block;font-size:min(12px,3vw);white-space:nowrap;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.jm-drop.filled{border-width:2px}
+.jm-drop.filled :global(b){display:none}
+.jm-dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#a58075;border-top:2px solid var(--line);box-shadow:0 -6px 18px rgba(47,43,41,.25)}
+.jm-dock-status{flex:1;margin:0;color:#fff;font-family:var(--display);font-size:.95rem;line-height:1.35}
+.jm-dock-score{margin:0;color:#fff;font-size:.9rem;white-space:nowrap}
+.jm-dock-score b{font-size:1.3rem;font-weight:400}
+.jm-dock-exit{min-height:40px;padding:4px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-family:var(--display);color:var(--ink)}
+.jm-dock-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 4px 4px;-webkit-overflow-scrolling:touch}
+.jm-dock .jm-piece{position:static;display:block;flex:none;width:72px;scroll-snap-align:center}
+.jm-dock .jm-piece:hover{transform:none}
+.jm-dock .jm-piece[aria-pressed="true"]{transform:translateY(-6px) scale(1.08)}
+.jm-dock .jm-piece.done{display:none}
+:global(body:has(.jm-dock:not([hidden]))){padding-bottom:150px}
+.jm-tray-foot p{display:none}
+.jm-board{width:760px}.jm-hint{display:inline;margin-right:6px}}
 @media (max-width:760px){.jc-grid{grid-template-columns:1fr}}
 </style>
