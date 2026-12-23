@@ -12,7 +12,7 @@ const graph=[{'@type':'Dataset',name:'東港迎王歷科大千歲尊姓',descrip
   <Art name="grand-chief" size={200} class="head-art"/>
 </header>
 <div class="wrap body">
-  <div class="callout"><strong>2024 甲辰科：鄭府大千歲</strong><p>鄭姓於 2024 年 9 月 28 日請水時確認，是下表戰後紀錄中第一次出現。2027 丁未科雖已由下中街擔任大千歲轎班，尊姓仍待當科請王確認。</p></div>
+  <div class="callout"><strong>2024 甲辰科：鄭府大千歲</strong><p>鄭姓於 2024 年 9 月 28 日請水時確認，是下表戰後紀錄中第一次出現。2027 丁未科雖已由下中街擔任大千歲轎班，尊姓待 2027 年 10 月 30 日請王時確認。</p></div>
   <div class="data-table-wrap"><table class="data-table"><caption>1952–2024 戰後歷科尊姓，附 2027 待確認欄</caption>
     <thead><tr><th scope="col">年份／科年</th><th scope="col">大千歲尊姓</th><th scope="col">負責轎班</th></tr></thead>
     <tbody>{rows.map(r=><tr><th scope="row">{r.year}<small>{r.cycle}科</small></th><td>{r.surname?r.surname+'府':'待請王確認'}{r.year===1961&&<small class="alt">另有余姓異記</small>}</td><td><a href={`${BASE}/people/jiaotou/${r.carrier}/`}>{jiaotouName(r.carrier)}</a></td></tr>)}</tbody>

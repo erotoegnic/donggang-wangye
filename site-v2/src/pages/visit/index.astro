@@ -1,5 +1,5 @@
 ---
-// 第三階段：觀禮指南。只用站內已整理的資料與官方來源，不寫未公告的日期、交通管制與接駁班次。
+// 第三階段：觀禮指南。只用站內已整理的資料與官方來源；2027 起訖日依東隆宮海報，不寫未公告的各天細項、交通管制與接駁班次。
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import {BASE,SITE,days,mapPlaces,festival2027,eventLd,ORG_ID,BUILD_DATE} from '../../lib/data.mjs';
@@ -30,7 +30,7 @@ const sites=mapPlaces.filter(p=>p.category==='ritual-site');
 const nav=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 
 const prep=[
-  ['先確認當科日期與時辰','起訖日、請水與送王的時辰都以東隆宮公告為準；本頁的八天安排沿用 2024 甲辰科儀程。'],
+  ['先確認時辰與各天安排','2027 年 10 月 30 日請王、11 月 6 日送王已公告；請水與送王的時辰、中間各天安排，以東隆宮後續公告為準。本頁的八天安排沿用 2024 甲辰科儀程。'],
   ['遶境日看當科路線','遶境分南、北、中與農區，路線每科公告，跟隊前先確認當天走哪一區。'],
   ['祭典期間的交通','東港市區在遶境、遷船與送王時常有交通管制，接駁與停車依屏東縣政府與東隆宮當科公告。'],
   ['穿著與裝備','白天多在戶外曬太陽，準備帽子、飲水與好走的鞋；送王在海邊凌晨，帶一件外套。'],
@@ -38,7 +38,7 @@ const prep=[
 ];
 
 const faq=[
-  ['2027 年東港迎王是什麼時候？','2027 丁未正科已確認舉辦，起訖日期以東隆宮公告為準。近幾科的請水日期：2015 乙未科是 10 月 4 日，2024 甲辰科是 9 月 28 日，八天祭典多落在國曆 9 至 10 月。'],
+  ['2027 年東港迎王是什麼時候？','2027 丁未正科從 10 月 30 日（六，農曆十月初二）請王，到 11 月 6 日（六，農曆十月初九）送王，共八天。請水與送王的時辰、各天遶境與遷船安排，以東隆宮後續公告為準。'],
   ['只有一天，該選哪一天？','第一次來、想看陣頭，選遶境日（第 2 到 5 天）；想看王船上街，選第 7 天遷船。第 1 天請水與第 8 天送王最具代表性，但前者要在海邊久候，後者多在凌晨。'],
   ['可以摸神轎或跟著鑽轎腳嗎？','神轎與神器由轎班掌管，不能觸摸。躦轎腳是居民在神轎經過時的參與方式，要跟著現場人員指示，不要自行衝入隊伍。'],
   ['送王可以看嗎？要注意什麼？','可以在海邊外圍觀看。王船點火後，送行的人不逗留、不回頭；王船經過家門時，居民焚香送行，之後關燈、關門窗。'],
@@ -68,8 +68,8 @@ const graph=[
 
 <section class="wrap block" id="date" aria-labelledby="date-title">
   <div class="callout">
-    <h2 id="date-title">2027 丁未正科：日期待東隆宮公告</h2>
-    <p>2026 年 7 月中央社報導確認下一科於 2027 年舉辦，未載起訖日。參考近幾科，請水在 2015 年 10 月 4 日、2024 年 9 月 28 日，八天祭典多落在國曆 9 至 10 月。下方天數安排沿用 2024 甲辰科的儀程，實際以當科公告為準。</p>
+    <h2 id="date-title">2027 丁未正科：10 月 30 日至 11 月 6 日</h2>
+    <p>東隆宮公告：<strong>請王</strong> 2027 年 10 月 30 日（六），農曆十月初二；<strong>送王</strong> 11 月 6 日（六），農曆十月初九。請水與送王的時辰、中間各天的遶境與遷船安排尚未公告，下方天數安排沿用 2024 甲辰科的儀程，實際以當科公告為準。</p>
   </div>
 </section>
 
@@ -81,7 +81,7 @@ const graph=[
         <div class="pick-day"><span>第</span><b>{d.number}</b><span>天</span></div>
         <div class="pick-body">
           <h3><a href={d.url}>{d.title}</a></h3>
-          <p class="pick-meta"><span class="chip">{d.area}</span><span class="chip">{d.time}</span><span class="chip pace">{p.pace}</span></p>
+          <p class="pick-meta"><span class="chip">{d.area}</span>{d.date2027&&<span class="chip">{d.date2027}</span>}<span class="chip">{d.time}</span><span class="chip pace">{p.pace}</span></p>
           <dl><div><dt>看點</dt><dd>{p.see}</dd></div><div><dt>適合</dt><dd>{p.who}</dd></div><div><dt>提醒</dt><dd>{p.tip}</dd></div></dl>
         </div>
       </li>

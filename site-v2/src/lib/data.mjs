@@ -12,8 +12,11 @@ export const SITE='https://erotoegnic.github.io';
 
 // 舊站網址 → 新版網址。舊站每一個頁面都在這裡有對應；只有互動地圖（map.html、city-lab.html）仍留在舊站。
 const festivalSlugs=new Set([...guideTopics.map(a=>a.slug),...ritualDetails.map(a=>a.slug)]);
-// 2027 丁未正科：東隆宮公告起訖日後填入（YYYY-MM-DD），首頁與觀禮指南才會輸出 Event 結構化資料。
-export const festival2027={name:'2027 丁未正科東港迎王平安祭典',startDate:null,endDate:null};
+// 2027 丁未正科：東隆宮海報公告，請王國曆 10 月 30 日（農曆十月初二），送王 11 月 6 日（農曆十月初九）。
+// 首頁與觀禮指南依 startDate 輸出 Event 結構化資料。各天細項（遷船、遶境分區等）東隆宮尚未公告，仍沿用 2024 甲辰科儀程。
+export const festival2027={name:'2027 丁未正科東港迎王平安祭典',startDate:'2027-10-30',endDate:'2027-11-06',
+  range:'2027 年 10 月 30 日（六）至 11 月 6 日（六）',lunar:'農曆十月初二至初九',
+  dayDates:{1:'2027/10/30（六）・農曆十月初二',8:'2027/11/6（六）・農曆十月初九'}};
 export const BUILD_DATE=new Date().toISOString().slice(0,10);
 export const ORG_ID='https://erotoegnic.github.io/donggang-wangye/v2/#org';
 export const eventLd=f=>({'@type':'Event',name:f.name,description:'屏東東港東隆宮三年一科的迎王平安祭典，八天七夜從請水到送王。',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',startDate:f.startDate,...(f.endDate?{endDate:f.endDate}:{}),location:{'@type':'Place',name:'東港東隆宮',address:{'@type':'PostalAddress',addressLocality:'東港鎮',addressRegion:'屏東縣',addressCountry:'TW'}},organizer:{'@type':'Organization',name:'東港東隆宮',url:'https://www.66.org.tw/'}});
@@ -56,7 +59,7 @@ export const stages=stageFlow.map(s=>({...s,paragraphs:stageText[s.title]?.parag
 export const beforeTopics=guideSequence.filter(a=>a.phase==='before');
 export const nightTopics=guideTopics.filter(a=>a.phase==='night');
 export const afterTopic=guideTopics.find(a=>a.slug==='jialian-sails');
-export const days=itinerary.map(d=>({...d,stages:(dayStages[d.number]||[]).map(n=>stages.find(s=>s.number===n)).filter(Boolean),links:dayLinks(d.number).map(l=>({...l,url:route(l.url)})),url:`${BASE}/festival/day-${d.number}/`}));
+export const days=itinerary.map(d=>({...d,stages:(dayStages[d.number]||[]).map(n=>stages.find(s=>s.number===n)).filter(Boolean),links:dayLinks(d.number).map(l=>({...l,url:route(l.url)})),url:`${BASE}/festival/day-${d.number}/`,date2027:festival2027.dayDates[d.number]||null}));
 
 export {aboutTopics,ritualDetails,people,ensembles,catalogue,chapters,articlePath,assignments2027};
 export const v1=a=>route('/'+articlePath(a));

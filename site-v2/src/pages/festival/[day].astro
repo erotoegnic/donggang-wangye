@@ -22,6 +22,7 @@ const graph=[{'@type':'Article',headline:`第 ${d.number} 天・${d.title}`,desc
     <h1>{d.title}</h1>
     <p class="lead" set:html={html(d.lead)}/>
     <dl class="meta">
+      {d.date2027&&<div><dt>2027 日期</dt><dd>{d.date2027}</dd></div>}
       <div><dt>路線</dt><dd>{d.area}</dd></div>
       <div><dt>本日程序</dt><dd>{d.stages.map(s=>s.title).join('・')}</dd></div>
       <div><dt>閱讀時間</dt><dd>約 {readMinutes(d.sections)} 分鐘</dd></div>
