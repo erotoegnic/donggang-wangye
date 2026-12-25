@@ -8,6 +8,10 @@ const meta=[['分類',a.type]];
 const chief=[...chiefHistory].reverse(),deputy=[...deputyHistory].reverse();
 ---
 <Article a={a} crumbs={crumbs} meta={meta}>
+  {a.slug==='boat-team'&&<section id="wangchuan-link">
+    <h2>王船怎麼造出來</h2>
+    <p>王船組的分工、用料、舟大工工法與 2017 年戊戌科的造船進度，整理在<a href={BASE+'/wangchuan/'}>東港王船</a>一頁。</p>
+  </section>}
   {a.slug==='chief'&&<section id="chief-history">
     <h2>歷年大總理名單</h2>
     <p>下表整理戰後可核對的歷科大總理。大總理由負責大千歲的角頭遴選。</p>

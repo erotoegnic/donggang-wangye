@@ -37,7 +37,7 @@ const jump=[['stages','十三道程序'],['before','迎王前'],['days','八天�
     {before.map(s=>(
       <li id={'stage-'+s.number}>
         <span class="step-n">{String(s.number).padStart(2,'0')}</span>
-        <div><h3>{s.title}</h3>{s.paragraphs.map(p=><p set:html={html(p)}/>)}</div>
+        <div><h3>{s.title}</h3>{s.paragraphs.map(p=><p set:html={html(p)}/>)}{s.id==='boat'&&<p><a href={BASE+'/wangchuan/'}>王船的沿革、各部位與造船工法 →</a></p>}</div>
       </li>
     ))}
   </ol>

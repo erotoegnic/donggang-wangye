@@ -7,6 +7,7 @@ const canonical=SITE+path;
 const full=path===BASE+'/'?title:`${title}｜東港迎王小旅行`;
 const items=[
   ['festival',BASE+'/festival/','一科迎王'],
+  ['wangchuan',BASE+'/wangchuan/','王船'],
   ['jiaotou',BASE+'/people/jiaotou/','七角頭'],
   ['people',BASE+'/people/','職務與陣頭'],
   ['about',BASE+'/about/','認識迎王'],
@@ -49,7 +50,7 @@ const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SIT
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href={BASE+'/'}><img src={BASE+'/logo.webp'} width="40" height="40" alt=""><span>東港迎王<small>小旅行</small></span></a><p style="margin-top:12px;color:var(--ink-2);font-size:.95rem">三年一科的約定，東港人的迎王故事。</p></div>
-    <div><h2>一科迎王</h2><ul><li><a href={BASE+'/festival/#before'}>迎王前的籌備</a></li><li><a href={BASE+'/festival/#days'}>八天祭典</a></li><li><a href={BASE+'/festival/#stages'}>十三道程序</a></li></ul></div>
+    <div><h2>一科迎王</h2><ul><li><a href={BASE+'/festival/#before'}>迎王前的籌備</a></li><li><a href={BASE+'/festival/#days'}>八天祭典</a></li><li><a href={BASE+'/festival/#stages'}>十三道程序</a></li><li><a href={BASE+'/wangchuan/'}>東港王船</a></li></ul></div>
     <div><h2>人與地方</h2><ul><li><a href={BASE+'/people/jiaotou/'}>七角頭</a></li><li><a href={BASE+'/people/roles/'}>職務介紹</a></li><li><a href={BASE+'/people/troupes/'}>陣頭與藝陣</a></li></ul></div>
     <div><h2>認識迎王</h2><ul><li><a href={BASE+'/about/'}>典故與傳說</a></li><li><a href={BASE+'/about/kings/'}>歷科大千歲</a></li><li><a href={BASE+'/visit/'}>觀禮指南</a></li><li><a href={V1+'/'}>回到舊版網站</a></li></ul></div>
   </div>
