@@ -73,17 +73,60 @@ export const craft=[
   ]}
 ];
 
-// 2017 年戊戌科王船建造進度（論文逐週紀錄，這裡依月份合併）。
+// 2017 年建造、送 2018 年戊戌正科的王船：論文逐週紀錄（第 0 週 3/6 起，8/8 開光），這裡合併成九道工序。
 export const schedule=[
-  ['3 月上旬','車床、鋸台等機具與木料進場，挑選龍骨。'],
-  ['3 月中下旬','照舊樣板做船肋，開斧，組立船肋與前後營，王船廠上樑、豎舟參。'],
-  ['3 月底到 4 月','裝左右大波與束帶，做立盆、水底和烏穩，裝隔艙板，做船艏、裝船舵，船艙內上漆。'],
-  ['4 月底到 5 月','鋪甲板，刨三支桅，做五王厝、錠、大刀頭和鳳尾，再裝絞車、滑輪、小艇、艦砲與生活艙。'],
-  ['5 月底到 6 月上旬','組大公厝、裝舵柄、安龍目，五王厝裡的案桌、太師椅和五王龕完成，船身完工。'],
-  ['6 月中到 7 月','甲板披麻捉灰、上底漆，彩繪師上色、細部彩繪與貼金；同時做船帆、編帆索。'],
-  ['7 月底到 8 月初','儀仗牌和水手爺上船，裝上艦砲、桅、帆、錠等船具。'],
-  ['8 月 8 日','開光典禮，用朱砂筆和古鏡開光，大總理替右龍目點睛，接著撒糖果錢幣、分食發粿。']
+  {k:'備料',c:'#9A8F80',segs:[['03-06','03-12']],t:'車床、鋸台等機具與木料進場，挑選龍骨；木料有的拿去曬，有的放著陰乾。'},
+  {k:'骨架',c:'#B5452F',segs:[['03-13','03-26']],t:'照舊樣板做船肋，開斧，組立船肋與前後營，王船廠上樑、豎舟參。'},
+  {k:'外板',c:'#E07A3F',segs:[['03-27','04-16']],t:'裝左右大波與束帶，做立盆、水底和烏穩，裝水密隔艙板。'},
+  {k:'船艙與船艏',c:'#C9A227',segs:[['04-17','04-23']],t:'隔出前五艙、五王艙、後二艙，做船艏、裝船舵，船艙內上漆。'},
+  {k:'甲板與船具',c:'#4E6B47',segs:[['04-24','05-28']],t:'鋪甲板、刨三支桅，做五王厝、錠、大刀頭和鳳尾，裝絞車、滑輪、小艇、艦砲、廚房浴廁、畜舍與水櫃。'},
+  {k:'船身完工',c:'#3F6E86',segs:[['05-29','06-11']],t:'組大公厝、裝舵柄、安龍目，五王厝裡的案桌、太師椅和五王龕完成。'},
+  {k:'彩繪',c:'#A8487F',segs:[['06-12','07-09'],['07-17','07-30']],t:'甲板披麻捉灰、上底漆，彩繪師上色、細部彩繪與貼金；7 月下旬再畫船舷和船艉。'},
+  {k:'船帆',c:'#6E5AA8',segs:[['07-10','07-16']],t:'做三張船帆，編結帆索。'},
+  {k:'安裝與開光',c:'#2F2B29',segs:[['07-31','08-08']],t:'儀仗牌和水手爺上船，裝艦砲、桅、帆、錠；8 月 8 日開光，大總理替右龍目點睛。'}
 ];
+const day=md=>{const [m,d]=md.split('-').map(Number);return (Date.UTC(2017,m-1,d)-Date.UTC(2017,2,1))/864e5;};
+const SPAN=day('08-31')+1;
+const pct=n=>(n/SPAN*100).toFixed(2)+'%';
+const md=x=>x.replace(/^0/,'').replace('-0','/').replace('-','/');
+const months=[3,4,5,6,7,8].map(m=>({m,left:pct(day(String(m).padStart(2,'0')+'-01'))}));
+export function scheduleTable(){
+  const head=months.map(o=>`<span style="left:${o.left}">${o.m} 月</span>`).join('');
+  const rows=schedule.map(r=>{
+    const dates=r.segs.map(([a,b])=>a===b?md(a):`${md(a)}–${md(b)}`).join('、');
+    const ticks=months.slice(1).map(o=>`<b style="left:${o.left}"></b>`).join('');
+    const bars=r.segs.map(([a,b])=>`<i style="left:${pct(day(a))};width:${pct(day(b)-day(a)+1)}"></i>`).join('');
+    return `<tr style="--c:${r.c}"><th scope="row"><span class="sc-chip">${r.k}</span></th><td class="sc-date">${dates}</td><td class="sc-bar"><div class="sc-track">${ticks}${bars}</div></td><td class="sc-text">${r.t}</td></tr>`;
+  }).join('');
+  return `<div class="sc-wrap"><table class="sc"><caption>2017 年王船建造進度（送 2018 年戊戌正科）</caption><thead><tr><th scope="col">工序</th><th scope="col">日期</th><th scope="col" class="sc-bar"><div class="sc-months">${head}</div></th><th scope="col">做了什麼</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+export const scheduleCss=`
+.sc-wrap{width:min(1040px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%);margin:1.4em 0;border:1.5px solid var(--line,#2F2B29);border-radius:var(--r,20px);overflow:hidden;background:var(--paper,#FFFCF6)}
+.sc{width:100%;border-collapse:collapse;font-size:.95rem}
+.sc caption{text-align:left;padding:14px 16px 6px;color:var(--ink-2,#5E5852);font-size:var(--step--1,.88rem)}
+.sc th,.sc td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--hair,#DDD3C3)}
+.sc thead th{font-weight:400;color:var(--ink-2,#5E5852);background:var(--paper-2,#F6F0E4);font-size:var(--step--1,.88rem)}
+.sc tbody tr{background:color-mix(in srgb,var(--c) 10%,var(--paper,#FFFCF6))}
+.sc tbody tr>:first-child{border-left:6px solid var(--c)}
+.sc-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--c);color:#fff;font-size:.9rem;white-space:nowrap}
+.sc-date{white-space:nowrap;color:var(--ink-2,#5E5852)}
+.sc-bar{width:34%;min-width:200px}
+.sc-months,.sc-track{position:relative;height:22px}
+.sc-months span{position:absolute;top:0;font-size:.8rem;white-space:nowrap}
+.sc-track{background:color-mix(in srgb,var(--c) 6%,#fff);border-radius:6px;margin-top:2px}
+.sc-track b{position:absolute;top:0;bottom:0;width:1px;background:var(--hair,#DDD3C3)}
+.sc-track i{position:absolute;top:3px;bottom:3px;min-width:6px;border-radius:5px;background:var(--c)}
+.sc-text{line-height:1.7}
+@media (max-width:760px){
+  .sc thead{display:none}
+  .sc,.sc tbody,.sc tr,.sc th,.sc td{display:block;width:auto}
+  .sc tbody tr{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;padding:12px 14px;border-top:1px solid var(--hair,#DDD3C3);border-left:6px solid var(--c)}
+  .sc tbody tr>*{padding:0;border:0!important;min-width:0}
+  .sc-date{align-self:center;text-align:right}
+  .sc-bar,.sc-text{grid-column:1/-1}
+  .sc-bar{min-width:0}
+}
+`;
 
 export const team={
   paragraphs:[
