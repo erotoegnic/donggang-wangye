@@ -83,6 +83,8 @@ a:hover{text-decoration-thickness:2px}
 .page-head p{font-size:var(--step-1);color:var(--ink-2);max-width:32em;line-height:1.8}
 .head-art{width:clamp(120px,18vw,200px);height:auto}
 .jump{position:sticky;top:68px;z-index:5;display:flex;gap:6px;overflow-x:auto;padding-block:10px;background:var(--paper);border-bottom:1px solid var(--hair);scrollbar-width:none}
+/* 選單本身只有內容欄寬；背景延伸到整個視窗寬，捲動時全寬色塊不會從兩側露出。 */
+.jump{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
 .jump a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px 6px 6px;border-radius:999px;background:var(--paper-2);text-decoration:none;font-size:.95rem}
 .jump a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:.75rem}
 @media (max-width:760px){.page-head{grid-template-columns:1fr}.head-art{display:none}}

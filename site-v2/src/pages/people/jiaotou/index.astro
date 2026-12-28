@@ -328,6 +328,8 @@ button#jm-play[aria-pressed="true"]{--c:#B7A4C4}
 .jm-board.is-game{width:auto!important;padding:0;background:none}
 .jm-board.is-game .jm-pin{display:none}
 .jm-board.is-game .jm-stage{width:128%;margin-left:-22%;box-shadow:none}
+/* 一般瀏覽：地圖 760px 寬，可左右滑看全部角頭；遊戲模式改成整張放進畫面、不滑動 */
+.jm-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .jm-scroll:has(.is-game){overflow:hidden;scroll-margin-top:72px}
 .jm-tray .jm-help{display:none}
 .jm-drop{scale:1.2;border-width:2px;flex-direction:column;box-shadow:0 2px 0 rgba(47,43,41,.35)}
