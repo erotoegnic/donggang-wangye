@@ -53,18 +53,18 @@ const graph=[
   {'@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},
 ];
 ---
-<Base title="觀禮指南：第一次看東港迎王" description={desc} nav="visit" graph={graph} crumbs={[{name:'觀禮指南'}]}>
+<Base title="東港迎王觀禮指南" description={desc} nav="visit" graph={graph} crumbs={[{name:'觀禮指南'}]}>
 
 <header class="wrap page-head">
   <div>
-    <span class="eyebrow">觀禮指南・第一次來東港</span>
-    <h1>第一次看迎王，<br>先選好一天</h1>
+    <span class="eyebrow">觀禮指南</span>
+    <h1>第一次看東港迎王</h1>
     <p>八天祭典每天的看點不同：請水要在海邊久候，遶境要跟著隊伍走，送王多在凌晨。先決定想看什麼，再對照公告與規矩出門。</p>
   </div>
   <Art name="flag" size={200} class="head-art"/>
 </header>
 
-<nav class="wrap jump" aria-label="本頁段落">{[['date','日期'],['pick','八天怎麼挑'],['rules','觀禮規矩'],['where','在哪裡看'],['prep','出發前'],['faq','常見問題']].map(([id,t],i)=><a href={'#'+id}><span>{i+1}</span>{t}</a>)}</nav>
+<nav class="wrap jump" aria-label="本頁段落">{[['date','日期'],['pick','八天各有什麼可看'],['rules','觀禮規矩'],['where','在哪裡看'],['prep','出發前'],['faq','常見問題']].map(([id,t],i)=><a href={'#'+id}><span>{i+1}</span>{t}</a>)}</nav>
 
 <section class="wrap block" id="date" aria-labelledby="date-title">
   <div class="callout">
@@ -74,7 +74,7 @@ const graph=[
 </section>
 
 <section class="wrap block" id="pick" aria-labelledby="pick-title">
-  <div class="block-head"><span class="eyebrow">八天七夜</span><h2 id="pick-title">八天怎麼挑</h2><p>每一天列出主要看點、觀看方式與適合誰；點進去可讀那一天的完整故事。</p></div>
+  <div class="block-head"><span class="eyebrow">八天七夜</span><h2 id="pick-title">八天各有什麼可看</h2><p>每一天列出主要看點、觀看方式與適合誰；點進去可讀那一天的完整故事。</p></div>
   <ol class="picks">
     {days.map(d=>{const p=picks[d.number];return(
       <li>
@@ -112,7 +112,7 @@ const graph=[
 </section>
 
 <section class="wrap block" id="prep" aria-labelledby="prep-title">
-  <div class="block-head"><span class="eyebrow">出發前</span><h2 id="prep-title">出門前確認五件事</h2></div>
+  <div class="block-head"><span class="eyebrow">出發前</span><h2 id="prep-title">出發前要確認的五件事</h2></div>
   <ul class="prep">{prep.map(([t,d])=><li><strong>{t}</strong><p>{d}</p></li>)}</ul>
   <div class="official">
     <h3>公告與參考來源</h3>

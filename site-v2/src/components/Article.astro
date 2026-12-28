@@ -16,7 +16,7 @@ const facts=a.facts||[];
 
 <header class="wrap art-head">
   <div class="art-head-copy">
-    <span class="eyebrow">{a.section}・{plain(a.kicker||'')}</span>
+    <span class="eyebrow">{plain(a.kicker||'').startsWith(a.section+'・')?plain(a.kicker):`${a.section}・${plain(a.kicker||'')}`}</span>
     <h1 set:html={html(a.title)}/>
     {a.lead&&<p class="lead" set:html={html(a.lead)}/>}
     <dl class="meta">

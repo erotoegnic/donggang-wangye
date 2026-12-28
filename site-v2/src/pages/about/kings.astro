@@ -8,7 +8,7 @@ const graph=[{'@type':'Dataset',name:'東港迎王歷科大千歲尊姓',descrip
 ---
 <Base title="歷科大千歲尊姓" description={desc} nav="about" graph={graph} crumbs={[{name:'認識迎王',url:BASE+'/about/'},{name:'歷科大千歲尊姓'}]}>
 <header class="wrap page-head">
-  <div><span class="eyebrow">從報銜頭，到一科的記憶</span><h1>歷科大千歲尊姓</h1><p>姓氏要在當科請王時確認；轎班職務先行抽定，兩件事的時間不同。</p></div>
+  <div><span class="eyebrow">歷科資料</span><h1>歷科大千歲尊姓</h1><p>姓氏要在當科請王時確認；轎班職務先行抽定，兩件事的時間不同。</p></div>
   <Art name="grand-chief" size={200} class="head-art"/>
 </header>
 <div class="wrap body">
@@ -18,7 +18,7 @@ const graph=[{'@type':'Dataset',name:'東港迎王歷科大千歲尊姓',descrip
     <tbody>{rows.map(r=><tr><th scope="row">{r.year}<small>{r.cycle}科</small></th><td>{r.surname?r.surname+'府':'待請王確認'}{r.year===1961&&<small class="alt">另有余姓異記</small>}</td><td><a href={`${BASE}/people/jiaotou/${r.carrier}/`}>{jiaotouName(r.carrier)}</a></td></tr>)}</tbody>
   </table></div>
   <p class="note">1961 辛丑科記為徐姓，另有傳抄紀錄作余姓。本表範圍為 1952 年起的東港迎王。</p>
-  <section class="story"><h2>從請水讀報銜頭</h2><p>大千歲尊姓在第 1 天請水時，由頭籤與報銜頭確認。</p><a class="btn" href={BASE+'/festival/welcoming/'}>讀請水與報銜頭的故事 →</a></section>
+  <section class="story"><h2>請水與報銜頭</h2><p>大千歲尊姓在第 1 天請水時，由頭籤與報銜頭確認。</p><a class="btn" href={BASE+'/festival/welcoming/'}>讀請水與報銜頭的故事 →</a></section>
 </div>
 </Base>
 <style>

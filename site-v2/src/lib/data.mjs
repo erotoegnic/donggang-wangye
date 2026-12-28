@@ -1,5 +1,6 @@
 // 新版資料層：直接讀取舊站的內容模組，依新資訊架構重新組合。
 // 內容來源不變（stories.mjs、carriers.mjs 等），第二階段再搬進內容集合。
+import './retitle.mjs'; // v2 標題改寫，須在其他內容模組被使用前套用
 import {places,carriers,itinerary,guideTopics,guideSequence,ritualDetails,ritualStages,assignments2027,people,ensembles,catalogue,chapters,articlePath} from '../../../articles.mjs';
 import {stageFlow,dayStages} from '../../../flow.mjs';
 import {carrierHistory} from '../../../carrier-history.mjs';

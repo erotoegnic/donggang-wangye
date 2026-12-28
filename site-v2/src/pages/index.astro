@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import Art from '../components/Art.astro';
 import {BASE,V1,SITE,route,days,stages,jiaotou,aboutTopics,aboutUrl,beforeTopics,festival2027,eventLd} from '../lib/data.mjs';
 const paths=[
-  {key:'time',eyebrow:'時間',title:'一科迎王怎麼走',lead:'從上一科送王後抽職務，到請水、遶境、遷船與送王。',art:'flag',tone:'sea',href:BASE+'/festival/',links:[[BASE+'/festival/#before','迎王前的籌備'],[BASE+'/festival/#days','八天祭典'],[BASE+'/festival/#stages','十三道程序']]},
-  {key:'people',eyebrow:'人',title:'誰在完成迎王',lead:'七角頭轎班、王府內外的職務，以及跟著王駕出巡的陣頭。',art:'carrier-blue',tone:'pine',href:BASE+'/people/jiaotou/',links:[[BASE+'/people/jiaotou/','七角頭與轎班'],[route('/people.html'),'十二種職務'],[route('/troupes.html'),'陣頭與藝陣']]},
-  {key:'place',eyebrow:'地方',title:'走進東港街區',lead:'東隆宮、七座角頭廟、請水與送王的海岸，和港邊的漁村。',art:'temple-donglong',tone:'vermilion',href:BASE+'/places/',links:[[route('/about/donglong-temple.html'),'東隆宮'],[BASE+'/places/','迎王地圖'],[route('/about/port-and-fishery.html'),'港口與漁業']]},
+  {key:'time',eyebrow:'時間',title:'一科迎王的流程',lead:'從上一科送王後抽職務，到請水、遶境、遷船與送王。',art:'flag',tone:'sea',href:BASE+'/festival/',links:[[BASE+'/festival/#before','迎王前的籌備'],[BASE+'/festival/#days','八天祭典'],[BASE+'/festival/#stages','十三道程序']]},
+  {key:'people',eyebrow:'人',title:'七角頭、職務與陣頭',lead:'七角頭轎班、王府內外的職務，以及跟著王駕出巡的陣頭。',art:'carrier-blue',tone:'pine',href:BASE+'/people/jiaotou/',links:[[BASE+'/people/jiaotou/','七角頭與轎班'],[route('/people.html'),'十二種職務'],[route('/troupes.html'),'陣頭與藝陣']]},
+  {key:'place',eyebrow:'地方',title:'宮廟與迎王地點',lead:'東隆宮、七座角頭廟、請水與送王的海岸，和港邊的漁村。',art:'temple-donglong',tone:'vermilion',href:BASE+'/places/',links:[[route('/about/donglong-temple.html'),'東隆宮'],[BASE+'/places/','迎王地圖'],[route('/about/port-and-fishery.html'),'港口與漁業']]},
 ];
 const phases=[
   {id:'before',label:'迎王前',sub:'約一至三年',items:stages.filter(s=>s.phase==='before')},
@@ -14,7 +14,7 @@ const phases=[
 const essays=aboutTopics;
 const graph=festival2027.startDate?[eventLd(festival2027)]:[];
 ---
-<Base title="東港迎王平安祭典｜七角頭、王船與八天科儀的文化繪本" description="東港迎王平安祭典三年一科，2027 丁未正科於 10 月 30 日請王、11 月 6 日送王。從七角頭轎班、王府職務、陣頭到請水、遶境、遷船與送王，一本讀懂東港迎王的文化繪本。" graph={graph}>
+<Base title="東港迎王平安祭典｜七角頭、王船與八天祭典" description="東港迎王平安祭典三年一科，2027 丁未正科於 10 月 30 日請王、11 月 6 日送王。從七角頭轎班、王府職務、陣頭到請水、遶境、遷船與送王，一本讀懂東港迎王的文化繪本。" graph={graph}>
 
 <section class="hero">
   <div class="wrap hero-in">
@@ -40,7 +40,7 @@ const graph=festival2027.startDate?[eventLd(festival2027)]:[];
 
 <section class="section paths">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">三條路讀迎王</span><h2>時間、人、地方</h2><p>迎王的資料很多，先選一條路開始。</p></div></div>
+    <div class="section-head"><div><span class="eyebrow">網站導覽</span><h2>迎王流程、人與地點</h2><p>迎王的資料很多，先選一條路開始。</p></div></div>
     <div class="path-grid">
       {paths.map(p=>(
         <article class={'path tone-'+p.tone}>
@@ -57,7 +57,7 @@ const graph=festival2027.startDate?[eventLd(festival2027)]:[];
 
 <section class="section line-sec" aria-labelledby="line-title">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">一科迎王</span><h2 id="line-title">十三道程序，一條時間線</h2><p>前五道在祭典之前完成，後八道集中在八天祭期。</p></div><a class="btn" href={BASE+'/festival/'}>完整流程 <span class="arr">→</span></a></div>
+    <div class="section-head"><div><span class="eyebrow">一科迎王</span><h2 id="line-title">十三道程序</h2><p>前五道在祭典之前完成，後八道集中在八天祭期。</p></div><a class="btn" href={BASE+'/festival/'}>完整流程 <span class="arr">→</span></a></div>
     <div class="line">
       {phases.map(ph=>(
         <div class={'line-phase is-'+ph.id}>
@@ -74,7 +74,7 @@ const graph=festival2027.startDate?[eventLd(festival2027)]:[];
 
 <section class="section jiaotou-sec" id="jiaotou" aria-labelledby="jt-title">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">七角頭</span><h2 id="jt-title">2027 丁未正科，誰扛哪一頂轎</h2><p>上一科送王後隔兩天，七角頭在東隆宮抽定下一科職務，轎衫顏色跟著職務換。</p></div><a class="btn" href={`${BASE}/people/jiaotou/`}>七角頭總覽與歷科職務 →</a></div>
+    <div class="section-head"><div><span class="eyebrow">七角頭</span><h2 id="jt-title">2027 丁未正科七角頭職務</h2><p>上一科送王後隔兩天，七角頭在東隆宮抽定下一科職務，轎衫顏色跟著職務換。</p></div><a class="btn" href={`${BASE}/people/jiaotou/`}>七角頭總覽與歷科職務 →</a></div>
     <ol class="jt-grid">
       {jiaotou.map(j=>(
         <li><a href={`${BASE}/people/jiaotou/${j.slug}/`} style={`--c:${j.swatch}`}>
@@ -89,7 +89,7 @@ const graph=festival2027.startDate?[eventLd(festival2027)]:[];
 
 <section class="section essays" aria-labelledby="es-title">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">認識迎王</span><h2 id="es-title">為什麼迎王，為什麼燒王船</h2></div><a class="btn" href={route('/about.html')}>典故與傳說 <span class="arr">→</span></a></div>
+    <div class="section-head"><div><span class="eyebrow">認識迎王</span><h2 id="es-title">迎王的由來與典故</h2></div><a class="btn" href={route('/about.html')}>典故與傳說 <span class="arr">→</span></a></div>
     <div class="essay-grid">
       {essays.map((a,i)=>(
         <a class={'essay'+(i===0?' essay-lead':'')} href={aboutUrl(a)}>
