@@ -1,0 +1,115 @@
+---
+// 王船分類頁：沿革、船型來歷、各部位、木料與工法、2017 年工期、王船組與傳承。
+// 內容見 src/lib/wangchuan.mjs，整理自陳淑華、蔡東祐〈東港王船沿革與承造工法保存調查〉。
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import {BASE,SITE,ORG_ID,allArticles,days,plain} from '../../lib/data.mjs';
+import {source,facts,history,leaders,origin,parts,woods,craft,scheduleTable,scheduleCss,team,future} from '../../lib/wangchuan.mjs';
+import {partIcons,iconCss,iconScript} from '../../lib/wangchuan-icons.mjs';
+const desc='東港王船從紙糊改為木造的經過、船型的來歷、龍骨船肋等各部位、用料與舟大工工法、一艘王船的工期，以及王船組師傅與手藝的傳承。';
+const graph=[{'@type':'Article',headline:'東港王船',description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,image:SITE+BASE+'/art/wangchuan.webp',isPartOf:{'@id':SITE+BASE+'/#website'},author:{'@id':ORG_ID},publisher:{'@id':ORG_ID},citation:{'@type':'ScholarlyArticle',name:source.title,author:source.authors,isPartOf:source.journal,url:source.url}}];
+const jump=[['history','沿革'],['origin','船型的來歷'],['parts','各部位'],['craft','木料與工法'],['schedule','工期'],['team','王船組'],['future','傳承'],['more','相關頁面']];
+const art=slug=>allArticles.find(a=>a.slug===slug);
+const related=[
+  ...['boat-preparations','marshal-opening','boat-duties'].map(art),
+  {url:days[6].url,title:`第 7 天・${days[6].title}`},
+  {url:days[7].url,title:`第 8 天・${days[7].title}`},
+  art('boat-team'),art('wangship-regions'),art('wangye-belief')
+].filter(Boolean).map(a=>({url:a.url,title:plain(a.title)}));
+const total=leaders.reduce((n,[,c])=>n+c,0);
+---
+<Base title="東港王船" description={desc} nav="wangchuan" graph={graph} crumbs={[{name:'王船'}]}>
+<style slot="head" is:inline set:html={iconCss+scheduleCss}></style>
+<header class="wrap page-head">
+  <div><span class="eyebrow">王船・東隆宮王船組</span><h1>東港王船</h1><p>東港王船是照古帆船造的實木船，要能真的下水。1973 年起，東隆宮王船組的師傅每三年義務合力造一艘，用的是東港木造漁船的手藝。</p></div>
+  <Art name="boat" size={200} class="head-art"/>
+</header>
+<nav class="wrap jump" aria-label="本頁段落">{jump.map(([id,t],i)=><a href={'#'+id}><span>{i+1}</span>{t}</a>)}</nav>
+
+<div class="wrap boat-body">
+  <dl class="facts">{facts.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
+  <section class="prose" id="history" aria-labelledby="history-title">
+    <h2 id="history-title">王船的沿革</h2>
+    {history.map(s=><><h3>{s.title}</h3>{s.paragraphs.map(p=><p>{p}</p>)}</>)}
+    <div class="data-table-wrap"><table class="data-table"><caption>王船組歷任組長（截至 2018 年，共 {total} 艘）</caption>
+      <thead><tr><th scope="col">順序</th><th scope="col">組長</th><th scope="col">督造艘數</th></tr></thead>
+      <tbody>{leaders.map(([n,c],i)=><tr><th scope="row">{i+1}</th><td>{n}</td><td>{c} 艘</td></tr>)}</tbody>
+    </table></div>
+    <p class="note">論文只列出先後順序與艘數，沒有逐科對照；2021 年辛丑科以後的王船不在調查範圍內。</p>
+  </section>
+
+  <section class="prose" id="origin" aria-labelledby="origin-title">
+    <h2 id="origin-title">王船的樣子從哪裡來</h2>
+    {origin.paragraphs.map(p=><p>{p}</p>)}
+    <ol class="lineage" aria-label="論文整理的船型先後">{origin.steps.map(([w,t])=><li><small>{w}</small><strong>{t}</strong></li>)}</ol>
+  </section>
+
+  <section class="prose" id="parts" aria-labelledby="parts-title">
+    <h2 id="parts-title">王船的各部位</h2>
+    <p>東港王船要能下水，船身照真船的結構一層層做起。下面是論文記下的主要部位，名稱照王船組師傅的叫法。</p>
+    <p class="note">每個圖示都是示意圖，不是實船比例。</p>
+    <dl class="parts">{parts.map(([k,v])=><div><Fragment set:html={partIcons[k]||''}/><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  <section class="prose" id="craft" aria-labelledby="craft-title">
+    <h2 id="craft-title">木料與工法</h2>
+    <div class="data-table-wrap"><table class="data-table"><caption>2017 年戊戌科王船的主要木料</caption>
+      <thead><tr><th scope="col">部位</th><th scope="col">木料</th></tr></thead>
+      <tbody>{woods.map(([k,v])=><tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+    </table></div>
+    {craft.map(s=><><h3>{s.title}</h3>{s.paragraphs.map(p=><p>{p}</p>)}</>)}
+  </section>
+
+  <section class="prose" id="schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">2017 年造一艘王船的進度</h2>
+    <p>論文逐週記錄了 2017 年建造、隔年戊戌正科送走的這艘王船，從 3 月 6 日開工到 8 月 8 日開光，前後約 22 週。開工前一年，中軍府已先到王船廠就位，代表監造。下表把各週工作合併成九道工序：</p>
+    <Fragment set:html={scheduleTable()}/>
+    <p>開光以後，王船開放信眾參拜與添載，祭典期間再經過遷船，最後在海邊送王。</p>
+  </section>
+
+  <section class="prose" id="team" aria-labelledby="team-title">
+    <h2 id="team-title">王船組與師傅</h2>
+    {team.paragraphs.map(p=><p>{p}</p>)}
+  </section>
+
+  <section class="prose" id="future" aria-labelledby="future-title">
+    <h2 id="future-title">造船手藝的傳承</h2>
+    {future.paragraphs.map(p=><p>{p}</p>)}
+    <h3>作者提出的五項建議</h3>
+    <ol class="ideas">{future.ideas.map(([k,v])=><li><strong>{k}</strong><span>{v}</span></li>)}</ol>
+  </section>
+
+  <section class="prose more" id="more" aria-labelledby="more-title">
+    <h2 id="more-title">相關頁面</h2>
+    <ul>{related.map(l=><li><a href={l.url}>{l.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+  </section>
+
+  <p class="prose cite">本頁內容整理自{source.authors}〈<a href={source.url}>{source.title}</a>〉，{source.journal}，{source.publisher}。以作者 2017 年戊戌科的田野調查為主，文字為本站改寫。</p>
+</div>
+<script is:inline set:html={iconScript}></script>
+</Base>
+<style>
+.boat-body{padding-top:40px}
+.boat-body>.prose{margin-inline:auto}
+.boat-body>section{scroll-margin-top:120px}
+.boat-body>section+section{margin-top:3.2em}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:0 auto 3em;max-width:var(--w-text)}
+.facts div{padding:14px 16px;border-radius:14px;background:var(--paper-2)}
+.facts dt{font-size:var(--step--1);color:var(--ink-2)}
+.prose h3{font-size:var(--step-1);margin:1.6em 0 .5em;color:var(--vermilion)}
+.lineage{list-style:none;padding:0;margin-top:1.6em;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;counter-reset:l}
+.lineage li{position:relative;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.lineage li+li::before{content:"→";position:absolute;left:-12px;top:50%;transform:translateY(-50%);background:var(--paper);font-size:.8rem;color:var(--ink-2)}
+.lineage small{display:block;font-size:var(--step--1);color:var(--ink-2)}
+.lineage strong{font-weight:400}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:1.4em}
+.parts div{padding:14px 16px;border-radius:14px;background:var(--sea-bg)}
+.parts dt{color:var(--sea)}.parts dd{font-size:.96rem;line-height:1.75}
+.ideas{padding-left:1.3em;display:grid;gap:.8em;margin-top:.6em}
+.ideas strong{font-weight:400;margin-right:.5em}
+.more{padding:24px;border-radius:var(--r-lg);background:var(--gold-bg)}
+.more h2{font-size:var(--step-1);margin:0 0 14px}
+.more ul{list-style:none;padding:0;display:grid;gap:8px}
+.cite{margin-top:2.4em;font-size:var(--step--1);color:var(--ink-2)}
+</style>
