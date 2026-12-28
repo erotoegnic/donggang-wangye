@@ -120,6 +120,7 @@ export const scheduleCss=`
 @media (max-width:760px){
   .sc thead{display:none}
   .sc,.sc tbody,.sc tr,.sc th,.sc td{display:block;width:auto}
+  .sc caption{display:block}
   .sc tbody tr{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;padding:12px 14px;border-top:1px solid var(--hair,#DDD3C3);border-left:6px solid var(--c)}
   .sc tbody tr>*{padding:0;border:0!important;min-width:0}
   .sc-date{align-self:center;text-align:right}
