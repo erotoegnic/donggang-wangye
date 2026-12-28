@@ -14,7 +14,7 @@ const graph=[{'@type':'ItemList',name:'東港迎王地點',description:desc,url:
 ---
 <Base title="迎王地點與地圖" description={desc} nav="map" graph={graph} crumbs={[{name:'地方'}]}>
 <header class="wrap page-head">
-  <div><span class="eyebrow">地方</span><h1>走進東港街區</h1><p>宮廟、海岸與堂口，是迎王真正發生的地方。每一處都可以直接開 Google 地圖導航，也連到在那裡發生的故事。</p></div>
+  <div><span class="eyebrow">地方</span><h1>迎王地點</h1><p>宮廟、海岸與堂口，是迎王真正發生的地方。每一處都可以直接開 Google 地圖導航，也連到在那裡發生的故事。</p></div>
   <Art name="palace" size={200} class="head-art"/>
 </header>
 <nav class="wrap jump" aria-label="本頁段落">{order.map((c,i)=><a href={'#'+c}><span>{i+1}</span>{placeCategories[c]}</a>)}<a href="#maps"><span>{order.length+1}</span>互動地圖</a></nav>
@@ -39,7 +39,7 @@ const graph=[{'@type':'ItemList',name:'東港迎王地點',description:desc,url:
 
 <section class="section" id="maps" aria-labelledby="maps-title">
   <div class="wrap maps">
-    <div><span class="eyebrow">互動地圖</span><h2 id="maps-title">換個方式看東港</h2><p>平面地圖可以搜尋與篩選地點；七角頭地圖用迎王貼紙原稿標出八座宮廟與 2027 轎班；立體街區用 3D 模型看整個港區。平面地圖與立體街區暫時沿用舊版頁面。</p></div>
+    <div><span class="eyebrow">互動地圖</span><h2 id="maps-title">互動地圖</h2><p>平面地圖可以搜尋與篩選地點；七角頭地圖用迎王貼紙原稿標出八座宮廟與 2027 轎班；立體街區用 3D 模型看整個港區。平面地圖與立體街區暫時沿用舊版頁面。</p></div>
     <div class="links"><a class="btn btn-gold" href={V1+'/map.html'}>平面地圖 →</a><a class="btn" href={BASE+'/people/jiaotou/#map'}>七角頭地圖 →</a><a class="btn" href={V1+'/city-lab.html'}>立體街區 →</a></div>
   </div>
 </section>
