@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import {BASE} from '../lib/data.mjs';
+---
+<Base title="找不到這一頁" description="這個網址沒有對應的頁面。可以從一科迎王、七角頭、觀禮指南或地圖重新開始。">
+<header class="wrap page-head">
+  <div>
+    <span class="eyebrow">404</span>
+    <h1>找不到這一頁</h1>
+    <p>網址可能打錯，或頁面已經搬家。從下面重新開始：</p>
+    <p class="nf-links"><a class="btn btn-gold" href={BASE+'/'}>回首頁</a><a class="btn" href={BASE+'/festival/'}>一科迎王</a><a class="btn" href={BASE+'/people/jiaotou/'}>七角頭</a><a class="btn" href={BASE+'/visit/'}>觀禮指南</a></p>
+  </div>
+</header>
+</Base>
+<style>.nf-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.page-head{padding-bottom:48px}</style>

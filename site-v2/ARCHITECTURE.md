@@ -64,7 +64,20 @@ node scripts/redirects.mjs <輸出資料夾>      # 產生 noindex＋canonical�
 cd site-v2 && npm install && PYTHON=python3 npm run build
 ```
 
-`dist/` 的內容放進 gh-pages 的 `v2/` 資料夾，不動舊站檔案。
+### 部署位置（`deploy.mjs`）
+
+| 模式 | 新版 | 舊站 |
+|---|---|---|
+| 預設（預覽） | `/donggang-wangye/v2/` | `/donggang-wangye/` |
+| `DEPLOY=live`（正式，2026-12 起） | `/donggang-wangye/` | `/donggang-wangye/v1/`（封存，互動地圖仍在這裡） |
+
+正式部署：`bash site-v2/scripts/stage-live.sh <資料夾>` 組出 gh-pages 根目錄的完整內容（新版、`v1/` 舊站封存、轉址頁、robots.txt、.nojekyll），再整份取代 gh-pages。
+
+轉址頁（`DEPLOY=live node scripts/redirects.mjs <資料夾>`）：
+- 舊站 90 頁 → 新版對應頁，舊錨點（`#section-N`、`#festival-days` 等）在瀏覽器端換成新錨點。
+- `map.html`、`city-lab.html` → `v1/` 封存版。
+- 預覽網址 `/v2/…` → 根目錄同一頁。
+- 不覆蓋已存在的檔案（舊 `/index.html` 與新版首頁同位置，保留新版首頁）。
 
 ## SEO 與結構化資料
 
@@ -76,7 +89,6 @@ cd site-v2 && npm install && PYTHON=python3 npm run build
 
 ## 已知待辦
 
-- 2027 日期公告後填入 `festival2027`，並更新觀禮指南的日期說明。
 - 開放收錄（見上）：使用者確認前維持 noindex 與 robots Disallow。
+- 互動地圖整合進新版後，`v1/` 封存可移除，`map.html`／`city-lab.html` 轉址改指向新版。
 - 互動地圖整合進 v2。
-- 正式切換：v2 改到 `/donggang-wangye/`，舊網址放轉址頁（見上）。

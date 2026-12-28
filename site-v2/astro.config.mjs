@@ -1,8 +1,9 @@
 import {defineConfig} from 'astro/config';
-// 第一階段預覽：部署在 GitHub Pages 的 /donggang-wangye/v2/ 子路徑，與舊站並存。
+import {BASE,SITE} from './deploy.mjs';
+// 部署路徑由 deploy.mjs 決定：預覽在 /donggang-wangye/v2/，DEPLOY=live 時在 /donggang-wangye/。
 export default defineConfig({
-  site:'https://erotoegnic.github.io',
-  base:'/donggang-wangye/v2',
+  site:SITE,
+  base:BASE,
   trailingSlash:'always',
   build:{format:'directory',inlineStylesheets:'always'},
   compressHTML:true,

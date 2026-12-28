@@ -6,9 +6,8 @@ import {carrierHistory} from '../../../carrier-history.mjs';
 import {dayLinks} from '../../../day-links.mjs';
 import aboutTopics from '../../../about-topics.mjs';
 
-export const BASE='/donggang-wangye/v2';
-export const V1='/donggang-wangye';
-export const SITE='https://erotoegnic.github.io';
+import {BASE,V1,SITE,LIVE} from '../../deploy.mjs';
+export {BASE,V1,SITE,LIVE};
 
 // 舊站網址 → 新版網址。舊站每一個頁面都在這裡有對應；只有互動地圖（map.html、city-lab.html）仍留在舊站。
 const festivalSlugs=new Set([...guideTopics.map(a=>a.slug),...ritualDetails.map(a=>a.slug)]);
@@ -18,7 +17,7 @@ export const festival2027={name:'2027 丁未正科東港迎王平安祭典',star
   range:'2027 年 10 月 30 日（六）至 11 月 6 日（六）',lunar:'農曆十月初二至初九',
   dayDates:{1:'2027/10/30（六）・農曆十月初二',8:'2027/11/6（六）・農曆十月初九'}};
 export const BUILD_DATE=new Date().toISOString().slice(0,10);
-export const ORG_ID='https://erotoegnic.github.io/donggang-wangye/v2/#org';
+export const ORG_ID=SITE+BASE+'/#org';
 export const eventLd=f=>({'@type':'Event',name:f.name,description:'屏東東港東隆宮三年一科的迎王平安祭典，八天七夜從請水到送王。',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',startDate:f.startDate,...(f.endDate?{endDate:f.endDate}:{}),location:{'@type':'Place',name:'東港東隆宮',address:{'@type':'PostalAddress',addressLocality:'東港鎮',addressRegion:'屏東縣',addressCountry:'TW'}},organizer:{'@type':'Organization',name:'東港東隆宮',url:'https://www.66.org.tw/'}});
 export const hubs={'/about.html':'/about/','/kings.html':'/about/kings/','/people.html':'/people/roles/','/troupes.html':'/people/troupes/','/neighborhoods.html':'/people/jiaotou/','/carriers.html':'/people/jiaotou/','/guide.html':'/festival/','/overview.html':'/festival/','/rituals.html':'/festival/#stages','/guide/pre-festival.html':'/festival/','/troupes/group-dahan-music.html':'/people/roles/music/'};
 export function route(url){

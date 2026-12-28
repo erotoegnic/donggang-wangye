@@ -10,6 +10,8 @@ const toc=[...j.placeSections.map((s,i)=>({id:'p'+(i+1),title:s.title,part:'角�
 const roleCount=Object.entries(j.history.reduce((m,r)=>(m[r.role]=(m[r.role]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]);
 const desc=`東港七角頭之一「${j.name}」：角頭廟${j.temple}主祀${j.deity}。2027 丁未正科擔任${j.role2027}轎班，穿${j.color2027.replace(/（.*）/,'')}轎衫。從聚落、廟宇到百年轎班與歷科職務。`;
 const graph=[{'@type':'Article',headline:`${j.name}：${j.temple}與${j.carrierTitle}`,description:desc,inLanguage:'zh-Hant',mainEntityOfPage:SITE+Astro.url.pathname,isPartOf:{'@id':SITE+BASE+'/#website'}}];
+// 舊站角頭頁連到轎班頁的句子，合併後會連回本頁；改成跳到本頁的轎班段落。
+const local=p=>html(p).replaceAll(`href="${BASE}/people/jiaotou/${j.slug}/"`,'href="#part-carrier"');
 ---
 <Base title={`${j.name}｜${j.temple}與轎班`} description={desc} nav="jiaotou" graph={graph} crumbs={[{name:'七角頭',url:BASE+'/people/jiaotou/'},{name:j.name}]}>
 
@@ -37,12 +39,12 @@ const graph=[{'@type':'Article',headline:`${j.name}：${j.temple}與${j.carrierT
   <article class="prose">
     <section aria-labelledby="part-place">
       <p class="part" id="part-place"><span>第一部</span>角頭與廟：{j.temple}・{j.deity}</p>
-      {j.placeSections.map((s,i)=>(<><h2 id={'p'+(i+1)} set:html={html(s.title)}/>{(s.paragraphs||[]).map(p=><p set:html={html(p)}/>)}</>))}
+      {j.placeSections.map((s,i)=>(<><h2 id={'p'+(i+1)} set:html={html(s.title)}/>{(s.paragraphs||[]).map(p=><p set:html={local(p)}/>)}</>))}
     </section>
     <section aria-labelledby="part-carrier">
       <p class="part" id="part-carrier"><span>第二部</span>{j.carrierTitle}：{j.carrierKicker}</p>
       <p class="part-lead">{j.carrierLead}</p>
-      {j.carrierSections.map((s,i)=>(<><h2 id={'c'+(i+1)} set:html={html(s.title)}/>{(s.paragraphs||[]).map(p=><p set:html={html(p)}/>)}</>))}
+      {j.carrierSections.map((s,i)=>(<><h2 id={'c'+(i+1)} set:html={html(s.title)}/>{(s.paragraphs||[]).map(p=><p set:html={local(p)}/>)}</>))}
     </section>
     <section aria-labelledby="history" class="history">
       <h2 id="history">歷科職務（{j.history[0].year}–{j.history.at(-1).year}）</h2>

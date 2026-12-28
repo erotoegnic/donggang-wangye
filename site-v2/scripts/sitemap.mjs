@@ -3,8 +3,7 @@
 import {readdirSync,readFileSync,writeFileSync,statSync} from 'node:fs';
 import {join,relative} from 'node:path';
 const dist=new URL('../dist/',import.meta.url).pathname;
-const site=process.env.SITEMAP_ORIGIN||'https://erotoegnic.github.io';
-const base=process.env.SITEMAP_BASE||'/donggang-wangye/v2';
+import {SITE as site,BASE as base} from '../deploy.mjs';
 const pages=[];
 const walk=d=>{for(const f of readdirSync(d)){const p=join(d,f);if(statSync(p).isDirectory())walk(p);else if(f==='index.html')pages.push(p);}};
 walk(dist);

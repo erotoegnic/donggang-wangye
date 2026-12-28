@@ -1,5 +1,4 @@
 /* 東港迎王 v2 設計系統：沿用紙色、墨線與繪本插畫，強化層級與閱讀節奏。 */
-@font-face{font-family:Huninn;font-style:normal;font-weight:400;font-display:swap;src:url('/donggang-wangye/v2/fonts/huninn.woff2') format('woff2')}
 :root{--sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--display:HuninnPage,Huninn,var(--sans);
   --paper:#FFFCF6;--paper-2:#F6F0E4;--ink:#2F2B29;--ink-2:#5E5852;--line:#2F2B29;--hair:#DDD3C3;
   --gold:#F3CC6B;--gold-bg:#FBF1D6;--vermilion:#B5452F;--vermilion-bg:#F8E6DF;--sea:#3F6E86;--sea-bg:#E3EEF3;--pine:#4E6B47;--pine-bg:#E6EFE1;

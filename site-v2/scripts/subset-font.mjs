@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const dist=new URL('../dist/',import.meta.url).pathname;
 const root=new URL('../../',import.meta.url).pathname;
-const BASE='/donggang-wangye/v2';
+import {BASE} from '../deploy.mjs';
 const FONT_TAGS=new Set(['h1','h2','h3','h4','strong','button','dt']);
 const FONT_CLASS=/(?:^|\s)(brand|nav|nav-toggle|btn|eyebrow|jump|chip|crumbs|status|part|toc-part)(?:\s|$)/;
 const VOID=new Set(['img','br','meta','link','input','hr','source','wbr']);
